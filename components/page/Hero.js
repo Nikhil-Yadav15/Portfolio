@@ -288,11 +288,10 @@ export default function HeroSection() {
           >
             <button
               onClick={() => setFormOpen(true)}
-              className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0d0e18]/90 border border-violet-500/40 text-white font-semibold text-sm transition-all duration-300 hover:border-violet-400 hover:bg-[#161729] hover:shadow-[0_0_35px_rgba(139,92,246,0.4)] hover:scale-105 active:scale-95 cursor-pointer shadow-lg"
+              className="group flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#0d0e18]/90 border border-violet-500/35 text-white font-medium text-sm transition-all duration-300 hover:border-violet-400 hover:bg-[#161729] hover:shadow-[0_0_35px_rgba(139,92,246,0.45)] hover:scale-105 active:scale-95 cursor-pointer shadow-lg"
             >
               <Mail className="w-4 h-4 text-violet-300 group-hover:scale-110 transition-transform" />
               <span>Connect Now</span>
-              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </button>
           </motion.div>
         </div>
