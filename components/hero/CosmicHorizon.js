@@ -21,20 +21,25 @@ import BlackHoleCanvas from '@/components/hero/BlackHoleCanvas';
  *    - At scroll = 0, State 2 is completely hidden (opacity 0)
  */
 export default function CosmicHorizon({ scrollProgress = 0, mouseX = 0, mouseY = 0 }) {
-  // Normalized scroll transition: 0 = State 1 (pure black hole), 1 = State 2 (concave arc)
-  const p = Math.min(Math.max(scrollProgress / 0.5, 0), 1);
+  // Phase 2 Transformation (30% -> 70%):
+  // At scrollProgress <= 0.30: State 1 is fully active (p=0)
+  // At scrollProgress >= 0.70: State 2 is fully active (p=1)
+  const p = Math.min(Math.max((scrollProgress - 0.30) / 0.38, 0), 1);
 
-  // Opacities for smooth crossfade
-  // State 1 black hole is fully visible at p=0, fades out by p=0.32
-  const state1Opacity = Math.max(0, 1 - p / 0.3);
-  const state1Scale = 1 + p * 0.4;
+  // State 1 fades out between 0.30 and 0.58
+  const state1Progress = Math.min(Math.max((scrollProgress - 0.28) / 0.28, 0), 1);
+  const state1Opacity = 1 - state1Progress;
+  const state1Scale = 1 + p * 0.8;
 
-  // State 2 concave arc is completely hidden at p=0 (opacity 0), fades in as p exceeds 0.12
-  const state2Opacity = Math.min(Math.max((p - 0.1) / 0.32, 0), 1);
-  const gridOpacity = Math.min(Math.max((p - 0.18) / 0.35, 0), 0.65);
+  // State 2 concave arc reveals between 0.38 and 0.70
+  const state2Opacity = Math.min(Math.max((scrollProgress - 0.36) / 0.30, 0), 1);
+
+  // Perspective grid: opacity: [0, 0.35], y: [60, 0]
+  const gridProgress = Math.min(Math.max((scrollProgress - 0.44) / 0.28, 0), 1);
+  const gridOpacity = gridProgress * 0.35;
+  const gridY = (1 - gridProgress) * 60;
 
   // SVG coordinate system for State 2 concave arc (1440 x 900)
-  // At p=1: Left (0, 440), Center dip (720, 620), Right (1440, 440)
   const yEnds = 440;
   const cyDip = 620;
   const concaveArcPath = `M 0 ${yEnds} Q 720 ${cyDip} 1440 ${yEnds}`;
@@ -53,8 +58,8 @@ export default function CosmicHorizon({ scrollProgress = 0, mouseX = 0, mouseY =
           className="absolute inset-0 pointer-events-none flex flex-col justify-end items-center"
           style={{
             opacity: state1Opacity,
-            transform: `translateY(${p * 50}px) scale(${state1Scale})`,
-            transition: 'opacity 0.1s linear',
+            transform: `translateY(${p * 45}px) scale(${state1Scale})`,
+            transition: 'opacity 0.05s linear',
           }}
         >
           {/* ── Atmospheric Soft Violet Radial Diffusion Canopy ── */}
@@ -171,12 +176,12 @@ export default function CosmicHorizon({ scrollProgress = 0, mouseX = 0, mouseY =
             />
           </svg>
 
-          {/* Perspective grid floor underneath concave arc */}
+          {/* Perspective grid floor underneath concave arc (y: [60, 0], opacity: [0, 0.35]) */}
           <div
             className="absolute bottom-0 inset-x-0 h-[44vh] perspective-grid pointer-events-none transition-opacity duration-300"
             style={{
               opacity: gridOpacity,
-              transform: `perspective(600px) rotateX(${68 - p * 8}deg)`,
+              transform: `perspective(600px) rotateX(${68 - p * 8}deg) translateY(${gridY}px)`,
             }}
           />
         </div>

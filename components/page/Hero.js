@@ -45,40 +45,70 @@ export default function HeroSection() {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [setCurrentSection]);
 
-  // Track scroll across the 220vh container
+  // Track scroll across the 200vh pinned container (Virtual scroll distance: 150-200vh)
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 85,
-    damping: 26,
-    restDelta: 0.001,
-  });
-
-  // Track scroll value for SVG morphing and section indicator
+  // Track scroll value for 3D model morphing and section indicator
   useEffect(() => {
-    return smoothProgress.on('change', (v) => {
+    return scrollYProgress.on('change', (v) => {
       setScrollVal(v);
       if (v > 0.45) {
         setCurrentSection('hero');
       }
     });
-  }, [smoothProgress, setCurrentSection]);
+  }, [scrollYProgress, setCurrentSection]);
 
-  // ─── STATE 1: Hero content fades out on initial scroll (0% -> 24%) ───
-  const heroOpacity = useTransform(smoothProgress, [0, 0.22], [1, 0]);
-  const heroY       = useTransform(smoothProgress, [0, 0.22], [0, -50]);
-  const heroScale   = useTransform(smoothProgress, [0, 0.22], [1, 0.96]);
+  // ════════════════════════════════════════════════════════════
+  // PHASE 1: DEPARTURE (0% -> 35%)
+  // ════════════════════════════════════════════════════════════
+  // intro_pill: { opacity: [1, 0], y: [0, -25] }
+  const pillOpacity = useTransform(scrollYProgress, [0, 0.28], [1, 0]);
+  const pillY       = useTransform(scrollYProgress, [0, 0.28], [0, -25]);
 
-  // ─── STATE 2: "Let's build something great" reveals as arc inverts (26% -> 52%) ───
-  const connectOpacity = useTransform(smoothProgress, [0.26, 0.52], [0, 1]);
-  const connectY       = useTransform(smoothProgress, [0.26, 0.52], [45, 0]);
-  const connectScale   = useTransform(smoothProgress, [0.26, 0.52], [0.93, 1]);
+  // headline: { opacity: [1, 0], y: [0, -35], scale: [1, 0.95] }
+  const headlineOpacity = useTransform(scrollYProgress, [0.04, 0.35], [1, 0]);
+  const headlineY       = useTransform(scrollYProgress, [0.04, 0.35], [0, -35]);
+  const headlineScale   = useTransform(scrollYProgress, [0.04, 0.35], [1, 0.95]);
 
-  // ─── Location & footer metadata below the glowing curve ───
-  const metaOpacity = useTransform(smoothProgress, [0.35, 0.55], [0, 1]);
+  // subdomains focus row:
+  const subdomainsOpacity = useTransform(scrollYProgress, [0.06, 0.30], [1, 0]);
+  const subdomainsY       = useTransform(scrollYProgress, [0.06, 0.30], [0, -22]);
+
+  // scroll_hint: { opacity: [1, 0], y: [0, -15] }
+  const hintOpacity = useTransform(scrollYProgress, [0, 0.20], [1, 0]);
+  const hintY       = useTransform(scrollYProgress, [0, 0.20], [0, -15]);
+
+  // starfield: { scale: [1, 1.4], opacity: [0.85, 0.2] }
+  const starfieldScale   = useTransform(scrollYProgress, [0, 0.50], [1, 1.4]);
+  const starfieldOpacity = useTransform(scrollYProgress, [0, 0.50], [0.85, 0.25]);
+
+  // ════════════════════════════════════════════════════════════
+  // PHASE 3: ARRIVAL (65% -> 100%)
+  // ════════════════════════════════════════════════════════════
+  // status_badge: { opacity: [0, 1], y: [20, 0] }
+  const statusBadgeOpacity = useTransform(scrollYProgress, [0.60, 0.80], [0, 1]);
+  const statusBadgeY       = useTransform(scrollYProgress, [0.60, 0.80], [20, 0]);
+
+  // main_heading: { opacity: [0, 1], y: [30, 0], scale: [0.95, 1] }
+  const connectHeadingOpacity = useTransform(scrollYProgress, [0.65, 0.85], [0, 1]);
+  const connectHeadingY       = useTransform(scrollYProgress, [0.65, 0.85], [30, 0]);
+  const connectHeadingScale   = useTransform(scrollYProgress, [0.65, 0.85], [0.95, 1]);
+
+  // subtitle: { opacity: [0, 1], y: [25, 0] }
+  const connectSubOpacity = useTransform(scrollYProgress, [0.70, 0.90], [0, 1]);
+  const connectSubY       = useTransform(scrollYProgress, [0.70, 0.90], [25, 0]);
+
+  // cta_button: { opacity: [0, 1], y: [20, 0], scale: [0.9, 1] }
+  const ctaOpacity = useTransform(scrollYProgress, [0.75, 0.95], [0, 1]);
+  const ctaY       = useTransform(scrollYProgress, [0.75, 0.95], [20, 0]);
+  const ctaScale   = useTransform(scrollYProgress, [0.75, 0.95], [0.9, 1]);
+
+  // location_meta: { opacity: [0, 1], y: [15, 0] }
+  const metaOpacity = useTransform(scrollYProgress, [0.80, 1.00], [0, 1]);
+  const metaY       = useTransform(scrollYProgress, [0.80, 1.00], [15, 0]);
 
   const scrollToConnect = () => {
     if (containerRef.current) {
@@ -114,13 +144,23 @@ export default function HeroSection() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[220vh] select-none bg-[#050507]"
+      className="relative w-full h-[200vh] select-none bg-[#050507]"
     >
       {/* ═══ Sticky Viewport (100vh) — holds both states with seamless transition ═══ */}
       <div className="sticky top-0 w-full h-screen overflow-hidden bg-[#050507]">
 
-        {/* ── 1. Warp-Speed Canvas Starfield (Yellowish-white streaks radiating outward) ── */}
-        {mounted && <WarpStarfield scrollProgress={scrollVal} />}
+        {/* ── 1. Warp-Speed Canvas Starfield (with scale & fade on departure) ── */}
+        {mounted && (
+          <motion.div
+            style={{
+              scale: starfieldScale,
+              opacity: starfieldOpacity,
+            }}
+            className="absolute inset-0 pointer-events-none"
+          >
+            <WarpStarfield scrollProgress={scrollVal} />
+          </motion.div>
+        )}
 
         {/* ── 2. Cosmic Celestial Horizon & Morphing Concave Eclipse Arc ── */}
         {mounted && (
@@ -134,40 +174,49 @@ export default function HeroSection() {
         {/* ═════════════════════════════════════════════════════════
             STATE 1: HERO VIEW (Visible at scroll 0%)
             ═════════════════════════════════════════════════════════ */}
-        <motion.div
-          style={{
-            opacity: heroOpacity,
-            y: heroY,
-            scale: heroScale,
-            pointerEvents: scrollVal < 0.2 ? 'auto' : 'none',
-          }}
+        <div
+          style={{ pointerEvents: scrollVal < 0.2 ? 'auto' : 'none' }}
           className="absolute inset-x-0 top-0 z-20 flex flex-col items-center text-center px-4 pt-28 sm:pt-32"
         >
-          {/* Badge: "Hello, I'm Nikhil 👋" */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full bg-[#12131a]/80 backdrop-blur-md border border-white/[0.1] shadow-lg">
+          {/* Badge: "Hello, I'm Nikhil 👋" (Pill with departure transform) */}
+          <motion.div
+            style={{ opacity: pillOpacity, y: pillY }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full bg-[#12131a]/80 backdrop-blur-md border border-white/[0.1] shadow-lg"
+          >
             <span className="text-xs sm:text-sm font-medium text-zinc-200">
               Hello, I&apos;m Nikhil <span className="inline-block animate-pulse">👋</span>
             </span>
-          </div>
+          </motion.div>
 
-          {/* Main H1 Heading */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.08] max-w-4xl drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)]">
+          {/* Main H1 Heading (with departure opacity, scale, and y) */}
+          <motion.h1
+            style={{
+              opacity: headlineOpacity,
+              y: headlineY,
+              scale: headlineScale,
+            }}
+            className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.08] max-w-4xl drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)]"
+          >
             Architecting Scalable<br />
             Web, Machine Learning<br />
             &amp; AI
-          </h1>
+          </motion.h1>
 
           {/* Subtitle / Focus domains */}
-          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-5 text-zinc-400 text-xs sm:text-sm">
+          <motion.div
+            style={{ opacity: subdomainsOpacity, y: subdomainsY }}
+            className="flex flex-wrap items-center justify-center gap-2.5 mt-5 text-zinc-400 text-xs sm:text-sm"
+          >
             <span>Full Stack Developer</span>
             <span className="text-violet-500 font-bold">•</span>
             <span>Machine Learning</span>
             <span className="text-violet-500 font-bold">•</span>
             <span>Data Science &amp; Automation</span>
-          </div>
+          </motion.div>
 
-          {/* Scroll cue: "/ SCROLL TO CONNECT /" */}
-          <button
+          {/* Scroll cue: "/ SCROLL TO CONNECT /" (with subtle breathing bounce: y: [0, 6, 0]) */}
+          <motion.button
+            style={{ opacity: hintOpacity, y: hintY }}
             onClick={scrollToConnect}
             className="mt-7 flex flex-col items-center gap-1.5 cursor-pointer group focus:outline-none transition-transform hover:scale-105"
             aria-label="Scroll to connect"
@@ -176,50 +225,61 @@ export default function HeroSection() {
               / SCROLL TO CONNECT /
             </span>
             <motion.div
-              animate={{ y: [0, 5, 0] }}
+              animate={{ y: [0, 6, 0] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
             >
               <ChevronDown className="w-4 h-4 text-[#71717A] group-hover:text-violet-300 transition-colors" />
             </motion.div>
-          </button>
-        </motion.div>
+          </motion.button>
+        </div>
 
         {/* ═════════════════════════════════════════════════════════
-            STATE 2: "Let's build something great" (Scroll 30% - 60%)
+            STATE 2: "Let's build something great" (Scroll Phase 3)
             Positioned above and inside the concave glowing eclipse arc
             ═════════════════════════════════════════════════════════ */}
-        <motion.div
-          style={{
-            opacity: connectOpacity,
-            y: connectY,
-            scale: connectScale,
-            pointerEvents: scrollVal >= 0.25 ? 'auto' : 'none',
-          }}
+        <div
+          style={{ pointerEvents: scrollVal >= 0.6 ? 'auto' : 'none' }}
           className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 max-w-3xl mx-auto -translate-y-8 sm:-translate-y-12"
         >
           {/* Status Badge: "● AVAILABLE FOR WORK" */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#12131c]/90 border border-white/[0.1] shadow-md backdrop-blur-md mb-4">
+          <motion.div
+            style={{ opacity: statusBadgeOpacity, y: statusBadgeY }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#12131c]/90 border border-white/[0.1] shadow-md backdrop-blur-md mb-4"
+          >
             <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#10B981] animate-pulse" />
             <span className="text-[11px] font-semibold text-zinc-300 tracking-[0.18em] uppercase font-mono">
               Available For Work
             </span>
-          </div>
+          </motion.div>
 
           {/* Headline: "Let's build something great" */}
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-tight drop-shadow-[0_4px_40px_rgba(0,0,0,0.95)]">
+          <motion.h2
+            style={{
+              opacity: connectHeadingOpacity,
+              y: connectHeadingY,
+              scale: connectHeadingScale,
+            }}
+            className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-tight drop-shadow-[0_4px_40px_rgba(0,0,0,0.95)]"
+          >
             Let&apos;s build something{' '}
             <span className="text-[#a855f7] font-serif-italic font-normal drop-shadow-[0_0_35px_rgba(168,85,247,0.85)]">
               great
             </span>
-          </h2>
+          </motion.h2>
 
           {/* Subtitle */}
-          <p className="text-zinc-300/80 text-sm sm:text-base md:text-lg max-w-lg mx-auto leading-relaxed mt-4">
+          <motion.p
+            style={{ opacity: connectSubOpacity, y: connectSubY }}
+            className="text-zinc-300/80 text-sm sm:text-base md:text-lg max-w-lg mx-auto leading-relaxed mt-4"
+          >
             Product design, front-end and AI-accelerated delivery — end to end.
-          </p>
+          </motion.p>
 
           {/* CTA Button: "Connect Now" (resting right above the glowing curve) */}
-          <div className="mt-7">
+          <motion.div
+            style={{ opacity: ctaOpacity, y: ctaY, scale: ctaScale }}
+            className="mt-7"
+          >
             <button
               onClick={() => setFormOpen(true)}
               className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0d0e18]/90 border border-violet-500/40 text-white font-semibold text-sm transition-all duration-300 hover:border-violet-400 hover:bg-[#161729] hover:shadow-[0_0_35px_rgba(139,92,246,0.4)] hover:scale-105 active:scale-95 cursor-pointer shadow-lg"
@@ -228,14 +288,15 @@ export default function HeroSection() {
               <span>Connect Now</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </button>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         {/* ── Metadata below the glowing concave curve (State 2) ── */}
         <motion.div
           style={{
             opacity: metaOpacity,
-            pointerEvents: scrollVal >= 0.35 ? 'auto' : 'none',
+            y: metaY,
+            pointerEvents: scrollVal >= 0.75 ? 'auto' : 'none',
           }}
           className="absolute bottom-16 inset-x-0 z-20 flex flex-col items-center gap-3 text-center pointer-events-none"
         >

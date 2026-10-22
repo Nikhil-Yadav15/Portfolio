@@ -60,15 +60,22 @@ function PurpleGLTFModel({ mouseX = 0, scrollProgress = 0 }) {
       mouseX * 0.15,
       0.06
     );
+
+    // Phase 2 Transformation: smooth scaling & subtle elevation as scroll progresses
+    const t = Math.min(Math.max((scrollProgress - 0.15) / 0.45, 0), 1);
+    const scaleBase = 1.35 * (1 + t * 0.65);
+    groupRef.current.scale.set(scaleBase * (1 + t * 0.35), scaleBase, scaleBase);
+    groupRef.current.position.y = -1.58 + t * 0.4;
   });
 
   if (!scene) return null;
 
   return (
-    // Tilted forward slightly (0.3 rad) so the upper accretion arch faces camera like an Einstein ring
+    // Positioned slightly to the left (-0.22) to align dead-center over the aperture button,
+    // and elevated to -1.58 so the glowing accretion arch rises majestically above the horizon
     <group
       ref={groupRef}
-      position={[0, -1.95, 0]}
+      position={[-0.22, -1.58, 0]}
       rotation={[0.3, 0, 0]}
       scale={[1.35, 1.35, 1.35]}
     >

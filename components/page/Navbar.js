@@ -57,9 +57,9 @@ export default function DarkNavbar({
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className={cn(
-            "pointer-events-auto flex items-center justify-between gap-6 px-4 py-2 sm:px-6 sm:py-2.5 rounded-full transition-all duration-300",
-            "bg-[#090a0f]/80 backdrop-blur-xl border border-white/[0.1] shadow-2xl shadow-black/60",
-            scrolled ? "border-violet-500/30 bg-[#090a0f]/90" : "border-white/[0.08]",
+            "pointer-events-auto flex items-center justify-between gap-6 px-4 py-2 sm:px-6 sm:py-2.5 rounded-full transition-all duration-300 max-w-[860px] w-[90%]",
+            "bg-[#0d0d12]/70 backdrop-blur-xl border border-white/[0.12] shadow-[0px_8px_32px_rgba(0,0,0,0.45)]",
+            scrolled ? "border-violet-500/30 bg-[#0d0d12]/85" : "border-white/[0.12]",
             desktopClassName
           )}
         >

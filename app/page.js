@@ -8,19 +8,54 @@ import TechStack from '@/components/page/TechStack';
 import ContactSection from '@/components/page/ContactSection';
 import { useNav } from '@/components/contexts/NavigationContext';
 
+import Lenis from 'lenis';
+
 export default function PortfolioPage() {
   const { toNavigate, setToNavigate, setCurrentSection } = useNav();
   const observerRef = useRef(null);
+  const lenisRef = useRef(null);
 
-  // Smooth scroll handling from Navbar clicks
+  // Initialize Lenis with exact user physics parameters for smooth friction & zero jitter
+  useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.08,
+      duration: 1.2,
+      wheelMultiplier: 0.85,
+      touchMultiplier: 1.5,
+      smoothTouch: false,
+    });
+    lenisRef.current = lenis;
+
+    let rafId;
+    function raf(time) {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    }
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, []);
+
+  // Smooth scroll handling from Navbar clicks using Lenis
   useEffect(() => {
     if (toNavigate) {
       if (toNavigate === 'hero') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(0, { duration: 1.2 });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       } else {
         const targetElement = document.getElementById(toNavigate);
         if (targetElement) {
-          targetElement.scrollIntoView({ behavior: 'smooth' });
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(targetElement, { duration: 1.2, offset: -20 });
+          } else {
+            targetElement.scrollIntoView({ behavior: 'smooth' });
+          }
         }
       }
       setToNavigate(null);
