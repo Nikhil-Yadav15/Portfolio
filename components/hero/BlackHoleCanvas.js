@@ -65,11 +65,21 @@ function PurpleGLTFModel({ mouseXRef, scrollRef }) {
       0.06
     );
 
-    // Phase 2 Transformation: smooth scaling & subtle elevation as scroll progresses
-    const t = Math.min(Math.max((sp - 0.15) / 0.45, 0), 1);
-    const scaleBase = 1.35 * (1 + t * 0.65);
-    groupRef.current.scale.set(scaleBase * (1 + t * 0.35), scaleBase, scaleBase);
-    groupRef.current.position.y = -1.58 + t * 0.4;
+    // Phase 2 Transformation: dramatic horizontal expansion & flattening dome
+    // Maps scrollProgress from 0.04 to 0.58
+    const t = Math.min(Math.max((sp - 0.04) / 0.54, 0), 1);
+    const easeT = t * t * (3 - 2 * t);
+
+    // Dramatic horizontal expansion (scaleX: 1.35 -> 5.85) flattening the dome across the screen
+    groupRef.current.scale.x = THREE.MathUtils.lerp(1.35, 5.85, easeT);
+    groupRef.current.scale.y = THREE.MathUtils.lerp(1.35, 0.72, easeT);
+    groupRef.current.scale.z = THREE.MathUtils.lerp(1.35, 2.4, easeT);
+
+    // Focal center shifts upward from bottom horizon (-1.58 -> -0.68)
+    groupRef.current.position.y = THREE.MathUtils.lerp(-1.58, -0.68, easeT);
+
+    // Tilts slightly flatter into horizontal planar horizon
+    groupRef.current.rotation.x = THREE.MathUtils.lerp(0.3, 0.12, easeT);
   });
 
   if (!scene) return null;

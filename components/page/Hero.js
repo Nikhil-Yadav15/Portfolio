@@ -117,6 +117,13 @@ export default function HeroSection() {
     }
   };
 
+  const scrollToProjects = () => {
+    const projEl = document.getElementById('projects');
+    if (projEl) {
+      projEl.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   const { register, handleSubmit, reset, formState: { errors } } = useForm({
     resolver: zodResolver(schema),
   });
@@ -144,10 +151,10 @@ export default function HeroSection() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[200vh] select-none bg-[#050507]"
+      className="relative w-full h-[200vh] select-none bg-[#030007]"
     >
       {/* ═══ Sticky Viewport (100vh) — holds both states with seamless transition ═══ */}
-      <div className="sticky top-0 w-full h-screen overflow-hidden bg-[#050507]">
+      <div className="sticky top-0 w-full h-screen overflow-hidden bg-[#030007]">
 
         {/* ── 1. Warp-Speed Canvas Starfield (with scale & fade on departure) ── */}
         {mounted && (
@@ -178,34 +185,33 @@ export default function HeroSection() {
           style={{ pointerEvents: scrollVal < 0.2 ? 'auto' : 'none' }}
           className="absolute inset-x-0 top-0 z-20 flex flex-col items-center text-center px-4 pt-28 sm:pt-32"
         >
-          {/* Badge: "Hello, I'm Nikhil 👋" (Pill with departure transform) */}
+          {/* Badge: "Hello, I'm Nikhil ✨" */}
           <motion.div
             style={{ opacity: pillOpacity, y: pillY }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full bg-[#12131a]/80 backdrop-blur-md border border-white/[0.1] shadow-lg"
+            className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full bg-white/[0.05] border border-white/[0.12] backdrop-blur-md shadow-lg"
           >
-            <span className="text-xs sm:text-sm font-medium text-zinc-200">
-              Hello, I&apos;m Nikhil <span className="inline-block animate-pulse">👋</span>
+            <span className="text-xs sm:text-[13px] font-medium text-zinc-200 tracking-[0.04em]">
+              Hello, I&apos;m Nikhil ✨
             </span>
           </motion.div>
 
-          {/* Main H1 Heading (with departure opacity, scale, and y) */}
+          {/* Main H1 Heading */}
           <motion.h1
             style={{
               opacity: headlineOpacity,
               y: headlineY,
               scale: headlineScale,
             }}
-            className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.08] max-w-4xl drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)]"
+            className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-[-0.03em] text-white leading-[1.15] max-w-4xl drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)]"
           >
-            Architecting Scalable<br />
-            Web, Machine Learning<br />
-            &amp; AI
+            Architecting Scalable UX,<br />
+            Code &amp; AI
           </motion.h1>
 
           {/* Subtitle / Focus domains */}
           <motion.div
             style={{ opacity: subdomainsOpacity, y: subdomainsY }}
-            className="flex flex-wrap items-center justify-center gap-2.5 mt-5 text-zinc-400 text-xs sm:text-sm"
+            className="flex flex-wrap items-center justify-center gap-2.5 mt-5 text-[#A19EB3] text-xs sm:text-sm font-normal"
           >
             <span>Full Stack Developer</span>
             <span className="text-violet-500 font-bold">•</span>
@@ -214,21 +220,21 @@ export default function HeroSection() {
             <span>Data Science &amp; Automation</span>
           </motion.div>
 
-          {/* Scroll cue: "/ SCROLL TO CONNECT /" (with subtle breathing bounce: y: [0, 6, 0]) */}
+          {/* Scroll cue: "SCROLL TO CONNECT" with downward chevron */}
           <motion.button
             style={{ opacity: hintOpacity, y: hintY }}
             onClick={scrollToConnect}
             className="mt-7 flex flex-col items-center gap-1.5 cursor-pointer group focus:outline-none transition-transform hover:scale-105"
             aria-label="Scroll to connect"
           >
-            <span className="text-[11px] uppercase tracking-[0.22em] text-[#71717A] group-hover:text-white transition-colors font-mono">
-              / SCROLL TO CONNECT /
+            <span className="text-[11px] uppercase tracking-[0.2em] text-[#7E7896] group-hover:text-white transition-colors font-mono font-medium">
+              SCROLL TO CONNECT
             </span>
             <motion.div
               animate={{ y: [0, 6, 0] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
             >
-              <ChevronDown className="w-4 h-4 text-[#71717A] group-hover:text-violet-300 transition-colors" />
+              <ChevronDown className="w-4 h-4 text-[#7E7896] group-hover:text-violet-300 transition-colors" />
             </motion.div>
           </motion.button>
         </div>
@@ -241,14 +247,14 @@ export default function HeroSection() {
           style={{ pointerEvents: scrollVal >= 0.6 ? 'auto' : 'none' }}
           className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 max-w-3xl mx-auto -translate-y-8 sm:-translate-y-12"
         >
-          {/* Status Badge: "● AVAILABLE FOR WORK" */}
+          {/* Status Badge: "• AVAILABLE FOR WORK" */}
           <motion.div
             style={{ opacity: statusBadgeOpacity, y: statusBadgeY }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#12131c]/90 border border-white/[0.1] shadow-md backdrop-blur-md mb-4"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-violet-500/25 shadow-[0_0_15px_rgba(168,85,247,0.15)] backdrop-blur-md mb-4"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#10B981] animate-pulse" />
-            <span className="text-[11px] font-semibold text-zinc-300 tracking-[0.18em] uppercase font-mono">
-              Available For Work
+            <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shadow-[0_0_8px_#c084fc] animate-pulse" />
+            <span className="text-[11px] font-medium text-violet-300 tracking-[0.04em] font-mono">
+              • AVAILABLE FOR WORK
             </span>
           </motion.div>
 
@@ -259,10 +265,10 @@ export default function HeroSection() {
               y: connectHeadingY,
               scale: connectHeadingScale,
             }}
-            className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-tight drop-shadow-[0_4px_40px_rgba(0,0,0,0.95)]"
+            className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-[-0.025em] text-white leading-[1.2] drop-shadow-[0_4px_40px_rgba(0,0,0,0.95)]"
           >
             Let&apos;s build something{' '}
-            <span className="text-[#a855f7] font-serif-italic font-normal drop-shadow-[0_0_35px_rgba(168,85,247,0.85)]">
+            <span className="text-[#c084fc] font-serif italic font-normal drop-shadow-[0_0_35px_rgba(168,85,247,0.85)]">
               great
             </span>
           </motion.h2>
@@ -270,7 +276,7 @@ export default function HeroSection() {
           {/* Subtitle */}
           <motion.p
             style={{ opacity: connectSubOpacity, y: connectSubY }}
-            className="text-zinc-300/80 text-sm sm:text-base md:text-lg max-w-lg mx-auto leading-relaxed mt-4"
+            className="text-[#A19EB3] text-sm sm:text-base md:text-lg max-w-[540px] mx-auto leading-[1.6] mt-4"
           >
             Product design, front-end and AI-accelerated delivery — end to end.
           </motion.p>
@@ -291,19 +297,19 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* ── Metadata below the glowing concave curve (State 2) ── */}
+        {/* ── Geographical & Availability Metadata (Directly below the lowest trough) ── */}
         <motion.div
           style={{
             opacity: metaOpacity,
             y: metaY,
             pointerEvents: scrollVal >= 0.75 ? 'auto' : 'none',
           }}
-          className="absolute bottom-16 inset-x-0 z-20 flex flex-col items-center gap-3 text-center pointer-events-none"
+          className="absolute bottom-20 sm:bottom-24 inset-x-0 z-20 flex flex-col items-center gap-2 text-center pointer-events-none"
         >
-          <span className="text-[11px] sm:text-xs font-mono tracking-[0.22em] text-zinc-400 uppercase">
-            NEW DELHI, INDIA · AVAILABLE FOR WORK
+          <span className="text-[11px] font-mono tracking-[0.2em] text-[#7E7896] uppercase font-medium">
+            PUNE • AVAILABLE JUN 2026
           </span>
-          <div className="flex gap-4 text-zinc-400 pointer-events-auto">
+          <div className="flex gap-4 text-zinc-400 mt-1 pointer-events-auto">
             <a
               href="https://github.com/Nikhil-Yadav15"
               target="_blank"
@@ -325,6 +331,23 @@ export default function HeroSection() {
           </div>
         </motion.div>
 
+        {/* ── Portfolio Continuation Prompt: Centered at the bottom edge ── */}
+        <motion.div
+          style={{
+            opacity: metaOpacity,
+            pointerEvents: scrollVal >= 0.75 ? 'auto' : 'none',
+          }}
+          className="absolute bottom-6 inset-x-0 z-20 flex justify-center"
+        >
+          <button
+            onClick={scrollToProjects}
+            className="group inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#12131c]/80 border border-white/10 hover:border-violet-500/40 backdrop-blur-md text-[11px] font-mono tracking-[0.2em] text-zinc-400 hover:text-white transition-all shadow-lg hover:shadow-violet-500/20 cursor-pointer"
+          >
+            <span>PORTFOLIO</span>
+            <ChevronDown className="w-3.5 h-3.5 text-zinc-400 group-hover:text-violet-300 group-hover:translate-y-0.5 transition-all" />
+          </button>
+        </motion.div>
+
         {/* ── Floating Control: Bottom-Left Stylized 'N' Icon Button ── */}
         <div className="fixed bottom-6 left-6 z-30 pointer-events-auto">
           <button
@@ -335,28 +358,6 @@ export default function HeroSection() {
             <span className="font-bold text-xs tracking-tight text-zinc-300 group-hover:text-white transition-colors">
               N
             </span>
-          </button>
-        </div>
-
-        {/* ── Floating Control: Bottom-Center Anchor Toggle on Horizon Arc ── */}
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 pointer-events-auto">
-          <button
-            onClick={scrollToConnect}
-            aria-label="Scroll or explore"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0a0b10]/90 border border-white/20 shadow-2xl flex items-center justify-center text-zinc-300 hover:text-white hover:scale-110 hover:border-violet-400 transition-all cursor-pointer backdrop-blur-md group"
-          >
-            <svg
-              className="w-4 h-4 text-violet-300 group-hover:text-white transition-colors"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <path d="M12 3a9 9 0 0 1 6.36 15.36L12 12" />
-              <path d="M12 3a9 9 0 0 0-6.36 15.36L12 12" />
-              <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-            </svg>
           </button>
         </div>
       </div>

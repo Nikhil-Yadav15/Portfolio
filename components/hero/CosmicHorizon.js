@@ -1,83 +1,81 @@
 'use client';
 
 import React from 'react';
-import { motion } from 'framer-motion';
-
 import BlackHoleCanvas from '@/components/hero/BlackHoleCanvas';
 
 /**
  * CosmicHorizon
- * Perfect 1:1 implementation matching Reference:
- * 1. State 1 (scroll = 0):
- *    - Real 3D GLB Black Hole model (blackhole_purple.glb)
- *    - Recolored from yellow to electric purple with incandescent blazing white core
- *    - Rotating 3D accretion disk animation (Take 001, 48 channels)
- *    - Interactive mouse parallax & Postprocessing Bloom
- *    - Horizontal relativistic light sweeps along the bottom horizon line
- *    - Soft atmospheric violet diffusion lighting up the lower sky
- * 2. State 2 (on scroll down):
- *    - State 1 crossfades cleanly as the curve inverts into the massive concave eclipse arc
- *    - Perspective grid floor appears below the concave curve
- *    - At scroll = 0, State 2 is completely hidden (opacity 0)
+ * Scroll-driven morphological transformation:
+ * - State 1: 3D purple GLB black hole dome at rest (x: 50%, y: 100%)
+ * - Scroll Morph:
+ *   - 3D Black Hole unrolls horizontally (scaleX: 1.35 -> 5.85) & flattens (scaleY: 1.35 -> 0.72)
+ *   - SVG curve ignites and dynamically interpolates its control points:
+ *     start_path_dome: M 0 1000 Q 500 680 1000 1000 L 1000 1000 L 0 1000 Z
+ *     end_path_curve:  M 0 640  Q 500 780 1000 640  L 1000 1000 L 0 1000 Z
+ *   - Razor-sharp neon white laser edge with vibrant violet atmospheric bloom
+ *   - Deep cosmic void (#030007) and subtle vertical rays downwards
+ *   - Perspective grid floor appearing underneath the concave curve
+ * - State 1 3D model is permanently mounted (zero reload delay on reverse scroll)
  */
 const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0, mouseX = 0, mouseY = 0 }) {
-  // Phase 2 Transformation (30% -> 70%):
-  // At scrollProgress <= 0.30: State 1 is fully active (p=0)
-  // At scrollProgress >= 0.70: State 2 is fully active (p=1)
-  const p = Math.min(Math.max((scrollProgress - 0.30) / 0.38, 0), 1);
+  // Continuous scroll progress for the morphological transformation
+  const morphT = Math.min(Math.max((scrollProgress - 0.06) / 0.54, 0), 1);
+  const easeMorph = morphT * morphT * (3 - 2 * morphT);
 
-  // State 1 fades out between 0.30 and 0.58
-  const state1Progress = Math.min(Math.max((scrollProgress - 0.28) / 0.28, 0), 1);
+  // SVG coordinate interpolation (1000 x 1000 coordinate system)
+  // Dome -> Wide sweeping concave horizon higher on left/right and dipping in center
+  const ySides = 1000 - easeMorph * 360; // 1000 -> 640 (~64% viewport height)
+  const cyCenter = 680 + easeMorph * 100; // 680 -> 780 (midpoint dips to ~71% viewport height)
+
+  const curvePath = `M 0 ${ySides.toFixed(1)} Q 500 ${cyCenter.toFixed(1)} 1000 ${ySides.toFixed(1)}`;
+  const fillPath = `M 0 ${ySides.toFixed(1)} Q 500 ${cyCenter.toFixed(1)} 1000 ${ySides.toFixed(1)} L 1000 1000 L 0 1000 Z`;
+
+  // Curve visibility and glow ignition:
+  // Starts appearing as scroll starts (0.08 -> 0.36)
+  const curveOpacity = Math.min(Math.max((scrollProgress - 0.08) / 0.28, 0), 1);
+
+  // State 1 3D Black Hole fade:
+  // Fades out between 0.20 and 0.58 as the flattened black hole merges into the glowing SVG curve
+  const state1Progress = Math.min(Math.max((scrollProgress - 0.20) / 0.38, 0), 1);
   const state1Opacity = 1 - state1Progress;
-  const state1Scale = 1 + p * 0.8;
 
-  // State 2 concave arc reveals between 0.38 and 0.70
-  const state2Opacity = Math.min(Math.max((scrollProgress - 0.36) / 0.30, 0), 1);
-
-  // Perspective grid: opacity: [0, 0.35], y: [60, 0]
+  // Perspective grid underneath concave curve (appears 0.44 -> 0.72)
   const gridProgress = Math.min(Math.max((scrollProgress - 0.44) / 0.28, 0), 1);
   const gridOpacity = gridProgress * 0.35;
-  const gridY = (1 - gridProgress) * 60;
-
-  // SVG coordinate system for State 2 concave arc (1440 x 900)
-  const yEnds = 440;
-  const cyDip = 620;
-  const concaveArcPath = `M 0 ${yEnds} Q 720 ${cyDip} 1440 ${yEnds}`;
-  const concaveFillPath = `M 0 ${yEnds} Q 720 ${cyDip} 1440 ${yEnds} L 1440 900 L 0 900 Z`;
+  const gridY = (1 - gridProgress) * 50;
 
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden z-10">
 
       {/* ════════════════════════════════════════════════════════════
-          STATE 1: THE 3D CELESTIAL PURPLE BLACK HOLE
-          Permanently mounted to keep WebGL context & shaders warm in GPU VRAM.
-          Smoothly toggles opacity/visibility without unmounting or reload lag.
+          STATE 1: 3D CELESTIAL PURPLE BLACK HOLE
+          Permanently mounted to prevent GPU reload delay on reverse scroll.
+          Unrolls & flattens horizontally as scroll progresses.
           ════════════════════════════════════════════════════════════ */}
       <div
         className="absolute inset-0 pointer-events-none flex flex-col justify-end items-center"
         style={{
           opacity: state1Opacity,
-          transform: `translateY(${p * 45}px) scale(${state1Scale})`,
           visibility: state1Opacity > 0.002 ? 'visible' : 'hidden',
           transition: 'opacity 0.05s linear',
         }}
       >
-        {/* ── Atmospheric Soft Violet Radial Diffusion Canopy ── */}
+        {/* Atmospheric Soft Violet Radial Diffusion Canopy */}
         <div
           className="absolute bottom-0 inset-x-0 h-[60vh] pointer-events-none"
           style={{
             background:
-              'radial-gradient(ellipse 95% 75% at 50% 100%, rgba(147, 51, 234, 0.55) 0%, rgba(124, 58, 237, 0.32) 30%, rgba(76, 29, 149, 0.12) 60%, transparent 88%)',
+              'radial-gradient(ellipse 95% 75% at 50% 100%, rgba(139, 92, 246, 0.50) 0%, rgba(124, 58, 237, 0.28) 30%, rgba(76, 29, 149, 0.12) 60%, transparent 88%)',
             filter: 'blur(28px)',
           }}
         />
 
-        {/* ── 3D Black Hole Canvas (Real GLB Model with Purple Textures & Bloom) ── */}
+        {/* 3D Black Hole Canvas (GLB Model with Purple Textures, Bloom & Dynamic Morph) */}
         <div className="relative w-full h-[520px] sm:h-[600px] md:h-[680px] flex items-end justify-center pointer-events-none">
           <BlackHoleCanvas mouseX={mouseX} scrollProgress={scrollProgress} />
         </div>
 
-        {/* ── Horizontal Relativistic Light Sweeps along the bottom horizon ── */}
+        {/* Relativistic Light Sweep along the initial bottom horizon */}
         <div className="absolute bottom-0 inset-x-0 h-[24px] pointer-events-none overflow-hidden">
           <div
             className="w-full h-[2px] absolute bottom-[2px]"
@@ -91,101 +89,121 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0, mo
       </div>
 
       {/* ════════════════════════════════════════════════════════════
-          STATE 2: SCROLL-INVERTED CONCAVE ECLIPSE ARC
-          Permanently warm, crossfades smoothly on scroll
+          STATE 2: MORPHOLOGICAL SVG CONCAVE HORIZON CURVE
+          Continuous control-point interpolation unrolls from the dome into
+          the wide concave horizon. Ignites with razor-sharp neon laser edge & bloom.
           ════════════════════════════════════════════════════════════ */}
       <div
-        className="absolute inset-0 pointer-events-none transition-opacity duration-200"
+        className="absolute inset-0 pointer-events-none transition-opacity duration-150"
         style={{
-          opacity: state2Opacity,
-          visibility: state2Opacity > 0.002 ? 'visible' : 'hidden',
+          opacity: curveOpacity,
+          visibility: curveOpacity > 0.002 ? 'visible' : 'hidden',
         }}
       >
-          <svg
-            className="absolute inset-0 w-full h-full"
-            viewBox="0 0 1440 900"
-            preserveAspectRatio="none"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <defs>
-              <filter id="concaveBloomFilter" x="-20%" y="-30%" width="140%" height="180%">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="blur1" />
-                <feGaussianBlur in="SourceGraphic" stdDeviation="12" result="blur2" />
-                <feGaussianBlur in="SourceGraphic" stdDeviation="28" result="blur3" />
-                <feMerge>
-                  <feMergeNode in="blur3" />
-                  <feMergeNode in="blur2" />
-                  <feMergeNode in="blur1" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
+        <svg
+          className="absolute inset-0 w-full h-full"
+          viewBox="0 0 1000 1000"
+          preserveAspectRatio="none"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            {/* Multi-stage feGaussianBlur neon core + soft violet bloom filter */}
+            <filter id="curveNeonGlow" x="-20%" y="-40%" width="140%" height="180%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="2" result="blur1" />
+              <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="coloredBlur" />
+              <feGaussianBlur in="SourceGraphic" stdDeviation="24" result="blur3" />
+              <feMerge>
+                <feMergeNode in="blur3" />
+                <feMergeNode in="coloredBlur" />
+                <feMergeNode in="blur1" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
 
-              <radialGradient id="concaveSpaceGradient" cx="50%" cy="100%" r="90%">
-                <stop offset="0%" stopColor="#1a0833" stopOpacity="0.88" />
-                <stop offset="48%" stopColor="#0d041c" stopOpacity="0.92" />
-                <stop offset="100%" stopColor="#050508" stopOpacity="0.98" />
-              </radialGradient>
+            {/* Deep cosmic void fill gradient underneath the curve */}
+            <radialGradient id="voidSpaceGrad" cx="50%" cy="85%" r="85%">
+              <stop offset="0%" stopColor="#4C1D95" stopOpacity="0.55" />
+              <stop offset="35%" stopColor="#1A0833" stopOpacity="0.85" />
+              <stop offset="70%" stopColor="#0B0314" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#030007" stopOpacity="1" />
+            </radialGradient>
 
-              <linearGradient id="concaveLineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.85" />
-                <stop offset="25%" stopColor="#c084fc" stopOpacity="0.95" />
-                <stop offset="50%" stopColor="#ffffff" stopOpacity="1" />
-                <stop offset="75%" stopColor="#c084fc" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.85" />
-              </linearGradient>
+            {/* Razor-sharp neon white laser-edge gradient */}
+            <linearGradient id="neonLaserGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.75" />
+              <stop offset="25%" stopColor="#C084FC" stopOpacity="0.95" />
+              <stop offset="50%" stopColor="#FFFFFF" stopOpacity="1" />
+              <stop offset="75%" stopColor="#C084FC" stopOpacity="0.95" />
+              <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.75" />
+            </linearGradient>
 
-              <linearGradient id="concaveAuraGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#6d28d9" stopOpacity="0.3" />
-                <stop offset="50%" stopColor="#a855f7" stopOpacity="0.85" />
-                <stop offset="100%" stopColor="#6d28d9" stopOpacity="0.3" />
-              </linearGradient>
-            </defs>
+            {/* Volumetric violet aura gradient */}
+            <linearGradient id="violetAuraGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#6D28D9" stopOpacity="0.25" />
+              <stop offset="50%" stopColor="#A855F7" stopOpacity="0.8" />
+              <stop offset="100%" stopColor="#6D28D9" stopOpacity="0.25" />
+            </linearGradient>
 
-            {/* Deep space void below concave arc */}
-            <path d={concaveFillPath} fill="url(#concaveSpaceGradient)" />
+            {/* Subtle vertical light rays / diffusions cast downwards */}
+            <linearGradient id="verticalBeamsGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.02" />
+              <stop offset="20%" stopColor="#A855F7" stopOpacity="0.08" />
+              <stop offset="35%" stopColor="#8B5CF6" stopOpacity="0.03" />
+              <stop offset="50%" stopColor="#C084FC" stopOpacity="0.12" />
+              <stop offset="65%" stopColor="#8B5CF6" stopOpacity="0.03" />
+              <stop offset="80%" stopColor="#A855F7" stopOpacity="0.08" />
+              <stop offset="100%" stopColor="#8B5CF6" stopOpacity="0.02" />
+            </linearGradient>
+          </defs>
 
-            {/* Layer 1: Wide violet aura */}
-            <path
-              d={concaveArcPath}
-              stroke="url(#concaveAuraGrad)"
-              strokeWidth="36"
-              strokeLinecap="round"
-              style={{ filter: 'blur(24px)', opacity: 0.85 }}
-            />
+          {/* 1. Deep cosmic space void beneath curve */}
+          <path d={fillPath} fill="url(#voidSpaceGrad)" />
 
-            {/* Layer 2: Medium electric purple accretion glow */}
-            <path
-              d={concaveArcPath}
-              stroke="#a855f7"
-              strokeWidth="14"
-              strokeLinecap="round"
-              style={{ filter: 'blur(7px)', opacity: 0.95 }}
-            />
+          {/* 2. Vertical light diffusions cast downwards */}
+          <path d={fillPath} fill="url(#verticalBeamsGrad)" style={{ mixBlendMode: 'screen' }} />
 
-            {/* Layer 3: Blinding white core rim */}
-            <path
-              d={concaveArcPath}
-              stroke="url(#concaveLineGradient)"
-              strokeWidth="3"
-              strokeLinecap="round"
-              filter="url(#concaveBloomFilter)"
-              style={{
-                filter:
-                  'drop-shadow(0 0 10px #ffffff) drop-shadow(0 0 24px #a855f7) drop-shadow(0 0 60px #7c3aed)',
-              }}
-            />
-          </svg>
+          {/* 3. Wide volumetric atmospheric violet bloom */}
+          <path
+            d={curvePath}
+            stroke="url(#violetAuraGrad)"
+            strokeWidth="36"
+            strokeLinecap="round"
+            style={{ filter: 'blur(28px)', opacity: 0.75 }}
+          />
 
-          {/* Perspective grid floor underneath concave arc (y: [60, 0], opacity: [0, 0.35]) */}
-          <div
-            className="absolute bottom-0 inset-x-0 h-[44vh] perspective-grid pointer-events-none transition-opacity duration-300"
+          {/* 4. Intense electric purple accretion glow */}
+          <path
+            d={curvePath}
+            stroke="#A855F7"
+            strokeWidth="12"
+            strokeLinecap="round"
+            style={{ filter: 'blur(8px)', opacity: 0.9 }}
+          />
+
+          {/* 5. Razor-sharp 2px white neon laser-edge rim */}
+          <path
+            d={curvePath}
+            stroke="url(#neonLaserGrad)"
+            strokeWidth="2"
+            strokeLinecap="round"
+            filter="url(#curveNeonGlow)"
             style={{
-              opacity: gridOpacity,
-              transform: `perspective(600px) rotateX(${68 - p * 8}deg) translateY(${gridY}px)`,
+              filter:
+                'drop-shadow(0 0 6px #FFFFFF) drop-shadow(0 0 16px #A855F7) drop-shadow(0 0 45px #7C3AED)',
             }}
           />
-        </div>
+        </svg>
+
+        {/* Perspective grid floor underneath concave arc */}
+        <div
+          className="absolute bottom-0 inset-x-0 h-[42vh] perspective-grid pointer-events-none transition-opacity duration-300"
+          style={{
+            opacity: gridOpacity,
+            transform: `perspective(600px) rotateX(${68 - easeMorph * 8}deg) translateY(${gridY}px)`,
+          }}
+        />
+      </div>
     </div>
   );
 });
