@@ -117,10 +117,10 @@ export default function HeroSection() {
     }
   };
 
-  const scrollToProjects = () => {
-    const projEl = document.getElementById('projects');
-    if (projEl) {
-      projEl.scrollIntoView({ behavior: 'smooth' });
+  const scrollToNextSection = () => {
+    const nextEl = document.getElementById('about');
+    if (nextEl) {
+      nextEl.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
@@ -339,10 +339,10 @@ export default function HeroSection() {
           className="absolute bottom-6 inset-x-0 z-20 flex justify-center"
         >
           <button
-            onClick={scrollToProjects}
+            onClick={scrollToNextSection}
             className="group inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#12131c]/80 border border-white/10 hover:border-violet-500/40 backdrop-blur-md text-[11px] font-mono tracking-[0.2em] text-zinc-400 hover:text-white transition-all shadow-lg hover:shadow-violet-500/20 cursor-pointer"
           >
-            <span>PORTFOLIO</span>
+            <span>ABOUT</span>
             <ChevronDown className="w-3.5 h-3.5 text-zinc-400 group-hover:text-violet-300 group-hover:translate-y-0.5 transition-all" />
           </button>
         </motion.div>

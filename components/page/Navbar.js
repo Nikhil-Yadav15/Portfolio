@@ -18,7 +18,6 @@ export default function DarkNavbar({
   const { currentSection, setToNavigate } = useNav();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [isDark, setIsDark] = useState(true);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,28 +27,14 @@ export default function DarkNavbar({
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const toggleTheme = () => {
-    setIsDark((prev) => {
-      const next = !prev;
-      if (typeof document !== 'undefined') {
-        if (next) {
-          document.documentElement.classList.add('dark');
-        } else {
-          document.documentElement.classList.remove('dark');
-        }
-      }
-      return next;
-    });
-  };
-
   const onResumeClick = useCallback(() => {
     window.open('/resume.pdf', '_blank');
   }, []);
 
   const navLinks = useMemo(
     () => [
+      { id: 'about', label: 'About', action: () => setToNavigate('about') },
       { id: 'projects', label: 'Portfolio', action: () => setToNavigate('projects') },
-      { id: 'about', label: 'Experience', action: () => setToNavigate('about') },
       { id: 'tech', label: 'Tech Stack', action: () => setToNavigate('tech') },
       { id: 'contact', label: 'Contact', action: () => setToNavigate('contact') },
     ],
@@ -115,40 +100,8 @@ export default function DarkNavbar({
                 })}
               </div>
 
-              {/* Desktop Actions: Theme Toggle & Download CV */}
+              {/* Desktop Actions: Download CV */}
               <div className="hidden md:flex items-center gap-4">
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  className="cursor-pointer rounded-full bg-neutral-900 border border-white/10 dark:border-white/20 p-1.5 transition-all duration-300 hover:scale-105 active:scale-95 shadow-md flex items-center justify-center size-8"
-                  aria-label="Toggle theme"
-                >
-                  <span className="sr-only">Toggle theme</span>
-                  <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                    <g
-                      style={{
-                        transform: isDark ? 'rotate(-180deg)' : 'rotate(0deg)',
-                        transformOrigin: '50% 50%',
-                        transformBox: 'fill-box',
-                        transition: 'transform 0.5s ease',
-                      }}
-                    >
-                      <path d="M120 67.5C149.25 67.5 172.5 90.75 172.5 120C172.5 149.25 149.25 172.5 120 172.5" fill="white" />
-                      <path d="M120 67.5C90.75 67.5 67.5 90.75 67.5 120C67.5 149.25 90.75 172.5 120 172.5" fill="black" />
-                    </g>
-                    <path
-                      d="M120 3.75C55.5 3.75 3.75 55.5 3.75 120C3.75 184.5 55.5 236.25 120 236.25C184.5 236.25 236.25 184.5 236.25 120C236.25 55.5 184.5 3.75 120 3.75ZM120 214.5V172.5C90.75 172.5 67.5 149.25 67.5 120C67.5 90.75 90.75 67.5 120 67.5V25.5C172.5 25.5 214.5 67.5 214.5 120C214.5 172.5 172.5 214.5 120 214.5Z"
-                      fill="white"
-                      style={{
-                        transform: isDark ? 'rotate(180deg)' : 'rotate(0deg)',
-                        transformOrigin: '50% 50%',
-                        transformBox: 'fill-box',
-                        transition: 'transform 0.5s ease',
-                      }}
-                    />
-                  </svg>
-                </button>
-
                 <button
                   onClick={onResumeClick}
                   className="inline-flex items-center justify-center whitespace-nowrap text-sm ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 h-9 gap-2 font-medium rounded-full bg-foreground text-background hover:bg-foreground/90 px-6 cursor-pointer"
@@ -157,40 +110,8 @@ export default function DarkNavbar({
                 </button>
               </div>
 
-              {/* Mobile Actions: Theme Toggle & Hamburger */}
+              {/* Mobile Actions: Hamburger */}
               <div className="md:hidden flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  className="cursor-pointer rounded-full bg-neutral-900 border border-white/10 dark:border-white/20 p-1.5 transition-all duration-300 hover:scale-105 active:scale-95 shadow-md flex items-center justify-center size-8"
-                  aria-label="Toggle theme"
-                >
-                  <span className="sr-only">Toggle theme</span>
-                  <svg viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                    <g
-                      style={{
-                        transform: isDark ? 'rotate(-180deg)' : 'rotate(0deg)',
-                        transformOrigin: '50% 50%',
-                        transformBox: 'fill-box',
-                        transition: 'transform 0.5s ease',
-                      }}
-                    >
-                      <path d="M120 67.5C149.25 67.5 172.5 90.75 172.5 120C172.5 149.25 149.25 172.5 120 172.5" fill="white" />
-                      <path d="M120 67.5C90.75 67.5 67.5 90.75 67.5 120C67.5 149.25 90.75 172.5 120 172.5" fill="black" />
-                    </g>
-                    <path
-                      d="M120 3.75C55.5 3.75 3.75 55.5 3.75 120C3.75 184.5 55.5 236.25 120 236.25C184.5 236.25 236.25 184.5 236.25 120C236.25 55.5 184.5 3.75 120 3.75ZM120 214.5V172.5C90.75 172.5 67.5 149.25 67.5 120C67.5 90.75 90.75 67.5 120 67.5V25.5C172.5 25.5 214.5 67.5 214.5 120C214.5 172.5 172.5 214.5 120 214.5Z"
-                      fill="white"
-                      style={{
-                        transform: isDark ? 'rotate(180deg)' : 'rotate(0deg)',
-                        transformOrigin: '50% 50%',
-                        transformBox: 'fill-box',
-                        transition: 'transform 0.5s ease',
-                      }}
-                    />
-                  </svg>
-                </button>
-
                 <button
                   onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                   className="p-1 text-foreground cursor-pointer"

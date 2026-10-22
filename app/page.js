@@ -64,7 +64,7 @@ export default function PortfolioPage() {
 
   // Track active section on scroll to update Navbar pill
   useEffect(() => {
-    const sectionIds = ['hero', 'projects', 'about', 'tech', 'contact'];
+    const sectionIds = ['hero', 'about', 'projects', 'tech', 'contact'];
 
     const handleIntersect = (entries) => {
       entries.forEach((entry) => {
@@ -99,14 +99,14 @@ export default function PortfolioPage() {
         <Hero />
       </section>
 
-      {/* 2. Featured Work (PORTFOLIO — Preserved Expandable Project Cards) */}
-      <section id="projects" className="relative w-full">
-        <Projects />
-      </section>
-
-      {/* 3. About Section (Dual-Column Bento with Photo & Live Metrics) */}
+      {/* 2. About Section (Dual-Column Bento with Photo & Live Metrics) */}
       <section id="about" className="relative w-full">
         <About />
+      </section>
+
+      {/* 3. Featured Work (PORTFOLIO — Preserved Expandable Project Cards) */}
+      <section id="projects" className="relative w-full">
+        <Projects />
       </section>
 
       {/* 4. Software Expertise (Categorized 4-Box Bento Tool Grid) */}
