@@ -50,7 +50,7 @@ export default function HorizontalFeaturedWork() {
         ref={containerRef}
         className="hidden lg:block relative w-full h-[320dvh]"
       >
-        <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col justify-between pt-16 xl:pt-20 pb-8 px-6 xl:px-12 select-none bg-[#060112]">
+        <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col justify-between pt-14 xl:pt-16 pb-4 xl:pb-6 px-6 xl:px-12 select-none bg-[#060112]">
           
           {/* Ambient Cosmic Lighting */}
           <div className="pointer-events-none absolute inset-0 z-0">
