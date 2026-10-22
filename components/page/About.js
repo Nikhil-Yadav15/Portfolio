@@ -181,7 +181,7 @@ export default function About() {
               </span>
             </h2>
 
-            {/* ── Interactive Focus Pillar Tabs ── */}
+            {/* ── Interactive Focus Pillar Tabs (Hover-Triggered with Friction Physics) ── */}
             <div className="pt-2">
               <div className="inline-flex p-1 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md gap-1">
                 {Object.values(pillars).map((p) => {
@@ -189,20 +189,27 @@ export default function About() {
                   return (
                     <button
                       key={p.id}
+                      onPointerEnter={() => setActiveTab(p.id)}
+                      onFocus={() => setActiveTab(p.id)}
                       onClick={() => setActiveTab(p.id)}
-                      className="relative flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+                      className="relative flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer select-none"
                     >
                       {isActive && (
                         <motion.span
                           layoutId="about-pillar-pill"
                           className="absolute inset-0 rounded-xl bg-violet-600/30 border border-violet-500/40 shadow-inner"
-                          transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                          transition={{
+                            type: 'spring',
+                            stiffness: 250,
+                            damping: 32, // Heavy physical friction
+                            mass: 1.15,
+                          }}
                         />
                       )}
-                      <span className={`relative z-10 ${isActive ? 'text-violet-300' : 'text-zinc-400'}`}>
+                      <span className={`relative z-10 transition-colors duration-200 ${isActive ? 'text-violet-300' : 'text-zinc-400'}`}>
                         {p.icon}
                       </span>
-                      <span className={`relative z-10 hidden sm:inline ${isActive ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'}`}>
+                      <span className={`relative z-10 hidden sm:inline transition-colors duration-200 ${isActive ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'}`}>
                         {p.title}
                       </span>
                     </button>
@@ -211,14 +218,17 @@ export default function About() {
               </div>
             </div>
 
-            {/* ── Dynamic Tab Content Transition (AnimatePresence) ── */}
+            {/* ── Dynamic Tab Content Transition with Weighted Friction Easing (AnimatePresence) ── */}
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.25, ease: 'easeOut' }}
+                initial={{ opacity: 0, y: 14, filter: 'blur(3px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, y: -10, filter: 'blur(3px)' }}
+                transition={{
+                  duration: 0.42,
+                  ease: [0.16, 1, 0.3, 1], // Heavy viscous friction curve
+                }}
                 className="space-y-4"
               >
                 <p className="text-sm sm:text-base font-medium text-violet-200/90 italic">
@@ -228,19 +238,26 @@ export default function About() {
                   {pillars[activeTab].description}
                 </p>
 
-                {/* Interactive Technical Skill Tags */}
+                {/* Interactive Technical Skill Tags with Cascade Stagger */}
                 <div className="pt-2">
                   <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block mb-2">
                     Key Competencies
                   </span>
                   <div className="flex flex-wrap gap-2">
                     {pillars[activeTab].skills.map((skill, idx) => (
-                      <span
-                        key={idx}
+                      <motion.span
+                        key={skill}
+                        initial={{ opacity: 0, y: 8, scale: 0.94 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        transition={{
+                          duration: 0.38,
+                          delay: idx * 0.035, // Smooth physical stagger
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
                         className="px-3 py-1 rounded-lg text-xs font-mono font-medium text-zinc-300 bg-white/[0.04] border border-white/10 hover:border-violet-400/60 hover:bg-violet-950/40 hover:text-white hover:scale-105 active:scale-95 transition-all cursor-default shadow-sm"
                       >
                         {skill}
-                      </span>
+                      </motion.span>
                     ))}
                   </div>
                 </div>
