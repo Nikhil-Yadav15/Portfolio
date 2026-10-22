@@ -20,7 +20,7 @@ import BlackHoleCanvas from '@/components/hero/BlackHoleCanvas';
  *    - Perspective grid floor appears below the concave curve
  *    - At scroll = 0, State 2 is completely hidden (opacity 0)
  */
-export default function CosmicHorizon({ scrollProgress = 0, mouseX = 0, mouseY = 0 }) {
+const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0, mouseX = 0, mouseY = 0 }) {
   // Phase 2 Transformation (30% -> 70%):
   // At scrollProgress <= 0.30: State 1 is fully active (p=0)
   // At scrollProgress >= 0.70: State 2 is fully active (p=1)
@@ -50,56 +50,57 @@ export default function CosmicHorizon({ scrollProgress = 0, mouseX = 0, mouseY =
 
       {/* ════════════════════════════════════════════════════════════
           STATE 1: THE 3D CELESTIAL PURPLE BLACK HOLE
-          Real GLB model with electric purple textures, white-hot core,
-          interactive mouse parallax, and postprocessing bloom
+          Permanently mounted to keep WebGL context & shaders warm in GPU VRAM.
+          Smoothly toggles opacity/visibility without unmounting or reload lag.
           ════════════════════════════════════════════════════════════ */}
-      {state1Opacity > 0.005 && (
+      <div
+        className="absolute inset-0 pointer-events-none flex flex-col justify-end items-center"
+        style={{
+          opacity: state1Opacity,
+          transform: `translateY(${p * 45}px) scale(${state1Scale})`,
+          visibility: state1Opacity > 0.002 ? 'visible' : 'hidden',
+          transition: 'opacity 0.05s linear',
+        }}
+      >
+        {/* ── Atmospheric Soft Violet Radial Diffusion Canopy ── */}
         <div
-          className="absolute inset-0 pointer-events-none flex flex-col justify-end items-center"
+          className="absolute bottom-0 inset-x-0 h-[60vh] pointer-events-none"
           style={{
-            opacity: state1Opacity,
-            transform: `translateY(${p * 45}px) scale(${state1Scale})`,
-            transition: 'opacity 0.05s linear',
+            background:
+              'radial-gradient(ellipse 95% 75% at 50% 100%, rgba(147, 51, 234, 0.55) 0%, rgba(124, 58, 237, 0.32) 30%, rgba(76, 29, 149, 0.12) 60%, transparent 88%)',
+            filter: 'blur(28px)',
           }}
-        >
-          {/* ── Atmospheric Soft Violet Radial Diffusion Canopy ── */}
+        />
+
+        {/* ── 3D Black Hole Canvas (Real GLB Model with Purple Textures & Bloom) ── */}
+        <div className="relative w-full h-[520px] sm:h-[600px] md:h-[680px] flex items-end justify-center pointer-events-none">
+          <BlackHoleCanvas mouseX={mouseX} scrollProgress={scrollProgress} />
+        </div>
+
+        {/* ── Horizontal Relativistic Light Sweeps along the bottom horizon ── */}
+        <div className="absolute bottom-0 inset-x-0 h-[24px] pointer-events-none overflow-hidden">
           <div
-            className="absolute bottom-0 inset-x-0 h-[60vh] pointer-events-none"
+            className="w-full h-[2px] absolute bottom-[2px]"
             style={{
               background:
-                'radial-gradient(ellipse 95% 75% at 50% 100%, rgba(147, 51, 234, 0.55) 0%, rgba(124, 58, 237, 0.32) 30%, rgba(76, 29, 149, 0.12) 60%, transparent 88%)',
-              filter: 'blur(28px)',
+                'linear-gradient(90deg, transparent 0%, rgba(124, 58, 237, 0.4) 15%, rgba(192, 132, 252, 0.9) 35%, #ffffff 50%, rgba(192, 132, 252, 0.9) 65%, rgba(124, 58, 237, 0.4) 85%, transparent 100%)',
+              boxShadow: '0 0 16px #ffffff, 0 0 35px #a855f7',
             }}
           />
-
-          {/* ── 3D Black Hole Canvas (Real GLB Model with Purple Textures & Bloom) ── */}
-          <div className="relative w-full h-[520px] sm:h-[600px] md:h-[680px] flex items-end justify-center pointer-events-none">
-            <BlackHoleCanvas mouseX={mouseX} scrollProgress={scrollProgress} />
-          </div>
-
-          {/* ── Horizontal Relativistic Light Sweeps along the bottom horizon ── */}
-          <div className="absolute bottom-0 inset-x-0 h-[24px] pointer-events-none overflow-hidden">
-            <div
-              className="w-full h-[2px] absolute bottom-[2px]"
-              style={{
-                background:
-                  'linear-gradient(90deg, transparent 0%, rgba(124, 58, 237, 0.4) 15%, rgba(192, 132, 252, 0.9) 35%, #ffffff 50%, rgba(192, 132, 252, 0.9) 65%, rgba(124, 58, 237, 0.4) 85%, transparent 100%)',
-                boxShadow: '0 0 16px #ffffff, 0 0 35px #a855f7',
-              }}
-            />
-          </div>
         </div>
-      )}
+      </div>
 
       {/* ════════════════════════════════════════════════════════════
           STATE 2: SCROLL-INVERTED CONCAVE ECLIPSE ARC
-          (Reveals ONLY when user scrolls down! Hidden at scroll = 0)
+          Permanently warm, crossfades smoothly on scroll
           ════════════════════════════════════════════════════════════ */}
-      {state2Opacity > 0.005 && (
-        <div
-          className="absolute inset-0 pointer-events-none transition-opacity duration-200"
-          style={{ opacity: state2Opacity }}
-        >
+      <div
+        className="absolute inset-0 pointer-events-none transition-opacity duration-200"
+        style={{
+          opacity: state2Opacity,
+          visibility: state2Opacity > 0.002 ? 'visible' : 'hidden',
+        }}
+      >
           <svg
             className="absolute inset-0 w-full h-full"
             viewBox="0 0 1440 900"
@@ -185,7 +186,8 @@ export default function CosmicHorizon({ scrollProgress = 0, mouseX = 0, mouseY =
             }}
           />
         </div>
-      )}
     </div>
   );
-}
+});
+
+export default CosmicHorizon;

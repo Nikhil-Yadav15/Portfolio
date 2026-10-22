@@ -1,18 +1,19 @@
 'use client';
 
-import React, { useRef, useEffect, Suspense } from 'react';
+import React, { useRef, useEffect, Suspense, memo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useGLTF, useAnimations } from '@react-three/drei';
 import { EffectComposer, Bloom } from '@react-three/postprocessing';
 import * as THREE from 'three';
 
-function PurpleGLTFModel({ mouseX = 0, scrollProgress = 0 }) {
+// 3D Model Component decoupled from React re-renders
+function PurpleGLTFModel({ mouseXRef, scrollRef }) {
   const groupRef = useRef();
   const gltf = useGLTF('/blackhole_purple.glb');
   const { scene, animations } = gltf || {};
   const { actions } = useAnimations(animations || [], groupRef);
 
-  // Play embedded 3D swirling animation
+  // Play embedded 3D swirling animation once on mount
   useEffect(() => {
     if (actions && animations && animations.length > 0) {
       Object.values(actions).forEach((action) => {
@@ -24,7 +25,7 @@ function PurpleGLTFModel({ mouseX = 0, scrollProgress = 0 }) {
     }
   }, [actions, animations]);
 
-  // Configure materials for glowing incandescent purple & white core
+  // Configure materials for incandescent purple & white core once on load
   useEffect(() => {
     if (!scene) return;
     scene.traverse((child) => {
@@ -54,15 +55,18 @@ function PurpleGLTFModel({ mouseX = 0, scrollProgress = 0 }) {
 
   useFrame(() => {
     if (!groupRef.current) return;
+    const mx = mouseXRef?.current || 0;
+    const sp = scrollRef?.current || 0;
+
     // Interactive mouse tilt parallax
     groupRef.current.rotation.y = THREE.MathUtils.lerp(
       groupRef.current.rotation.y,
-      mouseX * 0.15,
+      mx * 0.15,
       0.06
     );
 
     // Phase 2 Transformation: smooth scaling & subtle elevation as scroll progresses
-    const t = Math.min(Math.max((scrollProgress - 0.15) / 0.45, 0), 1);
+    const t = Math.min(Math.max((sp - 0.15) / 0.45, 0), 1);
     const scaleBase = 1.35 * (1 + t * 0.65);
     groupRef.current.scale.set(scaleBase * (1 + t * 0.35), scaleBase, scaleBase);
     groupRef.current.position.y = -1.58 + t * 0.4;
@@ -86,7 +90,19 @@ function PurpleGLTFModel({ mouseX = 0, scrollProgress = 0 }) {
 
 useGLTF.preload('/blackhole_purple.glb');
 
-export default function BlackHoleCanvas({ mouseX = 0, scrollProgress = 0 }) {
+// Memoized Canvas: never unmounts, never tears down WebGL context on scroll
+const BlackHoleCanvas = memo(function BlackHoleCanvas({ mouseX = 0, scrollProgress = 0 }) {
+  const mouseXRef = useRef(mouseX);
+  const scrollRef = useRef(scrollProgress);
+
+  useEffect(() => {
+    mouseXRef.current = mouseX;
+  }, [mouseX]);
+
+  useEffect(() => {
+    scrollRef.current = scrollProgress;
+  }, [scrollProgress]);
+
   return (
     <div className="w-full h-full pointer-events-none">
       <Canvas
@@ -95,8 +111,10 @@ export default function BlackHoleCanvas({ mouseX = 0, scrollProgress = 0 }) {
           antialias: true,
           alpha: true,
           powerPreference: 'high-performance',
+          stencil: false,
+          depth: true,
         }}
-        dpr={[1, 2]}
+        dpr={[1, 1.75]}
         className="w-full h-full"
       >
         <ambientLight intensity={0.2} />
@@ -105,7 +123,7 @@ export default function BlackHoleCanvas({ mouseX = 0, scrollProgress = 0 }) {
         <pointLight position={[3, 1, 2]} intensity={2.0} color="#9333ea" distance={8} />
 
         <Suspense fallback={null}>
-          <PurpleGLTFModel mouseX={mouseX} scrollProgress={scrollProgress} />
+          <PurpleGLTFModel mouseXRef={mouseXRef} scrollRef={scrollRef} />
         </Suspense>
 
         <EffectComposer multisampling={0} disableNormalPass>
@@ -119,4 +137,6 @@ export default function BlackHoleCanvas({ mouseX = 0, scrollProgress = 0 }) {
       </Canvas>
     </div>
   );
-}
+});
+
+export default BlackHoleCanvas;
