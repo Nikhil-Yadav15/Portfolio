@@ -5,15 +5,20 @@ import React, { useEffect, useRef } from 'react';
 /**
  * WarpStarfield
  * Orbital Starfield Rotating from Right to Left:
- * - The stars orbit across the cosmic sky from Right to Left (not back to front).
- * - Streaks are curved orbital dashes tangent to the orbital paths around the center.
- * - Upper sky: streaks sweep from right to left.
- * - Color Palette: Pale yellow, off-white, and faint cyan/mint hues with luminous tapered heads.
+ * - Perfectly smooth, constant-speed cosmic rotation from Right to Left.
+ * - Frame-rate independent with strict delta-time clamping to prevent any initial speed surges.
+ * - Independent of scroll re-renders (using ref for scrollProgress).
  * - Matches the reference website and user instruction exactly.
  */
 export default function WarpStarfield({ scrollProgress = 0 }) {
   const canvasRef = useRef(null);
   const mouseRef = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
+  const scrollRef = useRef(scrollProgress);
+
+  // Keep scroll progress updated in ref without restarting canvas loop
+  useEffect(() => {
+    scrollRef.current = scrollProgress;
+  }, [scrollProgress]);
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -64,24 +69,21 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
     const stars = [];
 
     const initStar = (star = {}, randomAngle = true) => {
-      // Orbital radius from center
       const maxR = Math.sqrt(width * width + height * height) * 0.75;
       star.radius = 120 + Math.random() * (maxR - 120);
 
-      // Orbital angle (in radians)
-      // If randomAngle, distribute all across upper arc [ -0.15*PI to 1.15*PI ]
+      // Distribute across orbital arc [ -0.15*PI to 1.15*PI ]
       if (randomAngle) {
         star.theta = -Math.PI * 0.15 + Math.random() * Math.PI * 1.3;
       } else {
-        // Spawn on the right side to orbit in
-        star.theta = -Math.PI * 0.15 - Math.random() * 0.2;
+        // Spawn on the right side to orbit in smoothly
+        star.theta = -Math.PI * 0.15 - Math.random() * 0.25;
       }
 
-      // Orbital angular speed: positive value moves from Right to Left!
-      // (theta = 0 is right, theta = PI/2 is top, theta = PI is left)
-      star.speed = 0.0022 + Math.random() * 0.0038;
+      // Smooth, serene orbital angular speed (Right -> Top -> Left)
+      star.speed = 0.0018 + Math.random() * 0.0028;
 
-      // Arc dash length in radians (creates ~20px to 45px streaks)
+      // Arc dash length in radians (~18px to 42px streaks)
       star.arcLength = 0.035 + Math.random() * 0.045;
       star.thickness = 0.8 + Math.random() * 1.4;
 
@@ -98,7 +100,7 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
       stars.push(initStar({}, true));
     }
 
-    // Secondary subtle drifting background star points
+    // Secondary subtle background star points
     const BG_STAR_COUNT = 130;
     const bgStars = [];
     for (let i = 0; i < BG_STAR_COUNT; i++) {
@@ -116,21 +118,27 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
       });
     }
 
-    // Convert polar orbital coords (radius, theta) to screen coords
-    // Theta = 0 -> Right side
-    // Theta = PI/2 -> Top center
-    // Theta = PI -> Left side
     const getPos = (r, theta, centerX, centerY) => {
       const x = centerX + r * Math.cos(theta);
-      // Slight elliptical perspective compression (0.82)
       const y = centerY - r * Math.sin(theta) * 0.82;
       return { x, y };
     };
 
-    let lastTime = performance.now();
+    // Fix for initial speed burst:
+    // Initialize lastTime as null so the first frame doesn't calculate a huge delta time
+    let lastTime = null;
 
     const render = (now) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      if (lastTime === null) {
+        lastTime = now;
+        animationFrameId = requestAnimationFrame(render);
+        return;
+      }
+
+      // Strictly clamp delta time between 1/120s and 1/35s (avg ~0.016s)
+      // This prevents any speed spikes during initial page load, font loading, or tab switching
+      const rawDt = (now - lastTime) / 1000;
+      const dt = Math.min(Math.max(rawDt, 0.008), 0.028);
       lastTime = now;
 
       // Smooth mouse parallax
@@ -139,15 +147,15 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
 
       ctx.clearRect(0, 0, width, height);
 
-      // Fade out starfield completely as user scrolls down
-      const fadeProgress = Math.min(Math.max(scrollProgress, 0), 0.32);
+      // Read current scroll from ref
+      const currentScroll = scrollRef.current;
+      const fadeProgress = Math.min(Math.max(currentScroll, 0), 0.32);
       const starfieldAlpha = 1 - fadeProgress / 0.32;
 
       if (starfieldAlpha > 0.01) {
         ctx.save();
         ctx.globalAlpha = starfieldAlpha;
 
-        // Center of orbit: aligned with center, slightly lowered toward black hole
         const centerX = width * 0.5 + mouseRef.current.x * 20;
         const centerY = height * 0.62 + mouseRef.current.y * 12;
         const maxR = Math.sqrt(width * width + height * height) * 0.75;
@@ -187,15 +195,12 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
           const s = stars[i];
 
           // Advance orbital angle counter-clockwise (Right -> Top -> Left)
-          s.theta += s.speed * dt * 60;
+          s.theta += s.speed * (dt * 60);
 
-          // Head of streak is at current theta
-          // Tail of streak is trailing behind (at theta - arcLength)
           const head = getPos(s.radius, s.theta, centerX, centerY);
           const mid  = getPos(s.radius, s.theta - s.arcLength * 0.45, centerX, centerY);
           const tail = getPos(s.radius, s.theta - s.arcLength, centerX, centerY);
 
-          // Check if streak passes directly over central title text to keep text crystal clear
           const isOverCenterText =
             Math.abs(head.x - width * 0.5) < 320 &&
             Math.abs(head.y - height * 0.42) < 140;
@@ -203,13 +208,11 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
           const textDodgeFactor = isOverCenterText ? 0.35 : 1.0;
           const headAlpha = s.opacity * textDodgeFactor;
 
-          // Create linear gradient from tail (transparent) to head (luminous)
           const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
           grad.addColorStop(0, `rgba(${s.r}, ${s.g}, ${s.b}, 0)`);
           grad.addColorStop(0.4, `rgba(${s.r}, ${s.g}, ${s.b}, ${headAlpha * 0.35})`);
           grad.addColorStop(1, `rgba(${s.r}, ${s.g}, ${s.b}, ${headAlpha})`);
 
-          // Draw curved orbital streak using quadratic curve through mid point
           ctx.beginPath();
           ctx.moveTo(tail.x, tail.y);
           ctx.quadraticCurveTo(mid.x, mid.y, head.x, head.y);
@@ -218,7 +221,6 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
           ctx.lineCap = 'round';
           ctx.stroke();
 
-          // Luminous tip spark at the head of the orbital streak
           if (!isOverCenterText) {
             ctx.beginPath();
             ctx.arc(head.x, head.y, s.thickness * 0.75, 0, Math.PI * 2);
@@ -226,7 +228,6 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
             ctx.fill();
           }
 
-          // Reset when streak passes off the left side of the orbital arch
           if (s.theta > Math.PI * 1.18 || head.x < -80 || head.y > height + 80) {
             initStar(s, false);
           }
@@ -244,7 +245,7 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', handleResize);
     };
-  }, [scrollProgress]);
+  }, []); // Run only once on mount to prevent effect restarts
 
   return (
     <canvas
