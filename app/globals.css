@@ -371,7 +371,6 @@
     transform: translateZ(0) rotate(360deg);
   }
 }
-
 @keyframes background-position-spin {
   0% {
     background-position: top center;
@@ -380,4 +379,62 @@
     background-position: bottom center;
   }
 }
-/* ! */
+
+/* Cosmic Horizon Utilities (Aarslan Aesthetic) */
+@layer utilities {
+  .perspective-grid {
+    background-image: 
+      linear-gradient(to right, rgba(139, 92, 246, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(139, 92, 246, 0.12) 1px, transparent 1px);
+    background-size: 48px 48px;
+    transform: perspective(600px) rotateX(65deg);
+    transform-origin: bottom center;
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, transparent 85%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, transparent 85%);
+  }
+
+  .horizon-glow {
+    background: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(139, 92, 246, 0.4) 0%, rgba(139, 92, 246, 0.15) 50%, transparent 80%);
+  }
+
+  .cosmic-glass-pill {
+    background: rgba(12, 13, 18, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .cosmic-card {
+    background: rgba(13, 14, 20, 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .cosmic-card:hover {
+    border-color: rgba(168, 85, 247, 0.35);
+    box-shadow: 0 10px 40px -10px rgba(139, 92, 246, 0.2);
+  }
+}
+
+/* Custom sleek dark scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 92, 246, 0.3) #030305;
+  scroll-behavior: smooth;
+  background-color: #030305;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #030305;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.5);
+}

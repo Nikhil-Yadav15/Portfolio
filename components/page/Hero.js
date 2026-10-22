@@ -1,758 +1,322 @@
 'use client';
-import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Image from 'next/image'; 
-import { TextAnimate } from "@/components/ui/text-animate";
-import GradientText from '@/components/ui/GradientText';
-import RotatingText from '@/components/ui/RotatingText';
-import { Canvas, useFrame } from '@react-three/fiber'
-import { OrbitControls, useGLTF, useAnimations } from '@react-three/drei'
+
+import React, { useEffect, useState, useRef, Suspense } from 'react';
+import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
+import { Canvas } from '@react-three/fiber';
+import { BlackHoleModel } from '@/components/scenes/BlackHoleModel';
 import { useNav } from '@/components/contexts/NavigationContext';
-import { ChevronDown } from 'lucide-react';
-import { gsap } from "gsap";
-import { ScrollToPlugin } from "gsap/ScrollToPlugin";
-gsap.registerPlugin(ScrollToPlugin);  
+import { ChevronDown, Mail, Send, CheckCircle2, AlertCircle, X } from 'lucide-react';
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import emailjs from '@emailjs/browser';
 
-const ScrollHint = () => {
-  const [hidden, setHidden] = useState(false);
-  useEffect(() => {
-    const onScroll = () => setHidden(window.scrollY > 120);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+const schema = z.object({
+  name: z.string().min(2, 'Name is required'),
+  email: z.string().email('Invalid email address'),
+  subject: z.string().min(3, 'Subject is required'),
+  message: z.string().min(10, 'Message must be at least 10 characters'),
+});
 
-  return (
-    <AnimatePresence>
-      {!hidden && (
-        <motion.button
-          aria-label="Scroll down"
-          onClick={() => {
-            gsap.to(window, {
-              duration: 4, 
-              scrollTo: 3* window.innerHeight,
-              ease: "easeOutCirc"
-            });
-          }}
-          className="group cursor-pointer fixed left-1/2 -translate-x-1/2 bottom-6 z-30 flex flex-col items-center gap-1 rounded-full px-4 py-2"
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 8 }}
-          transition={{ duration: 0.4, ease: 'easeOut' }}
-        >
-          <span className="  absolute inset-0 rounded-full blur-md opacity-40 group-hover:opacity-60 transition-opacity bg-gradient-to-r from-cyan-400 to-pink-400" />
-          
-          <span className="hidden md:inline font-lora relative text-sm font-bold tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 to-blue-300">
-            Scroll Down
-          </span>
-          <motion.div
-            aria-hidden
-            className="relative"
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <ChevronDown className="h-5 w-5 text-cyan-300/90 group-hover:text-pink-300 transition-colors" />
-          </motion.div>
-        </motion.button>
-      )}
-    </AnimatePresence>
-  );
-};
+export default function HeroSection() {
+  const containerRef = useRef(null);
+  const [mounted, setMounted] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState(null);
+  const [scrollValue, setScrollValue] = useState(0);
 
-function RobotModel({ ...props }) {
-  const group = useRef()
-  const gltf = useGLTF('/robot_compress.glb')
-  const { actions, names } = useAnimations(gltf.animations, group)
-  const [isPlaying, setIsPlaying] = useState(false)
-
-  const playAnimation = () => {
-    if (names.length > 0) {
-      names.forEach((name) => {
-        if (actions[name]) {
-          const action = actions[name]
-          
-          action
-            .reset()
-            .setLoop(2201, 1)
-            .fadeIn(0.5)
-          action.time = 2
-          action.play()
-          setIsPlaying(true)
-          const duration = action.getClip().duration
-          const stopTime = (duration - 2) * 0.8
-          
-          setTimeout(() => {
-            action.paused = true
-            setIsPlaying(false)
-          }, stopTime * 1000)
-        }
-      })
-    }
-  }
-
-  const handleClick = (event) => {
-    event.stopPropagation()
-    if (!isPlaying) {
-      playAnimation()
-    }
-  }
-
-  useEffect(() => {
-    playAnimation()
-  }, [actions, names])
-
-  useFrame(({ mouse }) => {
-    if (!group.current) return;
-    if (window.innerWidth >= 768) {
-      const targetX = mouse.y * 0.3;
-      const targetY = mouse.x * 0.3;
-      group.current.rotation.x += (targetX - group.current.rotation.x) * 0.05;
-      group.current.rotation.y += (targetY - group.current.rotation.y) * 0.05;
-    }
-  });
-
-  return (
-    <group ref={group} {...props}>
-      <primitive 
-        object={gltf.scene} 
-        onClick={handleClick}
-        onPointerOver={(e) => {
-          document.body.style.cursor = 'pointer'
-        }}
-        onPointerOut={(e) => {
-          document.body.style.cursor = 'default'
-        }}
-      />
-    </group>
-  )
-}
-
-useGLTF.preload('/robot_compress.glb')
-
-const HeroSection = () => {
-  const [currentInterestIndex, setCurrentInterestIndex] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isHovering, setIsHovering] = useState(false);
-  const [isClient, setIsClient] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
   const { setCurrentSection } = useNav();
 
   useEffect(() => {
-    setCurrentSection("hero");
+    setMounted(true);
+    setCurrentSection('hero');
   }, [setCurrentSection]);
 
-  const interests = [
-    "Web Development",
-    "Machine Learning", 
-    "Data Science",
-    "Automation"
-  ];
+  // Track scroll across the 220vh container
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ['start start', 'end end'],
+  });
 
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 80,
+    damping: 25,
+    restDelta: 0.001,
+  });
+
+  // Push scroll value into Three.js scene
   useEffect(() => {
-    setIsClient(true);
-    setIsVisible(true);
-    
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768 || /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent));
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
+    return smoothProgress.on('change', (v) => {
+      setScrollValue(v);
+      setCurrentSection(v > 0.45 ? 'contact' : 'hero');
+    });
+  }, [smoothProgress, setCurrentSection]);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentInterestIndex((prev) => (prev + 1) % interests.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, [interests.length]);
+  // ─── Hero text: fades up and out as user begins scrolling ───
+  const heroOpacity  = useTransform(smoothProgress, [0, 0.28], [1, 0]);
+  const heroY        = useTransform(smoothProgress, [0, 0.28], [0, -55]);
 
-  const handleMouseEnter = () => setIsHovering(true);
-  const handleMouseLeave = () => setIsHovering(false);
-  const handleTouch = () => {
-    if (isMobile) {
-      setIsHovering(!isHovering);
+  // ─── "Let's build something great": rises in after hero fades ───
+  const connectOpacity = useTransform(smoothProgress, [0.32, 0.68], [0, 1]);
+  const connectY       = useTransform(smoothProgress, [0.32, 0.68], [80, 0]);
+  const connectScale   = useTransform(smoothProgress, [0.32, 0.68], [0.92, 1]);
+
+  // ─── Perspective grid fades in with the connect section ───
+  const gridOpacity  = useTransform(smoothProgress, [0.28, 0.72], [0, 0.45]);
+  const gridRotateX  = useTransform(smoothProgress, [0.28, 0.72], [82, 65]);
+
+  const scrollToConnect = () => {
+    if (containerRef.current) {
+      // Scroll to 55% of the container height to land on the connect section
+      const top = containerRef.current.offsetTop + window.innerHeight;
+      window.scrollTo({ top, behavior: 'smooth' });
     }
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { duration: 0.8, ease: 'easeOut' } }
-  };
+  const { register, handleSubmit, reset, formState: { errors } } = useForm({
+    resolver: zodResolver(schema),
+  });
 
-  const avatarVariants = {
-    hidden: { opacity: 0, y: -50, scale: 0.8 },
-    visible: {
-      opacity: 1, y: 0, scale: 1,
-      transition: { delay: 0.2, duration: 0.8, ease: 'easeOut', type: 'spring', bounce: 0.3 }
+  const onSubmit = async (data) => {
+    setIsSubmitting(true);
+    setSubmitStatus(null);
+    try {
+      await emailjs.send(
+        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_default',
+        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'template_default',
+        data,
+        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || 'key_default'
+      );
+      setSubmitStatus('success');
+      reset();
+      setTimeout(() => setSubmitStatus(null), 5000);
+    } catch {
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
     }
   };
-
-  const greetingVariants = {
-    hidden: { opacity: 0, x: -30 },
-    visible: { opacity: 1, x: 0, transition: { delay: 0.5, duration: 1.0, ease: 'easeOut' } }
-  };
-
-  const nameVariants = {
-    hidden: { opacity: 0, x: 30 },
-    visible: { opacity: 1, x: 0, transition: { delay: 0.6, duration: 1.0, ease: 'easeOut' } }
-  };
-
-  const developerVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { delay: 0.7, duration: 1.0, ease: 'easeOut' } }
-  };
-
-  const interestSectionVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { delay: 0.9, duration: 1.0, ease: 'easeOut' } }
-  };
-
-  const placeholderVariants = {
-    hidden: { opacity: 0, scale: 0.8 },
-    visible: { opacity: 1, scale: 1, transition: { delay: 1.2, duration: 0.6, ease: 'easeOut' } }
-  };
-
-  const textRevealVariants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { duration: 0.5, ease: 'easeOut' } }
-  };
-
-  if (!isClient) {
-    return null;
-  }
 
   return (
-    <motion.section 
-      className="min-h-screen w-full flex items-center justify-center overflow-hidden "
-      variants={containerVariants}
-      initial="hidden"
-      animate={isVisible ? "visible" : "hidden"}
+    <div
+      ref={containerRef}
+      className="relative w-full h-[220vh] select-none"
     >
-      <div className="w-full  mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="hidden md:flex md:h-screen md:items-center md:justify-between">
-          <motion.div 
-            className="w-full lg:w-3/5 h-full flex flex-col justify-center items-center space-y-6"
-            variants={containerVariants}
-          >
-            <motion.div 
-              className="flex-[0.35] flex items-center justify-center relative"
-              variants={avatarVariants}
-            >
-              <UniqueAvatarShape 
-                isHovering={isHovering}
-                onMouseEnter={handleMouseEnter}
-                onMouseLeave={handleMouseLeave}
-                onTouch={handleTouch}
-                size="large"
-                isMobile={isMobile}
-              />
-            </motion.div>
+      {/* ═══ Sticky viewport — everything inside scrolls as one unit ═══ */}
+      <div className="sticky top-0 w-full h-screen overflow-hidden bg-black">
 
-            <motion.div 
-              className="flex-[0.2] flex flex-col items-center justify-center text-center space-y-4"
-              variants={containerVariants}
+        {/* ── 3D Canvas: full-bleed behind everything ── */}
+        <div className="absolute inset-0 z-0">
+          {mounted && (
+            <Canvas
+              camera={{ position: [0, 0, 4.8], fov: 52 }}
+              dpr={[1, 1.5]}
+              gl={{ antialias: true, alpha: false }}
+              className="w-full h-full"
             >
-              <div className="flex items-center space-x-4 text-4xl lg:text-5xl">
-                <motion.span 
-                  className="text-gray-300 font-light"
-                  variants={greetingVariants}
-                >
-                  <TextAnimate animation="blurInUp" delay={1} className={"text-4xl font-lora"} by="character">
-                    Hi, I am
-                  </TextAnimate>
-                </motion.span>
-                <motion.span 
-                  className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent font-bold"
-                  variants={nameVariants}
-                >
-                  <GradientText
-                    colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
-                    animationSpeed={3}
-                    showBorder={false}
-                    className="custom-class font-lora cursor-text"
-                  >
-                    Nikhil Yadav  
-                  </GradientText>
-                </motion.span>
-              </div>
-            </motion.div>
-
-            <motion.div 
-              className="flex-[0.2] flex items-center justify-center text-center"
-              variants={developerVariants}
-            >
-              <div className="text-gray-300 text-2xl font-medium leading-relaxed">
-                  <TextAnimate animation="blurInUp" as='span' delay={1} className={"text-gray-300 font-lora"} by="character">
-                  I am 
-                  </TextAnimate>
-                  <TextAnimate segmentClassName={"font-semibold bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent"} animation="blurInUp" as='span' delay={1} className={" font-lora"} by="character">
-                     {" Full Stack Developer"}
-                </TextAnimate>
-                  <TextAnimate animation="blurInUp" as='span' delay={1} className={"text-gray-300 font-lora"} by="character">
-                  {" | Advancing in "}
-                  </TextAnimate>
-                  <TextAnimate segmentClassName={"bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent font-semibold"} animation="blurInUp" as='span' delay={1} className={" font-lora"} by="character">
-                     {" Machine Learning"}
-                </TextAnimate>
-                  <TextAnimate animation="blurInUp" as='span' delay={1} className={"text-gray-300 font-lora"} by="words">
-                  {" | Strengthening "}
-                  </TextAnimate>
-                  <TextAnimate segmentClassName={"font-semibold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent"} animation="blurInUp" as='span' delay={1} className={" font-lora"} by="character">
-                     {" DSA"}
-                </TextAnimate>
-                  <TextAnimate animation="blurInUp" as='span' delay={1} className={"text-gray-300 font-lora"} by="character">
-                  {" | Targeting "}
-                  </TextAnimate>
-                  <TextAnimate segmentClassName={"font-semibold bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent"} animation="blurInUp" as='span' delay={1} className={" font-lora"} by="character">
-                     {" AI/ML specialization"}
-                </TextAnimate>
-                </div>
-            </motion.div>
-
-            <motion.div 
-              className="flex-[0.25] flex flex-col items-center justify-center text-center"
-              variants={interestSectionVariants}
-            >
-              <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-3 text-2xl lg:text-3xl">
-                <TextAnimate animation="blurInUp" as='span' delay={1} className={"text-gray-400 text-2xl font-lora"} by="character">
-                  {"My interests"}
-                  </TextAnimate>
-                <div className="h-12 flex items-center">
-                  <motion.span 
-                  className="text-gray-300 font-light"
-                  variants={greetingVariants}
-                >
-                  <RotatingText
-                      texts={interests}
-                      mainClassName="px-2 sm:px-2 md:px-3 font-lora bg-black/20 font-semibold overflow-hidden text-white py-0.5 sm:py-1 md:py-2 justify-center rounded-lg"
-                      staggerFrom={"last"}
-                      initial={{ y: "100%" }}
-                      animate={{ y: 0 }}
-                      exit={{ y: "-120%" }}
-                      staggerDuration={0.05}
-                      splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1 md:pb-1"
-                      transition={{ type: "spring", damping: 30, stiffness: 400 }}
-                      rotationInterval={3000}
-                    /></motion.span>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-
-          <motion.div 
-            className="hidden lg:flex lg:w-3/5 h-full items-center justify-center"
-            variants={placeholderVariants}
-            style={{ overflow: 'hidden' }} 
-          >
-            <div className="w-full h-full" style={{ minHeight: '500px' }}>
-              <Canvas
-                camera={{ position: [0, 0, 5], fov: 35 }}
-                style={{ background: 'transparent' }}
-                gl={{ alpha: true }}
-              >
-                <ambientLight intensity={1} />
-                <directionalLight position={[1, 1, 1]} intensity={1} />
-                
-                <RobotModel 
-                  position={[0, -1, 0]} 
-                  scale={[1, 1, 1]} 
-                />
-                
-                <OrbitControls 
-                  enableZoom={true}
-                  enablePan={true}
-                  enableRotate={true}
-                  minDistance={5} 
-                  maxDistance={10} 
-                  autoRotate={false}
-                />
-              </Canvas>
-            </div>
-          </motion.div>
+              <Suspense fallback={null}>
+                <BlackHoleModel scrollProgress={scrollValue} />
+              </Suspense>
+            </Canvas>
+          )}
         </div>
 
-        <div className="md:hidden flex flex-col min-h-screen py-8">
-          <motion.div 
-            className="flex-[0.35] flex items-center justify-center mb-6"
-            variants={avatarVariants}
-          >
-            <UniqueAvatarShape 
-              isHovering={isHovering}
-              onMouseEnter={handleMouseEnter}
-              onMouseLeave={handleMouseLeave}
-              onTouch={handleTouch}
-              size="mobile"
-              isMobile={isMobile}
-            />
-          </motion.div>
-
-          <motion.div 
-            className="flex-[0.15] flex flex-col items-center justify-center text-center space-y-2 mb-4"
-            variants={containerVariants}
-          >
-            <motion.span 
-              className="text-gray-300 text-lg font-light"
-              variants={greetingVariants}
-            >
-              <TextAnimate animation="blurInUp" delay={1} className={"text-4xl font-lora"} by="character">
-                    Hi, I am
-                  </TextAnimate>
-            </motion.span>
-            <motion.span 
-              className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent text-3xl font-bold"
-              variants={nameVariants}
-            >
-              <GradientText
-                    colors={["#40ffaa", "#4079ff", "#40ffaa", "#4079ff", "#40ffaa"]}
-                    animationSpeed={3}
-                    showBorder={false}
-                    className="custom-class font-lora"
-                  >
-                    Nikhil Yadav  
-                  </GradientText>
-            </motion.span>
-          </motion.div>
-
-          <motion.div 
-            className="flex-[0.25] flex items-center justify-center text-center px-4 mb-6"
-            variants={developerVariants}
-          >
-            <div className="text-gray-300 text-md font-medium leading-relaxed">
-                  <TextAnimate animation="blurInUp" as='span' delay={1} className={"text-gray-300 font-lora"} by="character">
-                  I am 
-                  </TextAnimate>
-                  <TextAnimate segmentClassName={"font-semibold bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent"} animation="blurInUp" as='span' delay={1} className={" font-lora"} by="character">
-                     {" Full Stack Developer"}
-                </TextAnimate>
-                  <TextAnimate animation="blurInUp" as='span' delay={1} className={"text-gray-300 font-lora"} by="character">
-                  {" | Advancing in "}
-                  </TextAnimate>
-                  <TextAnimate segmentClassName={"bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent font-semibold"} animation="blurInUp" as='span' delay={1} className={" font-lora"} by="character">
-                     {" Machine Learning"}
-                </TextAnimate>
-                  <TextAnimate animation="blurInUp" as='span' delay={1} className={"text-gray-300 font-lora"} by="words">
-                  {" | Strengthening "}
-                  </TextAnimate>
-                  <TextAnimate segmentClassName={"font-semibold bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent"} animation="blurInUp" as='span' delay={1} className={" font-lora"} by="character">
-                     {" DSA"}
-                </TextAnimate>
-                  <TextAnimate animation="blurInUp" as='span' delay={1} className={"text-gray-300 font-lora"} by="character">
-                  {" | Targeting "}
-                  </TextAnimate>
-                  <TextAnimate segmentClassName={"font-semibold bg-gradient-to-r from-orange-400 to-red-400 bg-clip-text text-transparent"} animation="blurInUp" as='span' delay={1} className={" font-lora"} by="character">
-                     {" AI/ML specialization"}
-                </TextAnimate>
-                </div>
-          </motion.div>
-
-          <motion.div 
-            className="flex-[0.25] flex flex-col items-center justify-center text-center"
-            variants={interestSectionVariants}
-          >
-            <div className="flex flex-col items-center space-y-3">
-              <TextAnimate animation="blurInUp" as='span' delay={1} className={"text-gray-400 text-1xl font-lora"} by="character">
-                  {"My interests"}
-                  </TextAnimate>
-              <div className="h-8 flex items-center">
-                <motion.span 
-                  className="text-gray-300 font-light"
-                  variants={greetingVariants}
-                >
-                  <RotatingText
-                      texts={interests}
-                      mainClassName="px-2 sm:px-2 md:px-3 font-lora bg-black/20 font-semibold overflow-hidden text-white py-0.5 sm:py-1 md:py-2 justify-center rounded-lg"
-                      staggerFrom={"last"}
-                      initial={{ y: "100%" }}
-                      animate={{ y: 0 }}
-                      exit={{ y: "-120%" }}
-                      staggerDuration={0.05}
-                      splitLevelClassName="overflow-hidden pb-0.5 sm:pb-1 md:pb-1"
-                      transition={{ type: "spring", damping: 30, stiffness: 400 }}
-                      rotationInterval={3000}
-                    /></motion.span>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
-      <ScrollHint />
-    </motion.section>
-  );
-};
-
-const UniqueAvatarShape = ({ isHovering, onMouseEnter, onMouseLeave, onTouch, size, isMobile }) => {
-  const svgRef = useRef();
-  const [pathData, setPathData] = useState('');
-  const [gifKey, setGifKey] = useState(0);
-
-  const defaultPath = "M200,50 C280,30 350,80 380,150 C400,220 370,290 320,340 C270,390 200,380 150,350 C100,320 80,250 90,180 C100,110 140,70 200,50 Z";
-  const hoverPath = "M200,40 C290,20 360,70 390,140 C410,210 380,280 330,330 C280,380 210,390 160,360 C110,330 70,260 80,190 C90,120 130,60 200,40 Z";
-
-  const sizeConfig = {
-    large: { 
-      container: "w-[24rem] h-[24rem] lg:w-[24rem] lg:h-[24rem]",
-      viewBox: "80 46 330 330"
-    },
-    mobile: { 
-      container: "w-[20rem] h-[20rem]",
-      viewBox: "0 0 400 400"
-    }
-  };
-
-  const config = sizeConfig[size] || sizeConfig.large;
-
-  useEffect(() => {
-    setPathData(defaultPath);
-  }, []);
-
-  useEffect(() => {
-    if (isHovering) {
-      setGifKey(prev => prev + 1);
-    }
-  }, [isHovering]);
-
-  useEffect(() => {
-    if (!svgRef.current) return;
-    const targetPath = isHovering ? hoverPath : defaultPath;
-    
-    let start = Date.now();
-    const duration = 800;
-    const startPath = pathData;
-    const animate = () => {
-      const elapsed = Date.now() - start;
-      const progress = Math.min(elapsed / duration, 1);
-      if (progress < 1) {
-        setPathData(progress < 0.5 ? startPath : targetPath);
-        requestAnimationFrame(animate);
-      } else {
-        setPathData(targetPath);
-      }
-    };
-    animate();
-  }, [isHovering]);
-
-  const clipPathId = `avatarClip-${size}`;
-
-  return (
-    <div 
-      className={`relative cursor-pointer ${config.container}`}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
-      onTouchStart={onTouch}
-      onClick={onTouch}
-    >
-      {isMobile ? (
-        <MobileAvatarImage 
-          isHovering={isHovering}
-          pathData={pathData}
-          config={config}
-          gifKey={gifKey}
-        />
-      ) : (
-        <svg
-          ref={svgRef}
-          viewBox={config.viewBox}
-          className="w-full h-full"
-          style={{ filter: 'drop-shadow(0 0 20px rgba(0, 245, 255, 0.3))' }}
-        >
-          <defs>
-            <radialGradient id={`avatarGradient-${size}`} cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="black" stopOpacity="1" />
-              <stop offset="100%" stopColor="black" stopOpacity="0.8" />
-              <stop offset="100%" stopColor="black" stopOpacity="0.9" />
-            </radialGradient>
-            
-            
-            <radialGradient id={`hoverGradient-${size}`} cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#222626" stopOpacity="1" />
-              <stop offset="70%" stopColor="#222626" stopOpacity="0.6" />
-              <stop offset="100%" stopColor="#222626" stopOpacity="0" />
-            </radialGradient>
-            <clipPath id={clipPathId}>
-              <path d={pathData} />
-            </clipPath>
-            <filter id={`glow-${size}`} x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="8" result="coloredBlur"/>
-              <feMerge> 
-                <feMergeNode in="coloredBlur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
-          </defs>
-
-          <path
-            d={pathData}
-            fill={isHovering ? `url(#hoverGradient-${size})` : `url(#avatarGradient-${size})`}
-            className="opacity-60"
-            style={{ filter: 'blur(12px)' }}
-          />
-          <path
-            d={pathData}
-            fill={isHovering ? `url(#hoverGradient-${size})` : `url(#avatarGradient-${size})`}
-            className="opacity-40"
-            style={{ filter: 'blur(6px)' }}
-          />
-
-          {/* Updated to use Next.js Image component with WebP format */}
-          <foreignObject x="0" y="0" width="400" height="400" clipPath={`url(#${clipPathId})`}>
-            <div className="w-full h-full relative">
-              <Image 
-                src="/coder.webp"  // Changed from .png to .webp
-                alt="Profile avatar"
-                fill
-                className={`object-cover transition-opacity duration-500 ${
-                  isHovering ? 'opacity-0' : 'opacity-100'
-                }`}
-                sizes="400px"
-                priority
-              />
-            </div>
-          </foreignObject>
-          
-          <foreignObject x="0" y="0" width="400" height="400" clipPath={`url(#${clipPathId})`}>
-            <div className="w-full h-full relative">
-              <Image 
-                src={`/avatar-animated.gif?${gifKey}`}  // Changed from .gif to .webp (Note: WebP can be animated)
-                alt="Animated profile avatar"
-                fill
-                className={`object-cover transition-opacity duration-500 ${
-                  isHovering ? 'opacity-100' : 'opacity-0'
-                }`}
-                sizes="400px"
-                unoptimized // For animated images
-              />
-            </div>
-          </foreignObject>
-
-          <path
-            d={pathData}
-            fill="none"
-            stroke={isHovering ? "#ff1493" : "#00f5ff"}
-            strokeWidth="2"
-            className="drop-shadow-2xl"
-            style={{ filter: `url(#glow-${size})` }}
-          />
-        </svg>
-      )}
-      <FloatingParticles isHovering={isHovering} size={size} />
-      <div className="absolute inset-0 pointer-events-none">
-        {[...Array(3)].map((_, i) => (
-          <motion.div
-            key={i}
-            className={`absolute inset-0 rounded-full border opacity-30 ${
-              isHovering ? "border-pink-400" : "border-cyan-400"
-            }`}
-            style={{
-              borderWidth: '1px',
-              scale: 1.1 + i * 0.1,
-            }}
-            animate={{
-              rotate: 360,
-              scale: isHovering ? 1.3 + i * 0.1 : 1.1 + i * 0.1
-            }}
-            transition={{
-              rotate: { duration: 10 + i * 5, repeat: Infinity, ease: "linear" },
-              scale: { duration: 0.8, ease: "easeOut" }
-            }}
-          />
-        ))}
-      </div>
-    </div>
-  );
-};
-
-const MobileAvatarImage = ({ isHovering, pathData, config, gifKey }) => {
-  const maskSvg = `url("data:image/svg+xml,${encodeURIComponent(`
-    <svg viewBox="${config.viewBox}" xmlns="http://www.w3.org/2000/svg">
-      <path d="${pathData}" fill="white"/>
-    </svg>
-  `)}")`;
-
-  const maskStyle = {
-    WebkitMaskImage: maskSvg,
-    maskImage: maskSvg,
-    WebkitMaskSize: 'contain',
-    maskSize: 'contain',
-    WebkitMaskRepeat: 'no-repeat',
-    maskRepeat: 'no-repeat',
-    WebkitMaskPosition: 'center',
-    maskPosition: 'center',
-  };
-
-  return (
-    <div className="relative w-full h-full">
-      {/* Updated to use Next.js Image component for mobile */}
-      <div className="w-full h-full relative" style={maskStyle}>
-        <Image 
-          src="/coder.webp"  // Changed from .png to .webp
-          alt="Profile avatar"
-          fill
-          className={`object-cover transition-opacity duration-500 ${
-            isHovering ? 'opacity-0' : 'opacity-100'
-          }`}
-          style={{ 
-            filter: 'drop-shadow(0 0 20px rgba(0, 245, 255, 0.3))',
-          }}
-          sizes="400px"
-          priority
-        />
-        
-        <Image 
-          src={`/avatar-animated.gif?${gifKey}`}  // Changed from .gif to .webp
-          alt="Animated profile avatar"
-          fill
-          className={`object-cover transition-opacity duration-500 ${
-            isHovering ? 'opacity-100' : 'opacity-0'
-          }`}
-          style={{
-            filter: 'drop-shadow(0 0 20px rgba(0, 245, 255, 0.3))',
-          }}
-          sizes="400px"
-          unoptimized // For animated images
-        />
-      </div>
-    </div>
-  );
-};
-
-const FloatingParticles = ({ isHovering, size }) => {
-  const particleCount = size === 'mobile' ? 8 : 12;
-  return (
-    <div className="absolute inset-0 pointer-events-none overflow-hidden">
-      {[...Array(particleCount)].map((_, i) => (
+        {/* ── Perspective grid floor (revealed when "Let's build" appears) ── */}
         <motion.div
-          key={i}
-          className={`absolute w-1 h-1 rounded-full ${
-            i % 4 === 0 ? "bg-cyan-400" :
-            i % 4 === 1 ? "bg-purple-400" :
-            i % 4 === 2 ? "bg-pink-400" : "bg-blue-400"
-          }`}
-          style={{
-            left: `${20 + (i * 8) % 60}%`,
-            top: `${25 + (i * 12) % 50}%`,
-          }}
-          animate={{
-            y: [0, -30, 0],
-            x: [0, Math.sin(i) * 20, 0],
-            scale: isHovering ? [1, 1.5, 1] : [0.5, 1, 0.5],
-            opacity: [0.7, 1, 0.7]
-          }}
-          transition={{
-            duration: 3 + i * 0.5,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: i * 0.2
-          }}
+          style={{ opacity: gridOpacity, rotateX: gridRotateX }}
+          className="absolute bottom-0 inset-x-0 h-72 perspective-grid pointer-events-none z-10"
         />
-      ))}
+
+        {/* ── Soft bottom gradient to blend canvas into content ── */}
+        <div className="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-black/60 to-transparent pointer-events-none z-10" />
+
+        {/* ═══════════════════════════════════════════════════════
+            SECTION A — HERO (visible at scroll 0%)
+            ═══════════════════════════════════════════════════════ */}
+        <motion.div
+          style={{ opacity: heroOpacity, y: heroY }}
+          className="absolute inset-x-0 top-0 z-20 flex flex-col items-center text-center px-4 pt-28 sm:pt-32 pointer-events-none"
+        >
+          {/* "Hello I'm Nikhil" badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-zinc-900/90 border border-white/10 shadow-md">
+            <span className="text-xs sm:text-sm font-medium text-zinc-200">
+              Hello, I&apos;m Nikhil <span className="animate-pulse inline-block">👋</span>
+            </span>
+          </div>
+
+          {/* Main headline */}
+          <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.05] max-w-3xl drop-shadow-[0_4px_32px_rgba(0,0,0,0.8)]">
+            Architecting Scalable<br />Web, Machine Learning<br />&amp; AI
+          </h1>
+
+          {/* Sub-roles */}
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-5 text-zinc-400 text-xs sm:text-sm">
+            <span>Full Stack Developer</span>
+            <span className="text-violet-500">•</span>
+            <span>Machine Learning</span>
+            <span className="text-violet-500">•</span>
+            <span>Data Science &amp; Automation</span>
+          </div>
+
+          {/* Scroll cue */}
+          <button
+            onClick={scrollToConnect}
+            className="pointer-events-auto mt-9 flex flex-col items-center gap-1 cursor-pointer group focus:outline-none"
+            aria-label="Scroll to connect"
+          >
+            <span className="text-[10px] uppercase tracking-[0.28em] text-zinc-400 group-hover:text-white transition-colors font-medium">
+              Scroll to connect
+            </span>
+            <motion.div animate={{ y: [0, 5, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}>
+              <ChevronDown className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors" />
+            </motion.div>
+          </button>
+        </motion.div>
+
+        {/* ═══════════════════════════════════════════════════════
+            SECTION B — "Let's build something great" (scroll ~50%)
+            ═══════════════════════════════════════════════════════ */}
+        <motion.div
+          style={{ opacity: connectOpacity, y: connectY, scale: connectScale }}
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 max-w-3xl mx-auto space-y-6"
+        >
+          {/* Available badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full cosmic-glass-pill shadow-lg">
+            <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
+            <span className="text-xs font-medium text-zinc-300 tracking-widest uppercase font-mono">
+              Available for Work
+            </span>
+          </div>
+
+          {/* Headline */}
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-tight drop-shadow-[0_4px_40px_rgba(0,0,0,0.9)]">
+            Let&apos;s build something{' '}
+            <span className="text-violet-400 drop-shadow-[0_0_40px_rgba(168,85,247,0.8)]">
+              great
+            </span>
+          </h2>
+
+          {/* Subtitle */}
+          <p className="text-zinc-300/80 text-sm sm:text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+            Product design, front-end and AI-accelerated delivery — end to end.
+          </p>
+
+          {/* Connect Now button */}
+          <button
+            onClick={() => setFormOpen(true)}
+            className="flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0f0e1e] border border-violet-500/50 text-white font-semibold text-sm transition-all duration-300 hover:border-violet-400 hover:bg-[#1a1730] hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] hover:scale-105 active:scale-95 cursor-pointer"
+          >
+            <Mail className="w-4 h-4 text-violet-300" />
+            <span>Connect Now</span>
+          </button>
+
+          {/* Location + socials */}
+          <div className="flex flex-col items-center gap-3 text-[10px] text-zinc-500 font-mono tracking-widest uppercase pt-2">
+            <span>New Delhi, India · Available for Work</span>
+            <div className="flex gap-4 text-zinc-400">
+              <a href="https://github.com/Nikhil-Yadav15" target="_blank" rel="noopener noreferrer"
+                className="hover:text-white transition-colors p-1.5" aria-label="GitHub">
+                <FaGithub className="w-4 h-4" />
+              </a>
+              <a href="https://linkedin.com/in/nikhil-yadav" target="_blank" rel="noopener noreferrer"
+                className="hover:text-white transition-colors p-1.5" aria-label="LinkedIn">
+                <FaLinkedin className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* ── Aperture / Lens badge pinned at the very bottom center ── */}
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30">
+          <button
+            onClick={scrollToConnect}
+            aria-label="Scroll"
+            className="w-9 h-9 rounded-full bg-black/80 border border-white/20 shadow-lg flex items-center justify-center text-white/70 hover:text-white hover:scale-110 hover:border-violet-400 transition-all cursor-pointer"
+          >
+            <svg className="w-4 h-4 text-violet-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 3a9 9 0 0 1 6.36 15.36L12 12" />
+              <path d="M12 3a9 9 0 0 0-6.36 15.36L12 12" />
+              <circle cx="12" cy="12" r="2.5" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {/* ═══ Contact modal (fixed, triggered by Connect Now) ═══ */}
+      <AnimatePresence>
+        {formOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              onClick={() => setFormOpen(false)}
+              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
+            />
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.94, y: 24 }}
+              className="relative z-10 w-full max-w-lg p-7 rounded-3xl bg-[#0d0e14] border border-white/10 shadow-2xl"
+            >
+              <button onClick={() => setFormOpen(false)}
+                className="absolute top-5 right-5 p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer">
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="mb-6">
+                <span className="px-3 py-1 rounded-full text-xs font-mono uppercase tracking-widest text-violet-300 bg-violet-950/40 border border-violet-800/40">
+                  Get in touch
+                </span>
+                <h3 className="text-2xl font-bold text-white mt-3">Send a Message</h3>
+                <p className="text-sm text-zinc-400 mt-1">Have a project or opportunity? Drop me a message below.</p>
+              </div>
+
+              {submitStatus === 'success' && (
+                <div className="mb-4 p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30 flex gap-3 text-emerald-300 text-sm">
+                  <CheckCircle2 className="w-5 h-5 shrink-0" />
+                  <span>Message sent! I&apos;ll get back to you soon.</span>
+                </div>
+              )}
+              {submitStatus === 'error' && (
+                <div className="mb-4 p-4 rounded-xl bg-red-950/40 border border-red-500/30 flex gap-3 text-red-300 text-sm">
+                  <AlertCircle className="w-5 h-5 shrink-0" />
+                  <span>Failed to send. Please reach out on LinkedIn.</span>
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                {[
+                  { field: 'name', placeholder: 'Your Name', type: 'text' },
+                  { field: 'email', placeholder: 'Your Email', type: 'email' },
+                  { field: 'subject', placeholder: 'Subject', type: 'text' },
+                ].map(({ field, placeholder, type }) => (
+                  <div key={field}>
+                    <input {...register(field)} type={type} placeholder={placeholder}
+                      className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 transition-colors" />
+                    {errors[field] && (
+                      <span className="text-xs text-red-400 mt-1 block">{errors[field].message}</span>
+                    )}
+                  </div>
+                ))}
+
+                <div>
+                  <textarea {...register('message')} placeholder="Your Message..." rows={4}
+                    className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 transition-colors resize-none" />
+                  {errors.message && <span className="text-xs text-red-400 mt-1 block">{errors.message.message}</span>}
+                </div>
+
+                <button type="submit" disabled={isSubmitting}
+                  className="w-full py-3 rounded-xl bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-100 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors">
+                  <Send className="w-4 h-4" />
+                  <span>{isSubmitting ? 'Sending…' : 'Send Message'}</span>
+                </button>
+              </form>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </div>
   );
-};
-
-const Page = () => {
-  return <HeroSection />
 }
-
-export default Page;

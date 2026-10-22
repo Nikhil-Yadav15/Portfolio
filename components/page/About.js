@@ -1,285 +1,112 @@
-'use client'
-import { useEffect, useState, Suspense, useRef, useCallback } from "react";
-import DecryptedText from '@/components/ui/DecryptedText';
-import { VideoText } from '@/components/ui/VideoTextMask';
-import {TextRevealCard} from "@/components/ui/text-reveal-card";
-import {motion} from 'framer-motion';
-import { useIsMobile } from '@/hooks/use-mobile';
-import ScrambledText from '@/components/ui/ScrambledText';
+'use client';
 
-// const LazySpline = lazy(() => import('@splinetool/react-spline'));
-import Spline from '@splinetool/react-spline';
-
-// Modern 3D Model Loading Skeleton with Ripple Effect
-const SplineLoadingSkeleton = () => {
-  const containerRef = useRef(null);
-  const [ripples, setRipples] = useState([]);
-  const rippleIdRef = useRef(0);
-  const lastRippleTime = useRef(0);
-
-  // Trigger ripple on mouse move (throttled)
-  const handleMouseMove = useCallback((e) => {
-    const now = Date.now();
-    if (now - lastRippleTime.current < 400) return; // Throttle to every 400ms
-    
-    lastRippleTime.current = now;
-    const rippleId = rippleIdRef.current++;
-    setRipples(prev => [...prev, rippleId]);
-    
-    // Auto-remove ripple after animation
-    setTimeout(() => {
-      setRipples(prev => prev.filter(id => id !== rippleId));
-    }, 1000);
-  }, []);
-
-  return (
-    <div 
-      ref={containerRef}
-      className="w-full h-full min-h-[50dvh] lg:min-h-[100dvh] flex items-center justify-center relative overflow-hidden cursor-default"
-      onMouseMove={handleMouseMove}
-    >
-      {/* Large pulsing glow */}
-      <motion.div 
-        className="absolute w-[25dvw] h-[25dvw] rounded-full bg-purple-500/10 blur-[8dvw]"
-        animate={{ 
-          scale: [1, 1.4, 1],
-          opacity: [0.2, 0.5, 0.2]
-        }}
-        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-      />
-      
-      {/* Loader container */}
-      <div className="relative flex flex-col items-center gap-6">
-        <div className="relative w-[8dvw] h-[8dvw] min-w-[60px] min-h-[60px] max-w-[120px] max-h-[120px]">
-          {/* Water ripple effects */}
-          {ripples.map((id) => (
-            <motion.div
-              key={id}
-              className="absolute inset-0 rounded-full border-2 border-purple-400/60"
-              initial={{ scale: 1, opacity: 0.7 }}
-              animate={{ scale: 8, opacity: 0 }}
-              transition={{ duration: 1.2, ease: "easeOut" }}
-            />
-          ))}
-          
-          {/* Outer rotating ring */}
-          <motion.div
-            className="absolute inset-0 rounded-full border-2 border-transparent border-t-purple-500/60 border-r-purple-500/30"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-          />
-          
-          {/* Inner counter-rotating ring */}
-          <motion.div
-            className="absolute inset-[12%] rounded-full border-2 border-transparent border-b-blue-400/50 border-l-blue-400/30"
-            animate={{ rotate: -360 }}
-            transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-          />
-          
-          {/* Pulsing center orb */}
-          <motion.div
-            className="absolute inset-[25%] rounded-full bg-gradient-to-br from-purple-500/30 to-blue-500/30"
-            animate={{ 
-              scale: [0.8, 1.2, 0.8],
-              opacity: [0.4, 0.9, 0.4]
-            }}
-            transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </div>
-        
-        {/* Floating loading text */}
-        <motion.p
-          className="text-neutral-400 font-lora italic text-sm"
-          animate={{ y: [0, -6, 0] }}
-          transition={{ 
-            repeat: Infinity, 
-            duration: 2, 
-            ease: 'easeInOut',
-            repeatType: 'reverse'
-          }}
-        >
-          Loading...
-        </motion.p>
-      </div>
-    </div>
-  );
-};
-
-// Custom component for character-by-character blur animation without re-render
-const BlurInText = ({ children, className, delay = 0 }) => {
-  const characters = children.split('');
-  
-  const characterVariants = {
-    hidden: { 
-      opacity: 0, 
-      filter: "blur(10px)", 
-      y: 20 
-    },
-    visible: (i) => ({
-      opacity: 1,
-      filter: "blur(0px)",
-      y: 0,
-      transition: {
-        delay: delay + i * 0.03,
-        duration: 0.3,
-        ease: "easeOut"
-      }
-    })
-  };
-
-  return (
-    <span className={className}>
-      {characters.map((char, i) => (
-        <motion.span
-          key={`${char}-${i}`}
-          custom={i}
-          variants={characterVariants}
-          initial="hidden"
-          animate="visible"
-          className="inline-block whitespace-pre"
-          style={{ display: 'inline-block' }}
-        >
-          {char}
-        </motion.span>
-      ))}
-    </span>
-  );
-};
-
-const fadeInVariants = {
-  hidden: { 
-    opacity: 0, 
-    y: 15,
-  },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: {
-      duration: 0.8, 
-      delay: 1,
-      ease: "easeOut",
-      type: "tween" 
-    }
-  }
-};
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15, 
-      delayChildren: 0.05,  
-      type: "tween"
-    }
-  }
-};
-
-const About = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const isMobile = useIsMobile();
-  // const [forceTextAnimation, setForceTextAnimation] = useState(false);
+import React, { useEffect, useState } from 'react';
+import Image from 'next/image';
+import { motion } from 'framer-motion';
+export default function About() {
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const timer = requestAnimationFrame(() => {
-      setIsVisible(true);
-      // setForceTextAnimation(true);
-    });
-    
-    return () => cancelAnimationFrame(timer);
+    setMounted(true);
   }, []);
 
-  if (isMobile === undefined) {
+  if (!mounted) {
     return null;
   }
 
+  const metrics = [
+    { label: "Engineering Focus", value: "Full Stack & AI" },
+    { label: "Projects Completed", value: "10+" },
+    { label: "Core Technologies", value: "15+" },
+    { label: "Architecture", value: "Scalable & Modern" }
+  ];
+
   return (
-    <div className="h-[100dvh] w-[100dvw] overflow-hidden flex flex-col lg:flex-row bg-black/50">
-      <div className="w-full lg:w-[55dvw] h-[100dvh] flex items-center justify-center p-4 md:p-8">
-        <motion.div 
-          className="max-w-2xl space-y-8 text-center"
-          variants={containerVariants}
-          initial="hidden"
-          animate={isVisible ? "visible" : "hidden"}
+    <section className="relative w-full min-h-screen py-24 px-4 sm:px-6 lg:px-12 flex items-center justify-center bg-[#030305] text-white overflow-hidden">
+      {/* Ambient background glow */}
+      <div className="absolute top-1/2 left-0 w-96 h-96 bg-violet-600/10 rounded-full blur-[120px] pointer-events-none -translate-y-1/2" />
+      
+      <div className="relative z-10 max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        {/* Left Column: Monochrome Portrait / Coder Card */}
+        <motion.div
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-5 flex justify-center"
         >
-          <motion.h2 variants={fadeInVariants} className="cursor-text font-lora text-6xl md:text-7xl lg:text-8xl font-bold flex justify-center text-blue-100">
-            <BlurInText delay={1.5}>About Me</BlurInText>
-          </motion.h2>
-
-          <motion.div className="space-y-4" variants={fadeInVariants}>
-            <motion.p variants={fadeInVariants} className="cursor-text font-lora text-2xl md:text-3xl text-purple-200 font-light flex justify-center">
-              <BlurInText delay={1.7}>I am</BlurInText>
-            </motion.p>
+          <div className="relative group w-full max-w-md aspect-[4/5] rounded-3xl overflow-hidden border border-white/[0.1] bg-[#0c0d14] shadow-2xl shadow-black/80">
+            {/* Subtle backlight glow */}
+            <div className="absolute inset-0 bg-gradient-to-tr from-violet-600/20 via-transparent to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-500" />
             
-            <div className="space-y-3">
-              <motion.div 
-                className="group cursor-pointer transition-all duration-300 hover:scale-105"
-                variants={fadeInVariants}
-              >
-                <ScrambledText
-                  radius={120}
-                  duration={800}
-                  speed={0.6}
-                  scrambleChars="!@#$%^&*()_+-=[]{}|;:,.<>?"
-                  className="text-5xl md:text-6xl drop-shadow-2xl lg:text-7xl pb-2 font-bold bg-gradient-to-bl from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent"
-                >
-                  Engineer
-                </ScrambledText>
-              </motion.div>
-
-              <motion.div 
-                className="group cursor-text transition-all duration-300 hover:scale-105"
-                variants={fadeInVariants}
-              >
-                <span className="text-5xl md:text-6xl lg:text-7xl font-bold bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent group-hover:from-purple-300 group-hover:via-pink-300 group-hover:to-red-300 transition-all duration-300 drop-shadow-lg">
-                  <DecryptedText
-                    text="Developer"
-                    speed={100}
-                    maxIterations={10}
-                    characters="PYTHONCSSJAVASCRIPT"
-                    className="revealed"
-                    animatedOn="hover"
-                    parentClassName="all-letters"
-                    encryptedClassName="encrypted"
-                  />
-                </span>
-              </motion.div>
-
-              <motion.div variants={fadeInVariants}>
-                <VideoText
-                  src="/creator.mp4"
-                  maintainAspectRatio={true}
-                  fontSize="clamp(6rem, 8vw, 7rem)"
-                >
-                  Creator
-                </VideoText>
-              </motion.div>
-            </div>
-          </motion.div>
-          
-          <motion.div 
-            // className="max-[350px]:w-[87dvw] max-[350px]:ml-[3rem] flex items-center justify-center"
-            className="w-full px-4 sm:px-6 md:px-8 flex items-center justify-center"
-            variants={fadeInVariants}
-          >
-            <TextRevealCard
-              text="With a passion for cutting-edge technology and elegant design, I craft digital experiences that push the boundaries of what's possible."
-              revealText="From concept to deployment, I believe in building products that not only function flawlessly but also inspire and delight."
-              className="font-lora text-wrap"
+            <Image
+              src="/coder.webp"
+              alt="Nikhil Yadav - Engineer & Developer"
+              fill
+              sizes="(max-width: 768px) 100vw, 400px"
+              className="object-cover object-center grayscale contrast-110 group-hover:scale-105 transition-transform duration-700 ease-out"
+              priority
             />
-          </motion.div>
+
+            {/* Bottom subtle gradient overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] via-transparent to-transparent opacity-80" />
+
+            {/* Corner badge inside card */}
+            <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-xs text-zinc-400 font-mono">
+              <span className="flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                Available for Roles
+              </span>
+              <span>Based in India</span>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Right Column: Editorial Bio & Metrics */}
+        <motion.div
+          initial={{ opacity: 0, x: 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:col-span-7 flex flex-col justify-center space-y-8"
+        >
+          {/* Section Pill Badge */}
+          <div className="flex items-center">
+            <span className="px-3.5 py-1 rounded-full text-xs font-mono uppercase tracking-[0.2em] text-violet-300 bg-violet-950/40 border border-violet-800/40">
+              ABOUT
+            </span>
+          </div>
+
+          {/* Heading */}
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.15]">
+            I am an Engineer & Developer Crafting Scalable Digital Systems
+          </h2>
+
+          {/* Bio text */}
+          <div className="space-y-4 text-zinc-400 text-base sm:text-lg leading-relaxed font-normal">
+            <p>
+              With a foundation in engineering and a passion for cutting-edge technology, I bring problem-solving, systems thinking, and analytical rigor into the world of modern software development.
+            </p>
+            <p>
+              My approach blends technical precision with modern design to craft applications that are functional, robust, and user-centered. From architecture to deployment, I build digital experiences that operate seamlessly and drive meaningful impact.
+            </p>
+          </div>
+
+          {/* Metrics Row */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-white/[0.08]">
+            {metrics.map((item, idx) => (
+              <div key={idx} className="flex flex-col space-y-1">
+                <span className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+                  {item.value}
+                </span>
+                <span className="text-xs text-zinc-500 font-mono">
+                  {item.label}
+                </span>
+              </div>
+            ))}
+          </div>
         </motion.div>
       </div>
-
-      {!isMobile && (
-        <div className="w-full lg:w-[45dvw] flex items-start justify-center relative overflow-hidden min-h-[50vh] hide-spline-watermark lg:min-h-screen">
-          <Suspense fallback={<SplineLoadingSkeleton />}>
-            <Spline scene="https://prod.spline.design/WCl3Q-TO45nDydSB/scene.splinecode" />
-          </Suspense>
-        </div>
-      )}
-    </div>
+    </section>
   );
-};
-
-export default About;
+}
