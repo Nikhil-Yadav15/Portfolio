@@ -1,0 +1,115 @@
+'use client';
+
+import React, { useRef, useEffect, Suspense } from 'react';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { useGLTF, useAnimations } from '@react-three/drei';
+import { EffectComposer, Bloom } from '@react-three/postprocessing';
+import * as THREE from 'three';
+
+function PurpleGLTFModel({ mouseX = 0, scrollProgress = 0 }) {
+  const groupRef = useRef();
+  const gltf = useGLTF('/blackhole_purple.glb');
+  const { scene, animations } = gltf || {};
+  const { actions } = useAnimations(animations || [], groupRef);
+
+  // Play embedded 3D swirling animation
+  useEffect(() => {
+    if (actions && animations && animations.length > 0) {
+      Object.values(actions).forEach((action) => {
+        if (action) {
+          action.setEffectiveTimeScale(0.85);
+          action.reset().fadeIn(0.4).play();
+        }
+      });
+    }
+  }, [actions, animations]);
+
+  // Configure materials for glowing incandescent purple & white core
+  useEffect(() => {
+    if (!scene) return;
+    scene.traverse((child) => {
+      if (child.isMesh && child.material) {
+        const mats = Array.isArray(child.material) ? child.material : [child.material];
+        mats.forEach((mat) => {
+          mat.toneMapped = true;
+
+          // Pure black event horizon core
+          if (mat.name === 'Blackhole_core' || mat.name.toLowerCase().includes('core')) {
+            mat.color = new THREE.Color('#000000');
+            mat.roughness = 1.0;
+            mat.metalness = 0.0;
+            if (mat.emissive) mat.emissive = new THREE.Color('#000000');
+          } else {
+            // Relativistic accretion disk & photon sphere: boost emissive glow
+            mat.emissive = new THREE.Color('#c084fc');
+            mat.emissiveIntensity = 3.0;
+            mat.transparent = true;
+            mat.depthWrite = false;
+          }
+          mat.needsUpdate = true;
+        });
+      }
+    });
+  }, [scene]);
+
+  useFrame(() => {
+    if (!groupRef.current) return;
+    // Interactive mouse tilt parallax
+    groupRef.current.rotation.y = THREE.MathUtils.lerp(
+      groupRef.current.rotation.y,
+      mouseX * 0.15,
+      0.06
+    );
+  });
+
+  if (!scene) return null;
+
+  return (
+    // Tilted forward slightly (0.3 rad) so the upper accretion arch faces camera like an Einstein ring
+    <group
+      ref={groupRef}
+      position={[0, -1.95, 0]}
+      rotation={[0.3, 0, 0]}
+      scale={[1.35, 1.35, 1.35]}
+    >
+      <primitive object={scene} />
+    </group>
+  );
+}
+
+useGLTF.preload('/blackhole_purple.glb');
+
+export default function BlackHoleCanvas({ mouseX = 0, scrollProgress = 0 }) {
+  return (
+    <div className="w-full h-full pointer-events-none">
+      <Canvas
+        camera={{ position: [0, 0, 4.8], fov: 44 }}
+        gl={{
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance',
+        }}
+        dpr={[1, 2]}
+        className="w-full h-full"
+      >
+        <ambientLight intensity={0.2} />
+        <pointLight position={[0, -1, 3]} intensity={4.5} color="#c084fc" distance={10} />
+        <pointLight position={[-3, 1, 2]} intensity={2.0} color="#7c3aed" distance={8} />
+        <pointLight position={[3, 1, 2]} intensity={2.0} color="#9333ea" distance={8} />
+
+        <Suspense fallback={null}>
+          <PurpleGLTFModel mouseX={mouseX} scrollProgress={scrollProgress} />
+        </Suspense>
+
+        <EffectComposer multisampling={0} disableNormalPass>
+          <Bloom
+            intensity={1.8}
+            luminanceThreshold={0.35}
+            luminanceSmoothing={0.55}
+            mipmapBlur
+          />
+        </EffectComposer>
+      </Canvas>
+    </div>
+  );
+}
