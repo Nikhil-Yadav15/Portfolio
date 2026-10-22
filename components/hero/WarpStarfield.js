@@ -4,11 +4,12 @@ import React, { useEffect, useRef } from 'react';
 
 /**
  * WarpStarfield
- * Orbital Starfield Rotating from Right to Left:
+ * Orbital Starfield Revolving from Right to Left:
+ * - Lush, dense revolving stars (720 orbital streaks + 280 twinkling background stars).
+ * - Majestic cosmic Purple & Indigo palette with electric violet highlights and glowing lilac-white cores.
  * - Perfectly smooth, constant-speed cosmic rotation from Right to Left.
- * - Frame-rate independent with strict delta-time clamping to prevent any initial speed surges.
- * - Independent of scroll re-renders (using ref for scrollProgress).
- * - Matches the reference website and user instruction exactly.
+ * - Frame-rate independent with strict delta-time clamping.
+ * - Independent of scroll re-renders.
  */
 export default function WarpStarfield({ scrollProgress = 0 }) {
   const canvasRef = useRef(null);
@@ -48,50 +49,60 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
     };
     window.addEventListener('resize', handleResize);
 
-    // Exact color palette matching reference Image 2
+    // ── Curated Cosmic Purple / Indigo / Violet Palette ──
     const colorPalette = [
-      // Faint cyan / mint greens
-      { r: 167, g: 243, b: 208 },
-      { r: 204, g: 251, b: 241 },
-      { r: 186, g: 230, b: 253 },
-      { r: 153, g: 246, b: 228 },
-      // Pale warm yellows & ambers
-      { r: 254, g: 240, b: 138 },
-      { r: 253, g: 230, b: 138 },
-      { r: 255, g: 249, b: 210 },
-      // Pure & off-whites
-      { r: 255, g: 255, b: 255 },
-      { r: 255, g: 255, b: 255 },
-      { r: 245, g: 247, b: 250 },
+      // Electric Purple & Accretion Violet
+      { r: 168, g: 85,  b: 247 }, // #A855F7 (Purple 500)
+      { r: 147, g: 51,  b: 234 }, // #9333EA (Purple 600)
+      { r: 139, g: 92,  b: 246 }, // #8B5CF6 (Violet 500)
+      { r: 167, g: 139, b: 250 }, // #A78BFA (Violet 400)
+      
+      // Radiant Orchid, Lilac & Lavender
+      { r: 192, g: 132, b: 252 }, // #C084FC (Purple 400)
+      { r: 216, g: 180, b: 254 }, // #D8B4FE (Purple 300)
+      { r: 196, g: 181, b: 253 }, // #C4B5FD (Violet 300)
+
+      // Deep Cosmic Indigo & Royal Blue-Violet
+      { r: 99,  g: 102, b: 241 }, // #6366F1 (Indigo 500)
+      { r: 129, g: 140, b: 248 }, // #818CF8 (Indigo 400)
+      { r: 79,  g: 70,  b: 229 }, // #4F46E5 (Indigo 600)
+      { r: 113, g: 51,  b: 238 }, // #7133EE (Nexus Violet)
+
+      // Celestial Violet-White & Pure Stellar Core Highlights
+      { r: 233, g: 213, b: 255 }, // #E9D5FF (Purple 200 - pale lilac white)
+      { r: 243, g: 232, b: 255 }, // #F3E8FF (Purple 100 - glowing white)
+      { r: 255, g: 255, b: 255 }, // Pure White
+      { r: 255, g: 255, b: 255 }, // Pure White
     ];
 
-    const STAR_COUNT = 360;
+    // Increased number of revolving stars: 720 orbital stars
+    const STAR_COUNT = 720;
     const stars = [];
 
     const initStar = (star = {}, randomAngle = true) => {
-      const maxR = Math.sqrt(width * width + height * height) * 0.75;
-      star.radius = 120 + Math.random() * (maxR - 120);
+      const maxR = Math.sqrt(width * width + height * height) * 0.82;
+      star.radius = 80 + Math.random() * (maxR - 80);
 
-      // Distribute across orbital arc [ -0.15*PI to 1.15*PI ]
+      // Distribute across orbital arc [ -0.18*PI to 1.18*PI ]
       if (randomAngle) {
-        star.theta = -Math.PI * 0.15 + Math.random() * Math.PI * 1.3;
+        star.theta = -Math.PI * 0.18 + Math.random() * Math.PI * 1.36;
       } else {
         // Spawn on the right side to orbit in smoothly
-        star.theta = -Math.PI * 0.15 - Math.random() * 0.25;
+        star.theta = -Math.PI * 0.18 - Math.random() * 0.28;
       }
 
       // Smooth, serene orbital angular speed (Right -> Top -> Left)
-      star.speed = 0.0018 + Math.random() * 0.0028;
+      star.speed = 0.0016 + Math.random() * 0.0028;
 
-      // Arc dash length in radians (~18px to 42px streaks)
-      star.arcLength = 0.035 + Math.random() * 0.045;
-      star.thickness = 0.8 + Math.random() * 1.4;
+      // Arc dash length in radians (~20px to 48px streaks)
+      star.arcLength = 0.032 + Math.random() * 0.048;
+      star.thickness = 0.75 + Math.random() * 1.45;
 
       const c = colorPalette[Math.floor(Math.random() * colorPalette.length)];
       star.r = c.r;
       star.g = c.g;
       star.b = c.b;
-      star.opacity = 0.35 + Math.random() * 0.65;
+      star.opacity = 0.38 + Math.random() * 0.62;
 
       return star;
     };
@@ -100,20 +111,20 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
       stars.push(initStar({}, true));
     }
 
-    // Secondary subtle background star points
-    const BG_STAR_COUNT = 130;
+    // Increased secondary background star points: 280 twinkling stars
+    const BG_STAR_COUNT = 280;
     const bgStars = [];
     for (let i = 0; i < BG_STAR_COUNT; i++) {
       const c = colorPalette[Math.floor(Math.random() * colorPalette.length)];
       bgStars.push({
         x: Math.random() * width,
-        y: Math.random() * height * 0.72,
-        size: Math.random() * 1.2 + 0.3,
+        y: Math.random() * height * 0.75,
+        size: Math.random() * 1.3 + 0.3,
         r: c.r,
         g: c.g,
         b: c.b,
-        opacity: Math.random() * 0.6 + 0.15,
-        twinkleSpeed: 0.015 + Math.random() * 0.025,
+        opacity: Math.random() * 0.65 + 0.2,
+        twinkleSpeed: 0.015 + Math.random() * 0.03,
         twinklePhase: Math.random() * Math.PI * 2,
       });
     }
@@ -124,8 +135,6 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
       return { x, y };
     };
 
-    // Fix for initial speed burst:
-    // Initialize lastTime as null so the first frame doesn't calculate a huge delta time
     let lastTime = null;
 
     const render = (now) => {
@@ -135,8 +144,7 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
         return;
       }
 
-      // Strictly clamp delta time between 1/120s and 1/35s (avg ~0.016s)
-      // This prevents any speed spikes during initial page load, font loading, or tab switching
+      // Strictly clamp delta time between 1/120s and 1/35s
       const rawDt = (now - lastTime) / 1000;
       const dt = Math.min(Math.max(rawDt, 0.008), 0.028);
       lastTime = now;
@@ -158,31 +166,31 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
 
         const centerX = width * 0.5 + mouseRef.current.x * 20;
         const centerY = height * 0.62 + mouseRef.current.y * 12;
-        const maxR = Math.sqrt(width * width + height * height) * 0.75;
+        const maxR = Math.sqrt(width * width + height * height) * 0.82;
 
-        // ── 1. Base deep indigo/purple radial gradient ──
+        // ── 1. Base deep indigo/purple cosmic radial gradient ──
         const baseGrad = ctx.createRadialGradient(
           centerX,
           centerY - 100,
           0,
           centerX,
           centerY - 100,
-          maxR * 0.7
+          maxR * 0.72
         );
-        baseGrad.addColorStop(0, 'rgba(42, 14, 76, 0.42)');
-        baseGrad.addColorStop(0.38, 'rgba(22, 8, 44, 0.24)');
-        baseGrad.addColorStop(0.75, 'rgba(8, 3, 18, 0.08)');
-        baseGrad.addColorStop(1, 'rgba(3, 3, 6, 0)');
+        baseGrad.addColorStop(0, 'rgba(76, 29, 149, 0.36)'); // Rich Indigo/Purple
+        baseGrad.addColorStop(0.36, 'rgba(59, 7, 100, 0.22)'); // Deep Violet
+        baseGrad.addColorStop(0.72, 'rgba(23, 7, 48, 0.08)');
+        baseGrad.addColorStop(1, 'rgba(3, 0, 7, 0)');
         ctx.fillStyle = baseGrad;
         ctx.fillRect(0, 0, width, height);
 
-        // ── 2. Background twinkling star dots ──
+        // ── 2. Background twinkling purple/indigo star dots ──
         for (let i = 0; i < bgStars.length; i++) {
           const bs = bgStars[i];
           bs.twinklePhase += bs.twinkleSpeed;
           const currentAlpha = Math.max(
             0.05,
-            bs.opacity * (0.6 + 0.4 * Math.sin(bs.twinklePhase))
+            bs.opacity * (0.55 + 0.45 * Math.sin(bs.twinklePhase))
           );
           ctx.fillStyle = `rgba(${bs.r}, ${bs.g}, ${bs.b}, ${currentAlpha * starfieldAlpha})`;
           ctx.beginPath();
@@ -190,7 +198,7 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
           ctx.fill();
         }
 
-        // ── 3. Orbital Star Streaks Sweeping from RIGHT to LEFT ──
+        // ── 3. Orbital Star Streaks Revolving from RIGHT to LEFT ──
         for (let i = 0; i < stars.length; i++) {
           const s = stars[i];
 
@@ -205,12 +213,12 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
             Math.abs(head.x - width * 0.5) < 320 &&
             Math.abs(head.y - height * 0.42) < 140;
 
-          const textDodgeFactor = isOverCenterText ? 0.35 : 1.0;
+          const textDodgeFactor = isOverCenterText ? 0.38 : 1.0;
           const headAlpha = s.opacity * textDodgeFactor;
 
           const grad = ctx.createLinearGradient(tail.x, tail.y, head.x, head.y);
           grad.addColorStop(0, `rgba(${s.r}, ${s.g}, ${s.b}, 0)`);
-          grad.addColorStop(0.4, `rgba(${s.r}, ${s.g}, ${s.b}, ${headAlpha * 0.35})`);
+          grad.addColorStop(0.35, `rgba(${s.r}, ${s.g}, ${s.b}, ${headAlpha * 0.38})`);
           grad.addColorStop(1, `rgba(${s.r}, ${s.g}, ${s.b}, ${headAlpha})`);
 
           ctx.beginPath();
@@ -223,7 +231,7 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
 
           if (!isOverCenterText) {
             ctx.beginPath();
-            ctx.arc(head.x, head.y, s.thickness * 0.75, 0, Math.PI * 2);
+            ctx.arc(head.x, head.y, s.thickness * 0.8, 0, Math.PI * 2);
             ctx.fillStyle = `rgba(${s.r}, ${s.g}, ${s.b}, ${headAlpha})`;
             ctx.fill();
           }
@@ -245,7 +253,7 @@ export default function WarpStarfield({ scrollProgress = 0 }) {
       cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', handleResize);
     };
-  }, []); // Run only once on mount to prevent effect restarts
+  }, []);
 
   return (
     <canvas

@@ -11,28 +11,38 @@ import React from 'react';
  *   - Clean bottom fade: linear-gradient(transparent, rgb(3, 0, 20))
  *   - Fades out smoothly on scroll as user advances into Section 2
  * - State 2: Authentic stacked rounded-[100%] celestial horizon dome & grid:
- *   - Emerges from TOP (translateY: -72% -> -50%)
+ *   - Emerges from TOP (translateY: -74% -> -50%)
  *   - Layer 1: White core with box-shadow (rgba(255, 255, 255, 0.71) 0px -4px 23px 0px, scale 1.32)
  *   - Layer 2: Vibrant Purple glow (rgb(165, 88, 251), blur(31px), scale 1.2)
  *   - Layer 3: Deep Indigo core (rgb(73, 34, 229), blur(21px), scale 1.24)
  *   - Layer 4: Inner Mask / Background cutout (rgb(3, 0, 7), blur(51px), scale 1.2)
  *   - Center 46rem Ambient Radial Spotlight (rgba(168, 85, 247, 0.24))
  *   - Authentic 72px Grid with radial-gradient mask
+ * 
+ * Strict Sequential Hand-off:
+ * - State 1 is fully active at 0.00, sinks and completes departure by 0.16 (hidden).
+ * - Cosmic Void gap: 0.16 -> 0.22 (stars only, zero elements overlap).
+ * - State 2 begins descent from top only at 0.22, settling at -50% by 0.58.
+ * Guaranteed 0% overlap even on the slowest micro-scroll!
  */
 const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0 }) {
-  // State 1 (Black Hole): smoothly fades out between scroll 0.05 and 0.38
-  const state1Progress = Math.min(Math.max((scrollProgress - 0.05) / 0.33, 0), 1);
+  // ── STATE 1: Black Hole Departure (0.00 -> 0.16) ──
+  const state1Progress = Math.min(Math.max((scrollProgress - 0.01) / 0.15, 0), 1);
   const state1Opacity = 1 - state1Progress;
+  const state1Y = state1Progress * 70; // Sinks 70px down
+  const state1Scale = 1 - state1Progress * 0.08; // Contracts slightly as it sinks
+  const isState1Visible = scrollProgress < 0.17;
 
-  // State 2 (Curve): emerges from TOP, descending into resting position (0.08 -> 0.65)
-  const morphT = Math.min(Math.max((scrollProgress - 0.08) / 0.52, 0), 1);
-  const easeMorph = morphT * morphT * (3 - 2 * morphT);
+  // ── STATE 2: Horizon Dome & Grid Emergence from TOP (0.22 -> 0.58) ──
+  const isState2Visible = scrollProgress > 0.20;
+  const morphT = Math.min(Math.max((scrollProgress - 0.22) / 0.36, 0), 1);
+  const easeMorph = morphT * morphT * (3 - 2 * morphT); // Smooth cubic ease
 
-  // Curve visibility and glow ignition (0.08 -> 0.38)
-  const curveOpacity = Math.min(Math.max((scrollProgress - 0.08) / 0.28, 0), 1);
+  // Curve opacity fades in between 0.22 and 0.40
+  const curveOpacity = Math.min(Math.max((scrollProgress - 0.22) / 0.18, 0), 1);
 
-  // Perspective grid opacity (appears 0.30 -> 0.65)
-  const gridProgress = Math.min(Math.max((scrollProgress - 0.30) / 0.35, 0), 1);
+  // Perspective grid opacity appears between 0.30 and 0.60
+  const gridProgress = Math.min(Math.max((scrollProgress - 0.30) / 0.30, 0), 1);
   const gridOpacity = gridProgress * 0.85;
 
   return (
@@ -40,14 +50,16 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0 }) 
 
       {/* ════════════════════════════════════════════════════════════
           STATE 1: AUTHENTIC BLACK HOLE (Exact Inspiration Structure)
+          Cleanly sinks and vanishes before State 2 begins.
           ════════════════════════════════════════════════════════════ */}
       <div
-        className="pointer-events-none absolute inset-0 overflow-hidden select-none flex items-end justify-center transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 overflow-hidden select-none flex items-end justify-center transition-opacity duration-200"
         aria-hidden="true"
         style={{
           isolation: 'isolate',
-          opacity: state1Opacity,
-          visibility: state1Opacity > 0.002 ? 'visible' : 'hidden',
+          opacity: isState1Visible ? state1Opacity : 0,
+          transform: `translateY(${state1Y}px) scale(${state1Scale})`,
+          display: isState1Visible ? 'flex' : 'none',
         }}
       >
         {/* Atmospheric Radial Glow behind the black hole */}
@@ -76,7 +88,7 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0 }) 
               loop
               muted
               preload="auto"
-              className="w-full h-full object-cover object-top pointer-events-none select-none transition-all duration-500"
+              className="w-full h-full object-cover object-top pointer-events-none select-none"
               style={{
                 mixBlendMode: 'screen',
                 filter: 'brightness(1.15) contrast(1.08) saturate(1.22)',
@@ -97,13 +109,13 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0 }) 
       {/* ════════════════════════════════════════════════════════════
           STATE 2: AUTHENTIC STACKED ROUNDED-[100%] HORIZON DOME & GRID
           Directly matching designnexus.in reference code with fading light.
-          Emerges from the TOP as user scrolls down.
+          Descends from the TOP only after black hole is hidden.
           ════════════════════════════════════════════════════════════ */}
       <div
-        className="absolute inset-0 pointer-events-none transition-opacity duration-150"
+        className="absolute inset-0 pointer-events-none transition-opacity duration-200"
         style={{
-          opacity: curveOpacity,
-          visibility: curveOpacity > 0.002 ? 'visible' : 'hidden',
+          opacity: isState2Visible ? curveOpacity : 0,
+          display: isState2Visible ? 'block' : 'none',
         }}
       >
         {/* ── 1. The Curve / Horizon Dome with Stacked rounded-[100%] Layers ── */}
@@ -114,7 +126,7 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0 }) 
               isolation: 'isolate',
               willChange: 'transform, opacity',
               opacity: 1,
-              transform: `translateY(${-72 + easeMorph * 22}%)`,
+              transform: `translateY(${-74 + easeMorph * 24}%)`,
             }}
           >
             {/* Layer 1: Pure White Rim with Box Shadow */}

@@ -62,53 +62,53 @@ export default function HeroSection() {
   }, [scrollYProgress, setCurrentSection]);
 
   // ════════════════════════════════════════════════════════════
-  // PHASE 1: DEPARTURE (0% -> 35%)
+  // PHASE 1: DEPARTURE (0% -> 16%)
   // ════════════════════════════════════════════════════════════
   // intro_pill: { opacity: [1, 0], y: [0, -25] }
-  const pillOpacity = useTransform(scrollYProgress, [0, 0.28], [1, 0]);
-  const pillY       = useTransform(scrollYProgress, [0, 0.28], [0, -25]);
+  const pillOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
+  const pillY       = useTransform(scrollYProgress, [0, 0.16], [0, -25]);
 
   // headline: { opacity: [1, 0], y: [0, -35], scale: [1, 0.95] }
-  const headlineOpacity = useTransform(scrollYProgress, [0.04, 0.35], [1, 0]);
-  const headlineY       = useTransform(scrollYProgress, [0.04, 0.35], [0, -35]);
-  const headlineScale   = useTransform(scrollYProgress, [0.04, 0.35], [1, 0.95]);
+  const headlineOpacity = useTransform(scrollYProgress, [0.02, 0.16], [1, 0]);
+  const headlineY       = useTransform(scrollYProgress, [0.02, 0.16], [0, -35]);
+  const headlineScale   = useTransform(scrollYProgress, [0.02, 0.16], [1, 0.95]);
 
   // subdomains focus row:
-  const subdomainsOpacity = useTransform(scrollYProgress, [0.06, 0.30], [1, 0]);
-  const subdomainsY       = useTransform(scrollYProgress, [0.06, 0.30], [0, -22]);
+  const subdomainsOpacity = useTransform(scrollYProgress, [0.03, 0.15], [1, 0]);
+  const subdomainsY       = useTransform(scrollYProgress, [0.03, 0.15], [0, -22]);
 
   // scroll_hint: { opacity: [1, 0], y: [0, -15] }
-  const hintOpacity = useTransform(scrollYProgress, [0, 0.20], [1, 0]);
-  const hintY       = useTransform(scrollYProgress, [0, 0.20], [0, -15]);
+  const hintOpacity = useTransform(scrollYProgress, [0, 0.10], [1, 0]);
+  const hintY       = useTransform(scrollYProgress, [0, 0.10], [0, -15]);
 
   // starfield: { scale: [1, 1.4], opacity: [0.85, 0.2] }
   const starfieldScale   = useTransform(scrollYProgress, [0, 0.50], [1, 1.4]);
   const starfieldOpacity = useTransform(scrollYProgress, [0, 0.50], [0.85, 0.25]);
 
   // ════════════════════════════════════════════════════════════
-  // PHASE 3: ARRIVAL (65% -> 100%)
+  // PHASE 3: ARRIVAL (52% -> 90%)
   // ════════════════════════════════════════════════════════════
   // status_badge: { opacity: [0, 1], y: [20, 0] }
-  const statusBadgeOpacity = useTransform(scrollYProgress, [0.60, 0.80], [0, 1]);
-  const statusBadgeY       = useTransform(scrollYProgress, [0.60, 0.80], [20, 0]);
+  const statusBadgeOpacity = useTransform(scrollYProgress, [0.52, 0.70], [0, 1]);
+  const statusBadgeY       = useTransform(scrollYProgress, [0.52, 0.70], [20, 0]);
 
   // main_heading: { opacity: [0, 1], y: [30, 0], scale: [0.95, 1] }
-  const connectHeadingOpacity = useTransform(scrollYProgress, [0.65, 0.85], [0, 1]);
-  const connectHeadingY       = useTransform(scrollYProgress, [0.65, 0.85], [30, 0]);
-  const connectHeadingScale   = useTransform(scrollYProgress, [0.65, 0.85], [0.95, 1]);
+  const connectHeadingOpacity = useTransform(scrollYProgress, [0.56, 0.75], [0, 1]);
+  const connectHeadingY       = useTransform(scrollYProgress, [0.56, 0.75], [30, 0]);
+  const connectHeadingScale   = useTransform(scrollYProgress, [0.56, 0.75], [0.95, 1]);
 
   // subtitle: { opacity: [0, 1], y: [25, 0] }
-  const connectSubOpacity = useTransform(scrollYProgress, [0.70, 0.90], [0, 1]);
-  const connectSubY       = useTransform(scrollYProgress, [0.70, 0.90], [25, 0]);
+  const connectSubOpacity = useTransform(scrollYProgress, [0.62, 0.80], [0, 1]);
+  const connectSubY       = useTransform(scrollYProgress, [0.62, 0.80], [25, 0]);
 
   // cta_button: { opacity: [0, 1], y: [20, 0], scale: [0.9, 1] }
-  const ctaOpacity = useTransform(scrollYProgress, [0.75, 0.95], [0, 1]);
-  const ctaY       = useTransform(scrollYProgress, [0.75, 0.95], [20, 0]);
-  const ctaScale   = useTransform(scrollYProgress, [0.75, 0.95], [0.9, 1]);
+  const ctaOpacity = useTransform(scrollYProgress, [0.68, 0.86], [0, 1]);
+  const ctaY       = useTransform(scrollYProgress, [0.68, 0.86], [20, 0]);
+  const ctaScale   = useTransform(scrollYProgress, [0.68, 0.86], [0.9, 1]);
 
   // location_meta: { opacity: [0, 1], y: [15, 0] }
-  const metaOpacity = useTransform(scrollYProgress, [0.80, 1.00], [0, 1]);
-  const metaY       = useTransform(scrollYProgress, [0.80, 1.00], [15, 0]);
+  const metaOpacity = useTransform(scrollYProgress, [0.74, 0.92], [0, 1]);
+  const metaY       = useTransform(scrollYProgress, [0.74, 0.92], [15, 0]);
 
   const scrollToConnect = () => {
     if (containerRef.current) {
@@ -182,7 +182,7 @@ export default function HeroSection() {
             STATE 1: HERO VIEW (Visible at scroll 0%)
             ═════════════════════════════════════════════════════════ */}
         <div
-          style={{ pointerEvents: scrollVal < 0.2 ? 'auto' : 'none' }}
+          style={{ pointerEvents: scrollVal < 0.16 ? 'auto' : 'none' }}
           className="absolute inset-x-0 top-0 z-20 flex flex-col items-center text-center px-4 pt-28 sm:pt-32"
         >
           {/* Badge: "Hello, I'm Nikhil ✨" */}
@@ -244,7 +244,7 @@ export default function HeroSection() {
             Positioned above and inside the concave glowing eclipse arc
             ═════════════════════════════════════════════════════════ */}
         <div
-          style={{ pointerEvents: scrollVal >= 0.6 ? 'auto' : 'none' }}
+          style={{ pointerEvents: scrollVal >= 0.52 ? 'auto' : 'none' }}
           className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 max-w-3xl mx-auto -translate-y-8 sm:-translate-y-12"
         >
           {/* Status Badge: "• AVAILABLE FOR WORK" */}
@@ -301,7 +301,7 @@ export default function HeroSection() {
           style={{
             opacity: metaOpacity,
             y: metaY,
-            pointerEvents: scrollVal >= 0.75 ? 'auto' : 'none',
+            pointerEvents: scrollVal >= 0.70 ? 'auto' : 'none',
           }}
           className="absolute bottom-20 sm:bottom-24 inset-x-0 z-20 flex flex-col items-center gap-2 text-center pointer-events-none"
         >
@@ -334,7 +334,7 @@ export default function HeroSection() {
         <motion.div
           style={{
             opacity: metaOpacity,
-            pointerEvents: scrollVal >= 0.75 ? 'auto' : 'none',
+            pointerEvents: scrollVal >= 0.70 ? 'auto' : 'none',
           }}
           className="absolute bottom-6 inset-x-0 z-20 flex justify-center"
         >
