@@ -15,6 +15,7 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
+  --font-serif: var(--font-serif);
   --font-lora: var(--font-lora);
   --font-pinyon-script: var(--font-pinyon-script);
   --font-mono: var(--font-geist-mono);
@@ -382,6 +383,11 @@
 
 /* Cosmic Horizon Utilities (Aarslan Aesthetic) */
 @layer utilities {
+  .font-serif-italic {
+    font-family: var(--font-serif), var(--font-lora), serif;
+    font-style: italic;
+  }
+
   .perspective-grid {
     background-image: 
       linear-gradient(to right, rgba(139, 92, 246, 0.12) 1px, transparent 1px),

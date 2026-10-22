@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Lora, Pinyon_Script } from "next/font/google";
+import { Geist, Geist_Mono, Playfair_Display, Lora, Pinyon_Script } from "next/font/google";
 import "./globals.css";
 import DarkNavbar  from '@/components/page/Navbar'
 
@@ -14,6 +14,14 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-serif",
+});
+
 const lora = Lora({
   subsets: ["latin"],
   weight: ["400", "700"], 
@@ -21,7 +29,6 @@ const lora = Lora({
   display: "swap",
   variable: "--font-lora",
 });
-
 
 const pinyonScript = Pinyon_Script({
   subsets: ["latin"],
@@ -40,7 +47,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${lora.variable} ${pinyonScript.variable} antialiased bg-black`}
+        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} ${lora.variable} ${pinyonScript.variable} antialiased bg-black`}
       >
         <NavProvider>
           <DarkNavbar 

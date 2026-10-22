@@ -1,11 +1,11 @@
 'use client';
 
-import React, { useEffect, useState, useRef, Suspense } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
-import { Canvas } from '@react-three/fiber';
-import { BlackHoleModel } from '@/components/scenes/BlackHoleModel';
+import WarpStarfield from '@/components/hero/WarpStarfield';
+import CosmicHorizon from '@/components/hero/CosmicHorizon';
 import { useNav } from '@/components/contexts/NavigationContext';
-import { ChevronDown, Mail, Send, CheckCircle2, AlertCircle, X } from 'lucide-react';
+import { ChevronDown, Mail, Send, CheckCircle2, AlertCircle, X, ArrowUpRight } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -25,13 +25,24 @@ export default function HeroSection() {
   const [formOpen, setFormOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null);
-  const [scrollValue, setScrollValue] = useState(0);
+  const [scrollVal, setScrollVal] = useState(0);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
   const { setCurrentSection } = useNav();
 
   useEffect(() => {
     setMounted(true);
     setCurrentSection('hero');
+
+    const handleMouseMove = (e) => {
+      const { innerWidth, innerHeight } = window;
+      const x = (e.clientX / innerWidth - 0.5) * 2;
+      const y = (e.clientY / innerHeight - 0.5) * 2;
+      setMousePos({ x, y });
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [setCurrentSection]);
 
   // Track scroll across the 220vh container
@@ -41,37 +52,38 @@ export default function HeroSection() {
   });
 
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 80,
-    damping: 25,
+    stiffness: 85,
+    damping: 26,
     restDelta: 0.001,
   });
 
-  // Push scroll value into Three.js scene
+  // Track scroll value for SVG morphing and section indicator
   useEffect(() => {
     return smoothProgress.on('change', (v) => {
-      setScrollValue(v);
-      setCurrentSection(v > 0.45 ? 'contact' : 'hero');
+      setScrollVal(v);
+      if (v > 0.45) {
+        setCurrentSection('hero');
+      }
     });
   }, [smoothProgress, setCurrentSection]);
 
-  // ─── Hero text: fades up and out as user begins scrolling ───
-  const heroOpacity  = useTransform(smoothProgress, [0, 0.28], [1, 0]);
-  const heroY        = useTransform(smoothProgress, [0, 0.28], [0, -55]);
+  // ─── STATE 1: Hero content fades out on initial scroll (0% -> 24%) ───
+  const heroOpacity = useTransform(smoothProgress, [0, 0.22], [1, 0]);
+  const heroY       = useTransform(smoothProgress, [0, 0.22], [0, -50]);
+  const heroScale   = useTransform(smoothProgress, [0, 0.22], [1, 0.96]);
 
-  // ─── "Let's build something great": rises in after hero fades ───
-  const connectOpacity = useTransform(smoothProgress, [0.32, 0.68], [0, 1]);
-  const connectY       = useTransform(smoothProgress, [0.32, 0.68], [80, 0]);
-  const connectScale   = useTransform(smoothProgress, [0.32, 0.68], [0.92, 1]);
+  // ─── STATE 2: "Let's build something great" reveals as arc inverts (26% -> 52%) ───
+  const connectOpacity = useTransform(smoothProgress, [0.26, 0.52], [0, 1]);
+  const connectY       = useTransform(smoothProgress, [0.26, 0.52], [45, 0]);
+  const connectScale   = useTransform(smoothProgress, [0.26, 0.52], [0.93, 1]);
 
-  // ─── Perspective grid fades in with the connect section ───
-  const gridOpacity  = useTransform(smoothProgress, [0.28, 0.72], [0, 0.45]);
-  const gridRotateX  = useTransform(smoothProgress, [0.28, 0.72], [82, 65]);
+  // ─── Location & footer metadata below the glowing curve ───
+  const metaOpacity = useTransform(smoothProgress, [0.35, 0.55], [0, 1]);
 
   const scrollToConnect = () => {
     if (containerRef.current) {
-      // Scroll to 55% of the container height to land on the connect section
-      const top = containerRef.current.offsetTop + window.innerHeight;
-      window.scrollTo({ top, behavior: 'smooth' });
+      const targetY = containerRef.current.offsetTop + window.innerHeight * 0.95;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
     }
   };
 
@@ -102,140 +114,183 @@ export default function HeroSection() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[220vh] select-none"
+      className="relative w-full h-[220vh] select-none bg-[#050507]"
     >
-      {/* ═══ Sticky viewport — everything inside scrolls as one unit ═══ */}
-      <div className="sticky top-0 w-full h-screen overflow-hidden bg-black">
+      {/* ═══ Sticky Viewport (100vh) — holds both states with seamless transition ═══ */}
+      <div className="sticky top-0 w-full h-screen overflow-hidden bg-[#050507]">
 
-        {/* ── 3D Canvas: full-bleed behind everything ── */}
-        <div className="absolute inset-0 z-0">
-          {mounted && (
-            <Canvas
-              camera={{ position: [0, 0, 4.8], fov: 52 }}
-              dpr={[1, 1.5]}
-              gl={{ antialias: true, alpha: false }}
-              className="w-full h-full"
-            >
-              <Suspense fallback={null}>
-                <BlackHoleModel scrollProgress={scrollValue} />
-              </Suspense>
-            </Canvas>
-          )}
-        </div>
+        {/* ── 1. Warp-Speed Canvas Starfield (Yellowish-white streaks radiating outward) ── */}
+        {mounted && <WarpStarfield scrollProgress={scrollVal} />}
 
-        {/* ── Perspective grid floor (revealed when "Let's build" appears) ── */}
+        {/* ── 2. Cosmic Celestial Horizon & Morphing Concave Eclipse Arc ── */}
+        {mounted && (
+          <CosmicHorizon
+            scrollProgress={scrollVal}
+            mouseX={mousePos.x}
+            mouseY={mousePos.y}
+          />
+        )}
+
+        {/* ═════════════════════════════════════════════════════════
+            STATE 1: HERO VIEW (Visible at scroll 0%)
+            ═════════════════════════════════════════════════════════ */}
         <motion.div
-          style={{ opacity: gridOpacity, rotateX: gridRotateX }}
-          className="absolute bottom-0 inset-x-0 h-72 perspective-grid pointer-events-none z-10"
-        />
-
-        {/* ── Soft bottom gradient to blend canvas into content ── */}
-        <div className="absolute bottom-0 inset-x-0 h-40 bg-gradient-to-t from-black/60 to-transparent pointer-events-none z-10" />
-
-        {/* ═══════════════════════════════════════════════════════
-            SECTION A — HERO (visible at scroll 0%)
-            ═══════════════════════════════════════════════════════ */}
-        <motion.div
-          style={{ opacity: heroOpacity, y: heroY }}
-          className="absolute inset-x-0 top-0 z-20 flex flex-col items-center text-center px-4 pt-28 sm:pt-32 pointer-events-none"
+          style={{
+            opacity: heroOpacity,
+            y: heroY,
+            scale: heroScale,
+            pointerEvents: scrollVal < 0.2 ? 'auto' : 'none',
+          }}
+          className="absolute inset-x-0 top-0 z-20 flex flex-col items-center text-center px-4 pt-28 sm:pt-32"
         >
-          {/* "Hello I'm Nikhil" badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-zinc-900/90 border border-white/10 shadow-md">
+          {/* Badge: "Hello, I'm Nikhil 👋" */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full bg-[#12131a]/80 backdrop-blur-md border border-white/[0.1] shadow-lg">
             <span className="text-xs sm:text-sm font-medium text-zinc-200">
-              Hello, I&apos;m Nikhil <span className="animate-pulse inline-block">👋</span>
+              Hello, I&apos;m Nikhil <span className="inline-block animate-pulse">👋</span>
             </span>
           </div>
 
-          {/* Main headline */}
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.05] max-w-3xl drop-shadow-[0_4px_32px_rgba(0,0,0,0.8)]">
-            Architecting Scalable<br />Web, Machine Learning<br />&amp; AI
+          {/* Main H1 Heading */}
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.08] max-w-4xl drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)]">
+            Architecting Scalable<br />
+            Web, Machine Learning<br />
+            &amp; AI
           </h1>
 
-          {/* Sub-roles */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-5 text-zinc-400 text-xs sm:text-sm">
+          {/* Subtitle / Focus domains */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5 mt-5 text-zinc-400 text-xs sm:text-sm">
             <span>Full Stack Developer</span>
-            <span className="text-violet-500">•</span>
+            <span className="text-violet-500 font-bold">•</span>
             <span>Machine Learning</span>
-            <span className="text-violet-500">•</span>
+            <span className="text-violet-500 font-bold">•</span>
             <span>Data Science &amp; Automation</span>
           </div>
 
-          {/* Scroll cue */}
+          {/* Scroll cue: "/ SCROLL TO CONNECT /" */}
           <button
             onClick={scrollToConnect}
-            className="pointer-events-auto mt-9 flex flex-col items-center gap-1 cursor-pointer group focus:outline-none"
+            className="mt-7 flex flex-col items-center gap-1.5 cursor-pointer group focus:outline-none transition-transform hover:scale-105"
             aria-label="Scroll to connect"
           >
-            <span className="text-[10px] uppercase tracking-[0.28em] text-zinc-400 group-hover:text-white transition-colors font-medium">
-              Scroll to connect
+            <span className="text-[11px] uppercase tracking-[0.22em] text-[#71717A] group-hover:text-white transition-colors font-mono">
+              / SCROLL TO CONNECT /
             </span>
-            <motion.div animate={{ y: [0, 5, 0] }} transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}>
-              <ChevronDown className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors" />
+            <motion.div
+              animate={{ y: [0, 5, 0] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+            >
+              <ChevronDown className="w-4 h-4 text-[#71717A] group-hover:text-violet-300 transition-colors" />
             </motion.div>
           </button>
         </motion.div>
 
-        {/* ═══════════════════════════════════════════════════════
-            SECTION B — "Let's build something great" (scroll ~50%)
-            ═══════════════════════════════════════════════════════ */}
+        {/* ═════════════════════════════════════════════════════════
+            STATE 2: "Let's build something great" (Scroll 30% - 60%)
+            Positioned above and inside the concave glowing eclipse arc
+            ═════════════════════════════════════════════════════════ */}
         <motion.div
-          style={{ opacity: connectOpacity, y: connectY, scale: connectScale }}
-          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 max-w-3xl mx-auto space-y-6"
+          style={{
+            opacity: connectOpacity,
+            y: connectY,
+            scale: connectScale,
+            pointerEvents: scrollVal >= 0.25 ? 'auto' : 'none',
+          }}
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 max-w-3xl mx-auto -translate-y-8 sm:-translate-y-12"
         >
-          {/* Available badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full cosmic-glass-pill shadow-lg">
-            <span className="w-2 h-2 rounded-full bg-violet-400 animate-pulse" />
-            <span className="text-xs font-medium text-zinc-300 tracking-widest uppercase font-mono">
-              Available for Work
+          {/* Status Badge: "● AVAILABLE FOR WORK" */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#12131c]/90 border border-white/[0.1] shadow-md backdrop-blur-md mb-4">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#10B981] animate-pulse" />
+            <span className="text-[11px] font-semibold text-zinc-300 tracking-[0.18em] uppercase font-mono">
+              Available For Work
             </span>
           </div>
 
-          {/* Headline */}
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-tight drop-shadow-[0_4px_40px_rgba(0,0,0,0.9)]">
+          {/* Headline: "Let's build something great" */}
+          <h2 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-tight drop-shadow-[0_4px_40px_rgba(0,0,0,0.95)]">
             Let&apos;s build something{' '}
-            <span className="text-violet-400 drop-shadow-[0_0_40px_rgba(168,85,247,0.8)]">
+            <span className="text-[#a855f7] font-serif-italic font-normal drop-shadow-[0_0_35px_rgba(168,85,247,0.85)]">
               great
             </span>
           </h2>
 
           {/* Subtitle */}
-          <p className="text-zinc-300/80 text-sm sm:text-base md:text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="text-zinc-300/80 text-sm sm:text-base md:text-lg max-w-lg mx-auto leading-relaxed mt-4">
             Product design, front-end and AI-accelerated delivery — end to end.
           </p>
 
-          {/* Connect Now button */}
-          <button
-            onClick={() => setFormOpen(true)}
-            className="flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0f0e1e] border border-violet-500/50 text-white font-semibold text-sm transition-all duration-300 hover:border-violet-400 hover:bg-[#1a1730] hover:shadow-[0_0_30px_rgba(139,92,246,0.3)] hover:scale-105 active:scale-95 cursor-pointer"
-          >
-            <Mail className="w-4 h-4 text-violet-300" />
-            <span>Connect Now</span>
-          </button>
-
-          {/* Location + socials */}
-          <div className="flex flex-col items-center gap-3 text-[10px] text-zinc-500 font-mono tracking-widest uppercase pt-2">
-            <span>New Delhi, India · Available for Work</span>
-            <div className="flex gap-4 text-zinc-400">
-              <a href="https://github.com/Nikhil-Yadav15" target="_blank" rel="noopener noreferrer"
-                className="hover:text-white transition-colors p-1.5" aria-label="GitHub">
-                <FaGithub className="w-4 h-4" />
-              </a>
-              <a href="https://linkedin.com/in/nikhil-yadav" target="_blank" rel="noopener noreferrer"
-                className="hover:text-white transition-colors p-1.5" aria-label="LinkedIn">
-                <FaLinkedin className="w-4 h-4" />
-              </a>
-            </div>
+          {/* CTA Button: "Connect Now" (resting right above the glowing curve) */}
+          <div className="mt-7">
+            <button
+              onClick={() => setFormOpen(true)}
+              className="group flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#0d0e18]/90 border border-violet-500/40 text-white font-semibold text-sm transition-all duration-300 hover:border-violet-400 hover:bg-[#161729] hover:shadow-[0_0_35px_rgba(139,92,246,0.4)] hover:scale-105 active:scale-95 cursor-pointer shadow-lg"
+            >
+              <Mail className="w-4 h-4 text-violet-300 group-hover:scale-110 transition-transform" />
+              <span>Connect Now</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </button>
           </div>
         </motion.div>
 
-        {/* ── Aperture / Lens badge pinned at the very bottom center ── */}
-        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30">
+        {/* ── Metadata below the glowing concave curve (State 2) ── */}
+        <motion.div
+          style={{
+            opacity: metaOpacity,
+            pointerEvents: scrollVal >= 0.35 ? 'auto' : 'none',
+          }}
+          className="absolute bottom-16 inset-x-0 z-20 flex flex-col items-center gap-3 text-center pointer-events-none"
+        >
+          <span className="text-[11px] sm:text-xs font-mono tracking-[0.22em] text-zinc-400 uppercase">
+            NEW DELHI, INDIA · AVAILABLE FOR WORK
+          </span>
+          <div className="flex gap-4 text-zinc-400 pointer-events-auto">
+            <a
+              href="https://github.com/Nikhil-Yadav15"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-1.5 rounded-full hover:text-white hover:bg-white/[0.08] transition-all"
+              aria-label="GitHub"
+            >
+              <FaGithub className="w-4 h-4" />
+            </a>
+            <a
+              href="https://linkedin.com/in/nikhil-yadav"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-1.5 rounded-full hover:text-white hover:bg-white/[0.08] transition-all"
+              aria-label="LinkedIn"
+            >
+              <FaLinkedin className="w-4 h-4" />
+            </a>
+          </div>
+        </motion.div>
+
+        {/* ── Floating Control: Bottom-Left Stylized 'N' Icon Button ── */}
+        <div className="fixed bottom-6 left-6 z-30 pointer-events-auto">
+          <button
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="Back to top"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0d0e14]/90 border border-white/15 shadow-xl flex items-center justify-center text-zinc-300 hover:text-white hover:border-violet-400 hover:scale-105 transition-all cursor-pointer backdrop-blur-md group"
+          >
+            <span className="font-bold text-xs tracking-tight text-zinc-300 group-hover:text-white transition-colors">
+              N
+            </span>
+          </button>
+        </div>
+
+        {/* ── Floating Control: Bottom-Center Anchor Toggle on Horizon Arc ── */}
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 pointer-events-auto">
           <button
             onClick={scrollToConnect}
-            aria-label="Scroll"
-            className="w-9 h-9 rounded-full bg-black/80 border border-white/20 shadow-lg flex items-center justify-center text-white/70 hover:text-white hover:scale-110 hover:border-violet-400 transition-all cursor-pointer"
+            aria-label="Scroll or explore"
+            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0a0b10]/90 border border-white/20 shadow-2xl flex items-center justify-center text-zinc-300 hover:text-white hover:scale-110 hover:border-violet-400 transition-all cursor-pointer backdrop-blur-md group"
           >
-            <svg className="w-4 h-4 text-violet-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              className="w-4 h-4 text-violet-300 group-hover:text-white transition-colors"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <circle cx="12" cy="12" r="9" />
               <path d="M12 3a9 9 0 0 1 6.36 15.36L12 12" />
               <path d="M12 3a9 9 0 0 0-6.36 15.36L12 12" />
@@ -245,12 +300,14 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* ═══ Contact modal (fixed, triggered by Connect Now) ═══ */}
+      {/* ═══ Contact Modal (Triggered by Connect Now button) ═══ */}
       <AnimatePresence>
         {formOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
             <motion.div
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
               onClick={() => setFormOpen(false)}
               className="absolute inset-0 bg-black/80 backdrop-blur-sm"
             />
@@ -260,8 +317,11 @@ export default function HeroSection() {
               exit={{ opacity: 0, scale: 0.94, y: 24 }}
               className="relative z-10 w-full max-w-lg p-7 rounded-3xl bg-[#0d0e14] border border-white/10 shadow-2xl"
             >
-              <button onClick={() => setFormOpen(false)}
-                className="absolute top-5 right-5 p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer">
+              <button
+                onClick={() => setFormOpen(false)}
+                className="absolute top-5 right-5 p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+                aria-label="Close"
+              >
                 <X className="w-5 h-5" />
               </button>
 
@@ -293,8 +353,12 @@ export default function HeroSection() {
                   { field: 'subject', placeholder: 'Subject', type: 'text' },
                 ].map(({ field, placeholder, type }) => (
                   <div key={field}>
-                    <input {...register(field)} type={type} placeholder={placeholder}
-                      className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 transition-colors" />
+                    <input
+                      {...register(field)}
+                      type={type}
+                      placeholder={placeholder}
+                      className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 transition-colors"
+                    />
                     {errors[field] && (
                       <span className="text-xs text-red-400 mt-1 block">{errors[field].message}</span>
                     )}
@@ -302,13 +366,22 @@ export default function HeroSection() {
                 ))}
 
                 <div>
-                  <textarea {...register('message')} placeholder="Your Message..." rows={4}
-                    className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 transition-colors resize-none" />
-                  {errors.message && <span className="text-xs text-red-400 mt-1 block">{errors.message.message}</span>}
+                  <textarea
+                    {...register('message')}
+                    placeholder="Your Message..."
+                    rows={4}
+                    className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 transition-colors resize-none"
+                  />
+                  {errors.message && (
+                    <span className="text-xs text-red-400 mt-1 block">{errors.message.message}</span>
+                  )}
                 </div>
 
-                <button type="submit" disabled={isSubmitting}
-                  className="w-full py-3 rounded-xl bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-100 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors">
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full py-3 rounded-xl bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-100 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
+                >
                   <Send className="w-4 h-4" />
                   <span>{isSubmitting ? 'Sending…' : 'Send Message'}</span>
                 </button>
