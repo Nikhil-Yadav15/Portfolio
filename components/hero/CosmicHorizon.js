@@ -5,39 +5,42 @@ import BlackHoleCanvas from '@/components/hero/BlackHoleCanvas';
 
 /**
  * CosmicHorizon
- * Scroll-driven morphological transformation:
- * - State 1: 3D purple GLB black hole dome at rest (x: 50%, y: 100%)
- * - Scroll Morph:
- *   - 3D Black Hole unrolls horizontally (scaleX: 1.35 -> 5.85) & flattens (scaleY: 1.35 -> 0.72)
- *   - SVG curve ignites and dynamically interpolates its control points:
- *     start_path_dome: M 0 1000 Q 500 680 1000 1000 L 1000 1000 L 0 1000 Z
- *     end_path_curve:  M 0 640  Q 500 780 1000 640  L 1000 1000 L 0 1000 Z
+ * Celestial transition matching reference:
+ * - State 1: 3D purple GLB black hole kept at its exact original place at bottom horizon.
+ *   Smoothly fades out on scroll without shifting or stretching.
+ * - State 2: Purple glowing horizon curve emerges from the TOP,
+ *   descending into the wide sweeping concave crescent horizon:
+ *   - Start state (top): M 0 -120 Q 500 120 1000 -120
+ *   - End state (horizon): M 0 380 Q 500 940 1000 380
  *   - Razor-sharp neon white laser edge with vibrant violet atmospheric bloom
- *   - Deep cosmic void (#030007) and subtle vertical rays downwards
- *   - Perspective grid floor appearing underneath the concave curve
- * - State 1 3D model is permanently mounted (zero reload delay on reverse scroll)
+ *   - Deep cosmic void and vertical light rays underneath the curve
+ *   - Perspective grid floor appears below the concave curve
+ * - Permanently mounted in React (zero reload lag on reverse scroll)
  */
 const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0, mouseX = 0, mouseY = 0 }) {
-  // Continuous scroll progress for the morphological transformation
-  const morphT = Math.min(Math.max((scrollProgress - 0.06) / 0.54, 0), 1);
+  // State 1 (Black Hole): kept in original place, smoothly fades out between scroll 0.05 and 0.38
+  const state1Progress = Math.min(Math.max((scrollProgress - 0.05) / 0.33, 0), 1);
+  const state1Opacity = 1 - state1Progress;
+
+  // State 2 (Curve): emerges from TOP, descending into the sweeping concave crescent (0.08 -> 0.65)
+  const morphT = Math.min(Math.max((scrollProgress - 0.08) / 0.52, 0), 1);
   const easeMorph = morphT * morphT * (3 - 2 * morphT);
 
   // SVG coordinate interpolation (1000 x 1000 coordinate system)
-  // Dome -> Wide sweeping concave horizon higher on left/right and dipping in center
-  const ySides = 1000 - easeMorph * 360; // 1000 -> 640 (~64% viewport height)
-  const cyCenter = 680 + easeMorph * 100; // 680 -> 780 (midpoint dips to ~71% viewport height)
+  // Emerging from TOP downwards:
+  // Starts above/at top: ySides = -120, cyCenter = 120 (midpoint at top border 0)
+  // Descends into concave crescent: ySides = 380, cyCenter = 940 (trough midpoint dips at ~660 / 66% height)
+  const ySides = -120 + easeMorph * 500; // -120 -> 380 (~38% viewport height on left/right)
+  const cyCenter = 120 + easeMorph * 820; // 120 -> 940 (trough midpoint dips to ~66% viewport height)
 
   const curvePath = `M 0 ${ySides.toFixed(1)} Q 500 ${cyCenter.toFixed(1)} 1000 ${ySides.toFixed(1)}`;
   const fillPath = `M 0 ${ySides.toFixed(1)} Q 500 ${cyCenter.toFixed(1)} 1000 ${ySides.toFixed(1)} L 1000 1000 L 0 1000 Z`;
 
-  // Curve visibility and glow ignition:
-  // Starts appearing as scroll starts (0.08 -> 0.36)
+  // Curve visibility and glow ignition (0.08 -> 0.38)
   const curveOpacity = Math.min(Math.max((scrollProgress - 0.08) / 0.28, 0), 1);
 
-  // State 1 3D Black Hole fade:
-  // Fades out between 0.20 and 0.58 as the flattened black hole merges into the glowing SVG curve
-  const state1Progress = Math.min(Math.max((scrollProgress - 0.20) / 0.38, 0), 1);
-  const state1Opacity = 1 - state1Progress;
+  // Fill opacity ramps up cleanly as the curve descends (0.22 -> 0.58)
+  const fillOpacity = Math.min(Math.max((scrollProgress - 0.22) / 0.36, 0), 1);
 
   // Perspective grid underneath concave curve (appears 0.44 -> 0.72)
   const gridProgress = Math.min(Math.max((scrollProgress - 0.44) / 0.28, 0), 1);
@@ -49,8 +52,9 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0, mo
 
       {/* ════════════════════════════════════════════════════════════
           STATE 1: 3D CELESTIAL PURPLE BLACK HOLE
+          Kept firmly in its original place at the bottom horizon.
           Permanently mounted to prevent GPU reload delay on reverse scroll.
-          Unrolls & flattens horizontally as scroll progresses.
+          Fades out gracefully as user scrolls down.
           ════════════════════════════════════════════════════════════ */}
       <div
         className="absolute inset-0 pointer-events-none flex flex-col justify-end items-center"
@@ -70,7 +74,7 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0, mo
           }}
         />
 
-        {/* 3D Black Hole Canvas (GLB Model with Purple Textures, Bloom & Dynamic Morph) */}
+        {/* 3D Black Hole Canvas (GLB Model with Purple Textures & Bloom) */}
         <div className="relative w-full h-[520px] sm:h-[600px] md:h-[680px] flex items-end justify-center pointer-events-none">
           <BlackHoleCanvas mouseX={mouseX} scrollProgress={scrollProgress} />
         </div>
@@ -89,14 +93,15 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0, mo
       </div>
 
       {/* ════════════════════════════════════════════════════════════
-          STATE 2: MORPHOLOGICAL SVG CONCAVE HORIZON CURVE
-          Continuous control-point interpolation unrolls from the dome into
-          the wide concave horizon. Ignites with razor-sharp neon laser edge & bloom.
+          STATE 2: PURPLE GLOWING HORIZON CURVE EMERGING FROM TOP
+          Continuous control-point interpolation descending from above
+          down into the wide concave crescent horizon across the lower screen.
           ════════════════════════════════════════════════════════════ */}
       <div
         className="absolute inset-0 pointer-events-none transition-opacity duration-150"
         style={{
           opacity: curveOpacity,
+          transform: `translateY(${(1 - easeMorph) * -35}px)`,
           visibility: curveOpacity > 0.002 ? 'visible' : 'hidden',
         }}
       >
@@ -158,10 +163,10 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0, mo
           </defs>
 
           {/* 1. Deep cosmic space void beneath curve */}
-          <path d={fillPath} fill="url(#voidSpaceGrad)" />
+          <path d={fillPath} fill="url(#voidSpaceGrad)" fillOpacity={fillOpacity} />
 
           {/* 2. Vertical light diffusions cast downwards */}
-          <path d={fillPath} fill="url(#verticalBeamsGrad)" style={{ mixBlendMode: 'screen' }} />
+          <path d={fillPath} fill="url(#verticalBeamsGrad)" fillOpacity={fillOpacity} style={{ mixBlendMode: 'screen' }} />
 
           {/* 3. Wide volumetric atmospheric violet bloom */}
           <path

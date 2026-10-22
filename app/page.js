@@ -18,10 +18,10 @@ export default function PortfolioPage() {
   // Initialize Lenis with exact user physics parameters for smooth friction & zero jitter
   useEffect(() => {
     const lenis = new Lenis({
-      lerp: 0.08,
-      duration: 1.2,
-      wheelMultiplier: 0.85,
-      touchMultiplier: 1.5,
+      lerp: 0.05,
+      duration: 1.5,
+      wheelMultiplier: 0.7,
+      touchMultiplier: 1.2,
       smoothTouch: false,
     });
     lenisRef.current = lenis;

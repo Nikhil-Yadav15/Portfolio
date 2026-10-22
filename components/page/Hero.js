@@ -151,7 +151,7 @@ export default function HeroSection() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[200vh] select-none bg-[#030007]"
+      className="relative w-full h-[220vh] select-none bg-[#030007]"
     >
       {/* ═══ Sticky Viewport (100vh) — holds both states with seamless transition ═══ */}
       <div className="sticky top-0 w-full h-screen overflow-hidden bg-[#030007]">
