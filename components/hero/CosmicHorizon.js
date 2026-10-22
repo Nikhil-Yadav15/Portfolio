@@ -1,14 +1,16 @@
 'use client';
 
 import React from 'react';
-import BlackHoleCanvas from '@/components/hero/BlackHoleCanvas';
 
 /**
  * CosmicHorizon
  * Perfect 1:1 implementation matching designnexus.in inspiration:
- * - State 1: 3D purple GLB black hole kept at its exact original place at the bottom horizon.
- *   Smoothly fades out on scroll without shifting or stretching.
- * - State 2: Authentic stacked rounded-[100%] celestial horizon dome:
+ * - State 1: Authentic Black Hole video with screen blend mode, filter, and radial gradient mask
+ *   - Atmospheric radial glow: w-[900px] - w-[1600px] h-[540px] - h-[800px] with blur(50px)
+ *   - Video container with mask-image: radial-gradient(55% 82% at 50% 100%, rgb(255, 255, 255) 72%, transparent 100%)
+ *   - Clean bottom fade: linear-gradient(transparent, rgb(3, 0, 20))
+ *   - Fades out smoothly on scroll as user advances into Section 2
+ * - State 2: Authentic stacked rounded-[100%] celestial horizon dome & grid:
  *   - Emerges from TOP (translateY: -72% -> -50%)
  *   - Layer 1: White core with box-shadow (rgba(255, 255, 255, 0.71) 0px -4px 23px 0px, scale 1.32)
  *   - Layer 2: Vibrant Purple glow (rgb(165, 88, 251), blur(31px), scale 1.2)
@@ -16,10 +18,9 @@ import BlackHoleCanvas from '@/components/hero/BlackHoleCanvas';
  *   - Layer 4: Inner Mask / Background cutout (rgb(3, 0, 7), blur(51px), scale 1.2)
  *   - Center 46rem Ambient Radial Spotlight (rgba(168, 85, 247, 0.24))
  *   - Authentic 72px Grid with radial-gradient mask
- * - Permanently mounted in React (zero reload lag on reverse scroll)
  */
-const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0, mouseX = 0, mouseY = 0 }) {
-  // State 1 (Black Hole): kept in original place, smoothly fades out between scroll 0.05 and 0.38
+const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0 }) {
+  // State 1 (Black Hole): smoothly fades out between scroll 0.05 and 0.38
   const state1Progress = Math.min(Math.max((scrollProgress - 0.05) / 0.33, 0), 1);
   const state1Opacity = 1 - state1Progress;
 
@@ -38,43 +39,57 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0, mo
     <div className="absolute inset-0 pointer-events-none overflow-hidden z-10">
 
       {/* ════════════════════════════════════════════════════════════
-          STATE 1: 3D CELESTIAL PURPLE BLACK HOLE
-          Kept firmly in its original place at the bottom horizon.
-          Permanently mounted to prevent GPU reload delay on reverse scroll.
-          Fades out gracefully as user scrolls down.
+          STATE 1: AUTHENTIC BLACK HOLE (Exact Inspiration Structure)
           ════════════════════════════════════════════════════════════ */}
       <div
-        className="absolute inset-0 pointer-events-none flex flex-col justify-end items-center"
+        className="pointer-events-none absolute inset-0 overflow-hidden select-none flex items-end justify-center transition-opacity duration-300"
+        aria-hidden="true"
         style={{
+          isolation: 'isolate',
           opacity: state1Opacity,
           visibility: state1Opacity > 0.002 ? 'visible' : 'hidden',
-          transition: 'opacity 0.05s linear',
         }}
       >
-        {/* Atmospheric Soft Violet Radial Diffusion Canopy */}
+        {/* Atmospheric Radial Glow behind the black hole */}
         <div
-          className="absolute bottom-0 inset-x-0 h-[60vh] pointer-events-none"
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] sm:w-[1250px] md:w-[1600px] h-[540px] sm:h-[680px] md:h-[800px] pointer-events-none z-[5]"
           style={{
             background:
-              'radial-gradient(ellipse 95% 75% at 50% 100%, rgba(139, 92, 246, 0.50) 0%, rgba(124, 58, 237, 0.28) 30%, rgba(76, 29, 149, 0.12) 60%, transparent 88%)',
-            filter: 'blur(28px)',
+              'radial-gradient(at 50% 100%, rgba(125, 63, 247, 0.44) 0%, rgba(113, 51, 238, 0.26) 24%, rgba(69, 33, 141, 0.14) 50%, rgba(12, 7, 37, 0.03) 74%, transparent 88%)',
+            filter: 'blur(50px)',
+            transformOrigin: '50% 100%',
           }}
         />
 
-        {/* 3D Black Hole Canvas (GLB Model with Purple Textures & Bloom) */}
-        <div className="relative w-full h-[520px] sm:h-[600px] md:h-[680px] flex items-end justify-center pointer-events-none">
-          <BlackHoleCanvas mouseX={mouseX} scrollProgress={scrollProgress} />
-        </div>
-
-        {/* Relativistic Light Sweep along the initial bottom horizon */}
-        <div className="absolute bottom-0 inset-x-0 h-[24px] pointer-events-none overflow-hidden">
+        {/* Black Hole Video Container with exact dimensions and mask image */}
+        <div
+          className="relative w-full max-w-[1700px] h-[400px] sm:h-[500px] md:h-[580px] lg:h-[640px] flex items-end justify-center overflow-hidden pointer-events-none z-10"
+          style={{
+            maskImage: 'radial-gradient(55% 82% at 50% 100%, rgb(255, 255, 255) 72%, transparent 100%)',
+            WebkitMaskImage: 'radial-gradient(55% 82% at 50% 100%, rgb(255, 255, 255) 72%, transparent 100%)',
+          }}
+        >
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] sm:w-[1450px] md:w-[1800px] lg:w-[2000px] h-[800px] sm:h-[1000px] md:h-[1160px] lg:h-[1280px] pointer-events-none">
+            <video
+              autoPlay
+              playsInline
+              loop
+              muted
+              preload="auto"
+              className="w-full h-full object-cover object-top pointer-events-none select-none transition-all duration-500"
+              style={{
+                mixBlendMode: 'screen',
+                filter: 'brightness(1.15) contrast(1.08) saturate(1.22)',
+                opacity: 1,
+              }}
+            >
+              <source src="/videos/black-hole.webm" type="video/webm" />
+              <source src="/videos/black-hole.mp4" type="video/mp4" />
+            </video>
+          </div>
           <div
-            className="w-full h-[2px] absolute bottom-[2px]"
-            style={{
-              background:
-                'linear-gradient(90deg, transparent 0%, rgba(124, 58, 237, 0.4) 15%, rgba(192, 132, 252, 0.9) 35%, #ffffff 50%, rgba(192, 132, 252, 0.9) 65%, rgba(124, 58, 237, 0.4) 85%, transparent 100%)',
-              boxShadow: '0 0 16px #ffffff, 0 0 35px #a855f7',
-            }}
+            className="absolute bottom-0 left-0 right-0 h-[6px] pointer-events-none"
+            style={{ background: 'linear-gradient(transparent, rgb(3, 0, 20))' }}
           />
         </div>
       </div>
