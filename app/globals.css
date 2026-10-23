@@ -509,3 +509,46 @@ html {
     transform: translate(0, 0);
   }
 }
+
+/* ── Outro Stage & Celestial Horizon Footer ── */
+.outro-beat {
+  text-align: center;
+  will-change: transform, opacity;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 0.04em;
+  padding-inline: 6%;
+  display: flex;
+  position: absolute;
+  inset: 0;
+}
+
+.outro-line {
+  letter-spacing: -0.035em;
+  color: #ffffff;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0 0.26em;
+  margin: 0;
+  font-size: clamp(44px, 7.5vw, 120px);
+  font-weight: 700;
+  line-height: 1.05;
+  display: flex;
+}
+
+.outro-word {
+  will-change: transform, opacity, filter;
+  display: inline-block;
+}
+
+.outro-accent {
+  font-family: var(--font-serif), Georgia, serif;
+  letter-spacing: -0.01em;
+  color: #c084fc;
+  font-size: 1.08em;
+  font-style: italic;
+  font-weight: 400;
+  text-shadow: 0 0 35px rgba(168, 85, 247, 0.4);
+}

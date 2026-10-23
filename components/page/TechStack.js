@@ -505,7 +505,7 @@ export default function TechStack() {
   };
 
   return (
-    <section className="relative w-full pt-10 sm:pt-14 pb-16 sm:pb-20 px-4 sm:px-6 lg:px-12 bg-[#060112] text-white overflow-hidden select-none">
+    <section className="relative w-full pt-10 sm:pt-14 pb-6 sm:pb-8 px-4 sm:px-6 lg:px-12 bg-[#060112] text-white overflow-hidden select-none">
       
       {/* ── Linear / Vercel Blueprint Ambient Grid ── */}
       <div className="pointer-events-none absolute inset-0 z-0">
