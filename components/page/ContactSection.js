@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { Mail, ArrowUpRight, FileText, Sparkles } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { useNav } from '@/components/contexts/NavigationContext';
+import { PORTFOLIO } from '@/data/portfolio';
 
 // ── Outro Choreography 2-Beat Sequence with Weighted Kinetic Friction ──
 // Track: 240dvh (140dvh of scrollable runway for tactile weight and deliberate pacing)
@@ -141,7 +142,7 @@ function ContactLinksBeat({ progress, onEmailClick, onResumeClick }) {
           </button>
 
           <a
-            href="https://linkedin.com/in/nikhil-yadav"
+            href={PORTFOLIO.personal.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-zinc-900/90 border border-white/10 hover:border-blue-400/50 hover:bg-zinc-800/90 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors duration-200 cursor-pointer shadow-lg"
@@ -152,7 +153,7 @@ function ContactLinksBeat({ progress, onEmailClick, onResumeClick }) {
           </a>
 
           <a
-            href="https://github.com/Nikhil-Yadav15"
+            href={PORTFOLIO.personal.github}
             target="_blank"
             rel="noopener noreferrer"
             className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-zinc-900/90 border border-white/10 hover:border-violet-400/50 hover:bg-zinc-800/90 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors duration-200 cursor-pointer shadow-lg"
@@ -175,10 +176,10 @@ function ContactLinksBeat({ progress, onEmailClick, onResumeClick }) {
         {/* Direct Email Link */}
         <div className="pt-2">
           <a
-            href="mailto:nikhil.2202yadav@gmail.com"
+            href={`mailto:${PORTFOLIO.personal.email}`}
             className="text-xs sm:text-sm font-mono text-zinc-400 hover:text-white transition-colors"
           >
-            nikhil.2202yadav@gmail.com
+            {PORTFOLIO.personal.email}
           </a>
         </div>
 
@@ -199,11 +200,11 @@ export default function ContactSection() {
   });
 
   const onEmailClick = () => {
-    window.location.href = 'mailto:nikhil.2202yadav@gmail.com';
+    window.location.href = `mailto:${PORTFOLIO.personal.email}`;
   };
 
   const onResumeClick = () => {
-    window.open('/resume.pdf', '_blank');
+    window.open(PORTFOLIO.personal.resumeUrl, '_blank');
   };
 
   const scrollToTop = () => {
@@ -258,7 +259,7 @@ export default function ContactSection() {
       <footer className="relative w-full bg-[#060112] px-6 sm:px-10 lg:px-16 pt-10 pb-12 border-t border-white/[0.08]">
         <div className="w-full max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
           <div>
-            © {new Date().getFullYear()} Nikhil Yadav · Pune, India. All rights reserved.
+            © {new Date().getFullYear()} {PORTFOLIO.personal.name} · {PORTFOLIO.personal.location}. All rights reserved.
           </div>
 
           <div className="flex items-center gap-6">
@@ -299,7 +300,7 @@ export default function ContactSection() {
         {/* Giant Typographic Watermark */}
         <div className="relative w-full overflow-hidden text-center select-none pointer-events-none pt-10 pb-4">
           <span className="text-[13vw] font-black tracking-tighter text-white/[0.03] leading-none whitespace-nowrap block font-heading">
-            NIKHIL YADAV
+            {PORTFOLIO.personal.name.toUpperCase()}
           </span>
         </div>
       </footer>

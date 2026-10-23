@@ -4,6 +4,7 @@ import React, { useState, useRef } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence, useMotionValue, useTransform, useSpring, useMotionTemplate } from 'framer-motion';
 import { Layers, Cpu, Compass, Sparkles } from 'lucide-react';
+import { PORTFOLIO } from '@/data/portfolio';
 
 export default function About() {
   const [activeTab, setActiveTab] = useState('systems');
@@ -39,34 +40,19 @@ export default function About() {
     mouseY.set(0);
   };
 
-  // ── Architectural Pillars / Interactive Focus Tabs ──
+  // ── Architectural Pillars / Interactive Focus Tabs (from central portfolio config) ──
   const pillars = {
     systems: {
-      id: 'systems',
-      title: 'Systems & Architecture',
+      ...PORTFOLIO.aboutPillars.systems,
       icon: <Layers className="w-4 h-4" />,
-      tagline: 'Designing resilient distributed backends, clean state machines, and low-latency APIs.',
-      description:
-        'With a foundation in engineering and systems thinking, I build software that scales reliably under pressure. I architect modular codebases with strict type safety, event-driven pipelines, and relational & vector data storage that power modern, dependable web apps.',
-      skills: ['Next.js 15', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker', 'Redis', 'REST & GraphQL'],
     },
     ai: {
-      id: 'ai',
-      title: 'AI & Intelligence',
+      ...PORTFOLIO.aboutPillars.ai,
       icon: <Cpu className="w-4 h-4" />,
-      tagline: 'Bridging deep learning models, neural pipelines, and real-time inference into user applications.',
-      description:
-        'From developing computer vision and NLP models to orchestrating agentic LLM workflows, I integrate machine intelligence seamlessly into digital products. I specialize in latency-optimized inference, automated pipeline telemetry, and practical AI tooling.',
-      skills: ['PyTorch', 'Transformers', 'FastAPI', 'LangChain', 'Scikit-Learn', 'Pandas', 'Vector Search'],
     },
     craft: {
-      id: 'craft',
-      title: 'Precision & UX Craft',
+      ...PORTFOLIO.aboutPillars.craft,
       icon: <Compass className="w-4 h-4" />,
-      tagline: 'Obsessed with fluid 60fps physics, micro-interactions, and accessibility.',
-      description:
-        'Technical depth meets meticulous visual polish. I craft experiences that feel responsive and alive with silky spring animations, WebGL canvas effects, and zero-compromise Core Web Vitals. Every click, scroll, and micro-transition is tuned with intentional weight.',
-      skills: ['Framer Motion', 'WebGL / Three.js', 'TailwindCSS', 'Design Systems', 'A11y (WCAG)', 'Performance'],
     },
   };
 

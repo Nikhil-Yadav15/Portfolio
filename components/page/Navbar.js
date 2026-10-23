@@ -4,11 +4,12 @@ import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { cn } from '@/lib/utils';
 import { useNav } from '@/components/contexts/NavigationContext';
 import { motion, AnimatePresence } from 'framer-motion';
+import { PORTFOLIO } from '@/data/portfolio';
 
 export default function DarkNavbar({
   desktopClassName = '',
   mobileClassName = '',
-  logoText = 'Nikhil Yadav',
+  logoText = PORTFOLIO.personal.name,
   logoClick = () => {
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -28,7 +29,7 @@ export default function DarkNavbar({
   }, []);
 
   const onResumeClick = useCallback(() => {
-    window.open('/resume.pdf', '_blank');
+    window.open(PORTFOLIO.personal.resumeUrl, '_blank');
   }, []);
 
   const navLinks = useMemo(
