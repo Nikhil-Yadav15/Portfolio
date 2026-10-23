@@ -1,19 +1,23 @@
-import { Geist, Geist_Mono, Playfair_Display, Lora, Pinyon_Script } from "next/font/google";
+import { Bricolage_Grotesque, Inter, Playfair_Display, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import DarkNavbar  from '@/components/page/Navbar'
-
+import DarkNavbar from '@/components/page/Navbar';
 import { NavProvider } from "@/components/contexts/NavigationContext";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// Primary Geometric / Readable Sans for Body, UI, Navigation, Descriptions
+const inter = Inter({
   subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+// Primary Characterful Grotesque for Headings, Titles, Numbers, Badges
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
+  display: "swap",
+  variable: "--font-bricolage",
 });
 
+// Editorial Italic Serif for curated emphasis accents
 const playfair = Playfair_Display({
   subsets: ["latin"],
   weight: ["400", "600", "700"],
@@ -22,32 +26,22 @@ const playfair = Playfair_Display({
   variable: "--font-serif",
 });
 
-const lora = Lora({
+// Monospace for Technical Telemetry, Code Tags & Coordinates
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400", "700"], 
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-lora",
-});
-
-const pinyonScript = Pinyon_Script({
-  subsets: ["latin"],
-  weight: ["400"], 
-  style: ["normal"],
-  display: "swap",
-  variable: "--font-pinyon-script",
+  variable: "--font-geist-mono",
 });
 
 export const metadata = {
-  title: "Nikhil Yadav",
-  description: "Portfolio Website of Nikhil Yadav",
+  title: "Nikhil Yadav — Full-Stack & Multi-Agent AI Engineer",
+  description: "Portfolio of Nikhil Yadav — Architecting Scalable UX, Code & AI.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" className="dark scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} ${lora.variable} ${pinyonScript.variable} antialiased bg-black`}
+        className={`${inter.variable} ${bricolageGrotesque.variable} ${playfair.variable} ${geistMono.variable} font-sans antialiased bg-[#060112] text-white selection:bg-violet-500/30 selection:text-violet-200`}
       >
         <NavProvider>
           <DarkNavbar 
@@ -60,5 +54,3 @@ export default function RootLayout({ children }) {
     </html>
   );
 }
-
-

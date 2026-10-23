@@ -232,7 +232,7 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
                 <motion.text
                   x="176"
                   y="280"
-                  className="font-sans font-semibold text-[250px] tracking-[-0.035em] fill-none stroke-white stroke-[1.4px] [stroke-dasharray:1400] [vector-effect:non-scaling-stroke]"
+                  className="font-heading font-semibold text-[250px] tracking-[-0.035em] fill-none stroke-white stroke-[1.4px] [stroke-dasharray:1400] [vector-effect:non-scaling-stroke]"
                   initial={{ strokeDashoffset: 1400, opacity: 1 }}
                   animate={{
                     strokeDashoffset: 0,
@@ -250,7 +250,7 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
                 <text
                   x="176"
                   y="280"
-                  className="font-sans font-semibold text-[250px] tracking-[-0.035em] fill-white"
+                  className="font-heading font-semibold text-[250px] tracking-[-0.035em] fill-white"
                 >
                   {LETTERS.map((char, index) => (
                     <motion.tspan

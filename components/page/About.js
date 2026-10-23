@@ -71,7 +71,7 @@ export default function About() {
   };
 
   return (
-    <section className="relative w-full min-h-screen py-24 sm:py-32 px-4 sm:px-6 lg:px-12 flex items-center justify-center bg-[#030007] text-white overflow-hidden select-none">
+    <section className="relative w-full min-h-screen py-24 sm:py-32 px-4 sm:px-6 lg:px-12 flex items-center justify-center bg-[#060112] text-white overflow-hidden select-none">
       {/* Ambient background glows */}
       <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-violet-600/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
@@ -174,7 +174,7 @@ export default function About() {
             </div>
 
             {/* Main Section Heading */}
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.18]">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.18] font-heading">
               Architecting Scalable Systems with{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-purple-300 to-indigo-300 hover:from-white hover:to-violet-300 transition-colors cursor-default">
                 Engineering Precision

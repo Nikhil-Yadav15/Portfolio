@@ -202,7 +202,7 @@ export default function HeroSection() {
               y: headlineY,
               scale: headlineScale,
             }}
-            className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-[-0.03em] text-white leading-[1.15] max-w-4xl drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)]"
+            className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.12] max-w-4xl drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)] font-heading"
           >
             Architecting Scalable UX,<br />
             Code &amp; AI
@@ -211,7 +211,7 @@ export default function HeroSection() {
           {/* Subtitle / Focus domains */}
           <motion.div
             style={{ opacity: subdomainsOpacity, y: subdomainsY }}
-            className="flex flex-wrap items-center justify-center gap-2.5 mt-5 text-[#A19EB3] text-xs sm:text-sm font-normal"
+            className="flex flex-wrap items-center justify-center gap-2.5 mt-5 text-[#A19EB3] text-xs sm:text-sm font-normal font-sans"
           >
             <span>Full Stack Developer</span>
             <span className="text-violet-500 font-bold">•</span>
@@ -265,7 +265,7 @@ export default function HeroSection() {
               y: connectHeadingY,
               scale: connectHeadingScale,
             }}
-            className="text-4xl sm:text-6xl md:text-7xl font-semibold tracking-[-0.025em] text-white leading-[1.2] drop-shadow-[0_4px_40px_rgba(0,0,0,0.95)]"
+            className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.18] drop-shadow-[0_4px_40px_rgba(0,0,0,0.95)] font-heading"
           >
             Let&apos;s build something{' '}
             <span className="text-[#c084fc] font-serif italic font-normal drop-shadow-[0_0_35px_rgba(168,85,247,0.85)]">

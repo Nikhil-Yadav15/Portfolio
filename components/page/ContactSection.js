@@ -73,7 +73,7 @@ function OutroBeat({ beat, progress }) {
       {beat.lines.map((line, lineIdx) => (
         <div
           key={lineIdx}
-          className="flex flex-wrap items-baseline justify-center gap-x-3 sm:gap-x-4 md:gap-x-6 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.08]"
+          className="flex flex-wrap items-baseline justify-center gap-x-3 sm:gap-x-4 md:gap-x-6 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.08] font-heading"
         >
           {line.map((wordObj, wordIdx) => {
             const start = beat.from + wordStep * (lineOffsets[lineIdx] + wordIdx);
@@ -121,7 +121,7 @@ function ContactLinksBeat({ progress, onEmailClick, onResumeClick }) {
 
         {/* Editorial Header */}
         <div className="space-y-3">
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight font-heading">
             Thank you <span className="font-serif italic font-normal text-zinc-400">for visiting!</span>
           </h2>
           <p className="text-zinc-400 text-sm sm:text-base md:text-lg max-w-lg mx-auto leading-relaxed">
@@ -298,7 +298,7 @@ export default function ContactSection() {
 
         {/* Giant Typographic Watermark */}
         <div className="relative w-full overflow-hidden text-center select-none pointer-events-none pt-10 pb-4">
-          <span className="text-[13vw] font-black tracking-tighter text-white/[0.03] leading-none whitespace-nowrap block">
+          <span className="text-[13vw] font-black tracking-tighter text-white/[0.03] leading-none whitespace-nowrap block font-heading">
             NIKHIL YADAV
           </span>
         </div>

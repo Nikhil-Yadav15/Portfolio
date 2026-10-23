@@ -69,7 +69,7 @@ export default function DarkNavbar({
                 <span className="flex items-center justify-center w-6 h-6 bg-foreground text-background rounded-md font-bold text-sm shadow-sm">
                   N
                 </span>
-                <span className="hidden md:inline-block font-sans">{logoText}</span>
+                <span className="hidden md:inline-block font-heading font-bold tracking-tight">{logoText}</span>
               </a>
 
               {/* Desktop Navigation Links */}

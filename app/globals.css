@@ -12,11 +12,13 @@
   --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-serif: var(--font-serif);
-  --font-lora: var(--font-lora);
-  --font-pinyon-script: var(--font-pinyon-script);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), sans-serif;
+  --font-display: var(--font-bricolage), sans-serif;
+  --font-bricolage: var(--font-bricolage), sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,7 +51,14 @@
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+}
+
+.font-heading, .font-bricolage {
+  font-family: var(--font-bricolage), sans-serif;
+}
+
+.font-inter, .font-sans {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {

@@ -519,7 +519,7 @@ export default function TechStack() {
         {/* ── Section Title: Tech Stack (Centered matching Featured Work) ── */}
         <div className="relative z-20 text-center select-none mb-4 sm:mb-5">
           <div className="w-full max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-violet-500/35 to-transparent mb-3" />
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight font-heading">
             Tech Stack
           </h2>
           <div className="w-16 h-1 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 mx-auto mt-2.5 shadow-[0_0_12px_rgba(139,92,246,0.5)]" />
@@ -571,7 +571,7 @@ export default function TechStack() {
                   <div className="p-2 rounded-xl bg-violet-600/20 border border-violet-500/30 text-violet-300">
                     <Cpu className="w-4 h-4" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight font-heading">
                     AI &amp; Multi-Agent Intelligence
                   </h3>
                 </div>
@@ -607,7 +607,7 @@ export default function TechStack() {
                   <div className="p-2 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-300">
                     <Layers className="w-4 h-4" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight font-heading">
                     Frontend &amp; Web
                   </h3>
                 </div>
@@ -643,7 +643,7 @@ export default function TechStack() {
                   <div className="p-2 rounded-xl bg-teal-600/20 border border-teal-500/30 text-teal-300">
                     <Database className="w-4 h-4" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight font-heading">
                     Backend &amp; Databases
                   </h3>
                 </div>
@@ -679,7 +679,7 @@ export default function TechStack() {
                   <div className="p-2 rounded-xl bg-violet-600/20 border border-violet-500/30 text-violet-300">
                     <Wrench className="w-4 h-4" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
+                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight font-heading">
                     Systems &amp; DevOps
                   </h3>
                 </div>
@@ -751,7 +751,7 @@ export default function TechStack() {
 
               <div className="space-y-1">
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <h4 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                  <h4 className="text-base sm:text-lg font-bold text-white tracking-tight font-heading">
                     {selectedTech.name}
                   </h4>
                   <span

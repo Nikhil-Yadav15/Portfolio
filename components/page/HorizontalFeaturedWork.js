@@ -63,7 +63,7 @@ export default function HorizontalFeaturedWork() {
           {/* ── Section Title: Featured Work (Anchored & clearing navbar perfectly) ── */}
           <div className="relative z-20 text-center select-none">
             <div className="w-full max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-violet-500/35 to-transparent mb-3" />
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight font-heading">
               Featured Work
             </h2>
             <div className="w-16 h-1 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 mx-auto mt-2.5 shadow-[0_0_12px_rgba(139,92,246,0.5)]" />
@@ -131,7 +131,7 @@ export default function HorizontalFeaturedWork() {
 
                           {/* Card Content & Typography */}
                           <div className="pt-4 sm:pt-4.5">
-                            <h3 className="text-xl xl:text-2xl font-bold text-white group-hover:text-violet-200 transition-colors">
+                            <h3 className="text-xl xl:text-2xl font-bold text-white group-hover:text-violet-200 transition-colors font-heading">
                               {card.title}
                             </h3>
                             
@@ -223,7 +223,7 @@ export default function HorizontalFeaturedWork() {
 
         {/* Mobile Section Title */}
         <div className="text-center mb-10 space-y-2.5">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-heading">
             Featured Work
           </h2>
           <div className="w-12 h-1 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 mx-auto shadow-[0_0_10px_rgba(139,92,246,0.5)]" />
@@ -259,7 +259,7 @@ export default function HorizontalFeaturedWork() {
                 </div>
 
                 {/* Title & Description */}
-                <h3 className="text-base font-bold text-white mb-1">
+                <h3 className="text-base sm:text-lg font-bold text-white mb-1 font-heading">
                   {card.title}
                 </h3>
                 <p className="text-xs text-[#c4b5fd] font-mono mb-2">

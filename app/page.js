@@ -104,7 +104,7 @@ export default function PortfolioPage() {
         }}
       />
 
-      <main className="relative w-full min-h-[100dvh] bg-[#030007] text-white selection:bg-violet-500/30 selection:text-violet-200">
+      <main className="relative w-full min-h-[100dvh] bg-[#060112] text-white selection:bg-violet-500/30 selection:text-violet-200">
         {/* 1. Hero & Scroll Expansion into 'Let's build something great' with 3D Black Hole */}
         <section id="hero" className="relative w-full">
           <Hero />
