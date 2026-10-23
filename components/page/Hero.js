@@ -347,8 +347,11 @@ export default function HeroSection() {
           </button>
         </motion.div>
 
-        {/* ── Floating Control: Bottom-Left Stylized 'N' Icon Button ── */}
-        <div className="fixed bottom-6 left-6 z-30 pointer-events-auto">
+        {/* ── Floating Control: Bottom-Left Stylized 'N' Icon Button (Visible only after scrolling) ── */}
+        <div
+          style={{ opacity: scrollVal >= 0.5 ? 1 : 0, pointerEvents: scrollVal >= 0.5 ? 'auto' : 'none' }}
+          className="fixed bottom-6 left-6 z-30 transition-opacity duration-300"
+        >
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Back to top"

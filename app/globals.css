@@ -6,11 +6,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite
-    alternate;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
   --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
-  --animate-background-position-spin: background-position-spin 4000ms infinite
-    alternate;
+  --animate-background-position-spin: background-position-spin 4000ms infinite alternate;
   --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -127,11 +125,13 @@
   * {
     @apply border-border outline-ring/50;
   }
-  html, body {
+
+  html,
+  body {
     margin: 0;
     padding: 0;
   }
-  
+
   body {
     @apply bg-background text-foreground;
   }
@@ -139,9 +139,17 @@
 
 
 @keyframes gradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .animate-gradient {
@@ -152,6 +160,7 @@
   0% {
     background-position: 100%;
   }
+
   100% {
     background-position: -100%;
   }
@@ -179,8 +188,15 @@
 }
 
 @keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
 }
 
 .animate-float {
@@ -204,6 +220,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }
@@ -214,9 +231,11 @@
     top: -100%;
     opacity: 0;
   }
+
   50% {
     opacity: 1;
   }
+
   100% {
     top: 100%;
     opacity: 0;
@@ -256,27 +275,26 @@
 
 .glass-fragment--frosted {
   backdrop-filter: blur(2px) saturate(1.2);
-  background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.1) 100%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%);
 }
 
 .glass-fragment--clear {
   backdrop-filter: blur(0.5px) brightness(1.1);
-  background: linear-gradient(45deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
 }
 
 .glass-fragment--tinted {
   backdrop-filter: blur(1px) hue-rotate(10deg) saturate(1.1);
-  background: linear-gradient(90deg, rgba(200,220,255,0.2) 0%, rgba(255,255,255,0.1) 100%);
+  background: linear-gradient(90deg, rgba(200, 220, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
 }
 
 .glass-fragment--reflective {
   backdrop-filter: blur(0.8px) contrast(1.1);
-  background: linear-gradient(135deg, 
-    rgba(255,255,255,0.4) 0%, 
-    rgba(255,255,255,0.1) 30%,
-    rgba(255,255,255,0.3) 70%,
-    rgba(255,255,255,0.15) 100%
-  );
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.4) 0%,
+      rgba(255, 255, 255, 0.1) 30%,
+      rgba(255, 255, 255, 0.3) 70%,
+      rgba(255, 255, 255, 0.15) 100%);
 }
 
 .glass-fragment::before {
@@ -286,11 +304,10 @@
   left: -50%;
   width: 200%;
   height: 200%;
-  background: linear-gradient(45deg, 
-    transparent 30%, 
-    rgba(255,255,255,0.5) 50%, 
-    transparent 70%
-  );
+  background: linear-gradient(45deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.5) 50%,
+      transparent 70%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -305,6 +322,7 @@
     opacity: 0;
     transform: translate(-72%, -62%) scale(0.5);
   }
+
   100% {
     opacity: 1;
     transform: translate(-50%, -40%) scale(1);
@@ -315,15 +333,19 @@
   0% {
     transform: translateY(0px);
   }
+
   25% {
     transform: translateY(-3px);
   }
+
   50% {
     transform: translateY(-6px);
   }
+
   75% {
     transform: translateY(-3px);
   }
+
   100% {
     transform: translateY(0px);
   }
@@ -347,8 +369,14 @@
 
 }
 
-.fade-up { transition: opacity 450ms var(--ease, cubic-bezier(.2,.9,.2,1)), transform 450ms var(--ease); }
-.fade-up-visible { opacity: 1 !important; transform: translateY(0) !important; }
+.fade-up {
+  transition: opacity 450ms var(--ease, cubic-bezier(.2, .9, .2, 1)), transform 450ms var(--ease);
+}
+
+.fade-up-visible {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
 
 
 @keyframes shimmer-slide {
@@ -356,26 +384,32 @@
     transform: translate(calc(100cqw - 100%), 0);
   }
 }
+
 @keyframes spin-around {
   0% {
     transform: translateZ(0) rotate(0);
   }
+
   15%,
   35% {
     transform: translateZ(0) rotate(90deg);
   }
+
   65%,
   85% {
     transform: translateZ(0) rotate(270deg);
   }
+
   100% {
     transform: translateZ(0) rotate(360deg);
   }
 }
+
 @keyframes background-position-spin {
   0% {
     background-position: top center;
   }
+
   100% {
     background-position: bottom center;
   }
@@ -389,7 +423,7 @@
   }
 
   .perspective-grid {
-    background-image: 
+    background-image:
       linear-gradient(to right, rgba(139, 92, 246, 0.12) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(139, 92, 246, 0.12) 1px, transparent 1px);
     background-size: 48px 48px;
@@ -417,6 +451,7 @@
     border: 1px solid rgba(255, 255, 255, 0.08);
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
+
   .cosmic-card:hover {
     border-color: rgba(168, 85, 247, 0.35);
     box-shadow: 0 10px 40px -10px rgba(139, 92, 246, 0.2);
@@ -434,13 +469,43 @@ html {
 ::-webkit-scrollbar {
   width: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: #030305;
 }
+
 ::-webkit-scrollbar-thumb {
   background: rgba(139, 92, 246, 0.25);
   border-radius: 9999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(168, 85, 247, 0.5);
+}
+
+/* Film Grain Texture Crawl for Architectural Loader */
+@keyframes texture-crawl {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  20% {
+    transform: translate(-20px, 15px);
+  }
+
+  40% {
+    transform: translate(15px, -20px);
+  }
+
+  60% {
+    transform: translate(-15px, -15px);
+  }
+
+  80% {
+    transform: translate(20px, 20px);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
 }

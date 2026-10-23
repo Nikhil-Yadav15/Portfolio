@@ -1,11 +1,12 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Hero from '@/components/page/Hero';
 import Projects from '@/components/page/Projects';
 import About from '@/components/page/About';
 import TechStack from '@/components/page/TechStack';
 import ContactSection from '@/components/page/ContactSection';
+import ArchitecturalLoader from '@/components/ui/ArchitecturalLoader';
 import { useNav } from '@/components/contexts/NavigationContext';
 
 import Lenis from 'lenis';
@@ -93,31 +94,42 @@ export default function PortfolioPage() {
   }, [setCurrentSection]);
 
   return (
-    <main className="relative w-full min-h-[100dvh] bg-[#030007] text-white selection:bg-violet-500/30 selection:text-violet-200">
-      {/* 1. Hero & Scroll Expansion into 'Let's build something great' with 3D Black Hole */}
-      <section id="hero" className="relative w-full">
-        <Hero />
-      </section>
+    <>
+      {/* ── Architectural Typographic Blueprint Loader ── */}
+      <ArchitecturalLoader
+        onLoadingComplete={() => {
+          if (lenisRef.current) {
+            lenisRef.current.start();
+          }
+        }}
+      />
 
-      {/* 2. About Section (Dual-Column Bento with Photo & Live Metrics) */}
-      <section id="about" className="relative w-full">
-        <About />
-      </section>
+      <main className="relative w-full min-h-[100dvh] bg-[#030007] text-white selection:bg-violet-500/30 selection:text-violet-200">
+        {/* 1. Hero & Scroll Expansion into 'Let's build something great' with 3D Black Hole */}
+        <section id="hero" className="relative w-full">
+          <Hero />
+        </section>
 
-      {/* 3. Featured Work (PORTFOLIO — Preserved Expandable Project Cards) */}
-      <section id="projects" className="relative w-full">
-        <Projects />
-      </section>
+        {/* 2. About Section (Dual-Column Bento with Photo & Live Metrics) */}
+        <section id="about" className="relative w-full">
+          <About />
+        </section>
 
-      {/* 4. Software Expertise (Categorized 4-Box Bento Tool Grid) */}
-      <section id="tech" className="relative w-full">
-        <TechStack />
-      </section>
+        {/* 3. Featured Work (PORTFOLIO — Preserved Expandable Project Cards) */}
+        <section id="projects" className="relative w-full">
+          <Projects />
+        </section>
 
-      {/* 5. Closing & Footer ('Thank you for visiting!' + Socials + Watermark) */}
-      <section id="contact" className="relative w-full">
-        <ContactSection />
-      </section>
-    </main>
+        {/* 4. Software Expertise (Categorized 4-Box Bento Tool Grid) */}
+        <section id="tech" className="relative w-full">
+          <TechStack />
+        </section>
+
+        {/* 5. Closing & Footer ('Thank you for visiting!' + Socials + Watermark) */}
+        <section id="contact" className="relative w-full">
+          <ContactSection />
+        </section>
+      </main>
+    </>
   );
 }
