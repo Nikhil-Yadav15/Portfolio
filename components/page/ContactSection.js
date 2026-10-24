@@ -16,7 +16,10 @@ const BEAT1 = {
   to: 0.28,
   lines: [
     [{ text: "that's" }, { text: "all" }, { text: "from" }],
-    [{ text: "my" }, { text: "side." }],
+    [
+      { text: "my", className: "font-serif italic font-normal" },
+      { text: "side.", className: "font-serif italic font-normal" },
+    ],
   ],
 };
 
@@ -58,6 +61,11 @@ function OutroBeat({ beat, progress }) {
   const exitBlur = useTransform(progress, [0.44, 0.54], [0, 10]);
   const exitFilter = useTransform(exitBlur, (b) => `blur(${b}px)`);
 
+  // Organic Hand-drawn SVG Underline drawing progress tied to scroll (0.22 -> 0.36)
+  const underlineDraw = useTransform(progress, [0.22, 0.36], [0, 1]);
+  const strokeDasharray = useTransform(underlineDraw, (v) => `${v} 1`);
+  const underlineOpacity = useTransform(progress, [0.20, 0.24], [0, 1]);
+
   const allWords = beat.lines.flat();
   // Rack focus staggered across 0.02 to 0.28 (deliberate, weighted friction)
   const rackDuration = beat.to - beat.from; // 0.26
@@ -71,26 +79,87 @@ function OutroBeat({ beat, progress }) {
       className="absolute inset-0 flex flex-col items-center justify-center text-center gap-1 sm:gap-2 px-4 will-change-transform will-change-opacity pointer-events-none"
       style={{ opacity, y, filter: exitFilter }}
     >
-      {beat.lines.map((line, lineIdx) => (
-        <div
-          key={lineIdx}
-          className="flex flex-wrap items-baseline justify-center gap-x-2 sm:gap-x-4 md:gap-x-6 text-[1.85rem] xs:text-3xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.08] font-heading"
-        >
-          {line.map((wordObj, wordIdx) => {
-            const start = beat.from + wordStep * (lineOffsets[lineIdx] + wordIdx);
-            const end = start + wordStep * 1.4;
-            return (
-              <OutroWord
-                key={`${lineIdx}-${wordObj.text}`}
-                word={wordObj}
-                progress={progress}
-                start={start}
-                end={end}
-              />
-            );
-          })}
-        </div>
-      ))}
+      {beat.lines.map((line, lineIdx) => {
+        const isSecondLine = lineIdx === 1;
+
+        if (isSecondLine) {
+          return (
+            <div
+              key={lineIdx}
+              className="relative flex flex-col items-center"
+            >
+              <div className="flex flex-wrap items-baseline justify-center gap-x-2 sm:gap-x-4 md:gap-x-6 text-[1.85rem] xs:text-3xl sm:text-6xl md:text-7xl lg:text-8xl font-serif italic font-normal tracking-tight text-white leading-[1.08]">
+                {line.map((wordObj, wordIdx) => {
+                  const start = beat.from + wordStep * (lineOffsets[lineIdx] + wordIdx);
+                  const end = start + wordStep * 1.4;
+                  return (
+                    <OutroWord
+                      key={`${lineIdx}-${wordObj.text}`}
+                      word={wordObj}
+                      progress={progress}
+                      start={start}
+                      end={end}
+                    />
+                  );
+                })}
+              </div>
+
+              {/* Hand-Drawn SVG Underline beneath "my side." (Both Desktop & Mobile) */}
+              <div className="w-full max-w-[200px] xs:max-w-[250px] sm:max-w-[380px] md:max-w-[460px] lg:max-w-[540px] -mt-1 sm:-mt-2 md:-mt-3 px-1">
+                <svg
+                  viewBox="0 0 400 22"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  className="w-full h-3 sm:h-4.5 md:h-5.5 overflow-visible"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="outro-underline-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#a855f7" />
+                      <stop offset="50%" stopColor="#c084fc" />
+                      <stop offset="100%" stopColor="#818cf8" />
+                    </linearGradient>
+                  </defs>
+                  <motion.path
+                    d="M4 14c40-10 70 6 112 2s64-12 104-6 62 10 96 4 52-8 80-4"
+                    stroke="url(#outro-underline-grad)"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    pathLength={1}
+                    strokeDashoffset={0}
+                    style={{
+                      strokeDasharray,
+                      opacity: underlineOpacity,
+                      filter: 'drop-shadow(0 0 8px rgba(168, 85, 247, 0.75))',
+                    }}
+                  />
+                </svg>
+              </div>
+            </div>
+          );
+        }
+
+        return (
+          <div
+            key={lineIdx}
+            className="flex flex-wrap items-baseline justify-center gap-x-2 sm:gap-x-4 md:gap-x-6 text-[1.85rem] xs:text-3xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.08] font-heading"
+          >
+            {line.map((wordObj, wordIdx) => {
+              const start = beat.from + wordStep * (lineOffsets[lineIdx] + wordIdx);
+              const end = start + wordStep * 1.4;
+              return (
+                <OutroWord
+                  key={`${lineIdx}-${wordObj.text}`}
+                  word={wordObj}
+                  progress={progress}
+                  start={start}
+                  end={end}
+                />
+              );
+            })}
+          </div>
+        );
+      })}
     </motion.div>
   );
 }
