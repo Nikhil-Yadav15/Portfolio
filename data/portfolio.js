@@ -36,10 +36,10 @@ export const PORTFOLIO = {
   personal: {
     name: "Nikhil Yadav",
     role: "Full-Stack & Multi-Agent AI Engineer",
-    location: "Pune, India",
+    location: "Prayagraj, India",
     email: "nikhil.2202yadav@gmail.com",
     github: "https://github.com/Nikhil-Yadav15",
-    linkedin: "https://linkedin.com/in/nikhil-yadav",
+    linkedin: "https://linkedin.com/in/nikhil-yadav-593a98321/",
     resumeUrl: "/resume.pdf",
   },
 

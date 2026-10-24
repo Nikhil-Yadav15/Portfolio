@@ -145,12 +145,11 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
           {/* ── Corner 1: Top-Left (Identity & Origin) ── */}
           <div className="absolute top-5 sm:top-8 left-5 sm:left-10 flex flex-col gap-1 text-[11px] font-mono uppercase tracking-[0.16em] text-[#e9d5ffd9] font-medium z-10">
             <span className="font-semibold text-white">nikhil yadav</span>
-            <span className="opacity-75 text-[#c4b5fd]">software engineer &amp; ai researcher</span>
           </div>
 
           {/* ── Corner 2: Top-Right (Visitor Log) ── */}
           <div className="hidden sm:flex absolute top-5 sm:top-8 right-5 sm:right-10 flex-col gap-1 text-[11px] font-mono uppercase tracking-[0.16em] text-[#e9d5ffd9] font-medium text-right z-10">
-            <span className="font-semibold text-white">visitor no. 01</span>
+            <span className="font-semibold text-white">visitor no. #1</span>
             <span className="opacity-75 text-[#c4b5fd]">glad you dropped by</span>
           </div>
 
@@ -302,7 +301,6 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
           {/* ── Corner 4: Bottom-Right (Discipline / Role) ── */}
           <div className="hidden sm:flex absolute bottom-5 sm:bottom-8 right-5 sm:right-10 flex-col gap-1 text-[11px] font-mono uppercase tracking-[0.16em] text-[#e9d5ffd9] font-medium text-right z-10">
             <span className="font-semibold text-white">full stack &amp; ai engineer</span>
-            <span className="opacity-75 text-[#c4b5fd]">precision digital craft</span>
           </div>
         </motion.div>
       )}

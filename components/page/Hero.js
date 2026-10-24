@@ -1,30 +1,17 @@
 'use client';
 
 import React, { useEffect, useState, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform, useSpring } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import WarpStarfield from '@/components/hero/WarpStarfield';
 import CosmicHorizon from '@/components/hero/CosmicHorizon';
 import { useNav } from '@/components/contexts/NavigationContext';
-import { ChevronDown, Mail, Send, CheckCircle2, AlertCircle, X, ArrowUpRight } from 'lucide-react';
+import { ChevronDown, Mail, ArrowUpRight, MapPin, Sparkles } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
-import emailjs from '@emailjs/browser';
-
-const schema = z.object({
-  name: z.string().min(2, 'Name is required'),
-  email: z.string().email('Invalid email address'),
-  subject: z.string().min(3, 'Subject is required'),
-  message: z.string().min(10, 'Message must be at least 10 characters'),
-});
+import { PORTFOLIO } from '@/data/portfolio';
 
 export default function HeroSection() {
   const containerRef = useRef(null);
   const [mounted, setMounted] = useState(false);
-  const [formOpen, setFormOpen] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null);
   const [scrollVal, setScrollVal] = useState(0);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
 
@@ -124,30 +111,6 @@ export default function HeroSection() {
     }
   };
 
-  const { register, handleSubmit, reset, formState: { errors } } = useForm({
-    resolver: zodResolver(schema),
-  });
-
-  const onSubmit = async (data) => {
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-    try {
-      await emailjs.send(
-        process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID || 'service_default',
-        process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID || 'template_default',
-        data,
-        process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY || 'key_default'
-      );
-      setSubmitStatus('success');
-      reset();
-      setTimeout(() => setSubmitStatus(null), 5000);
-    } catch {
-      setSubmitStatus('error');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
     <div
       ref={containerRef}
@@ -185,15 +148,7 @@ export default function HeroSection() {
           style={{ pointerEvents: scrollVal < 0.16 ? 'auto' : 'none' }}
           className="absolute inset-x-0 top-0 z-20 flex flex-col items-center text-center px-4 pt-28 sm:pt-32"
         >
-          {/* Badge: "Hello, I'm Nikhil ✨" */}
-          <motion.div
-            style={{ opacity: pillOpacity, y: pillY }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 mb-5 rounded-full bg-white/[0.05] border border-white/[0.12] backdrop-blur-md shadow-lg"
-          >
-            <span className="text-xs sm:text-[13px] font-medium text-zinc-200 tracking-[0.04em]">
-              Hello, I&apos;m Nikhil ✨
-            </span>
-          </motion.div>
+ 
 
           {/* Main H1 Heading */}
           <motion.h1
@@ -202,22 +157,26 @@ export default function HeroSection() {
               y: headlineY,
               scale: headlineScale,
             }}
-            className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.12] max-w-4xl drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)] font-heading"
+            className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-black tracking-tight text-white leading-[1.08] max-w-4xl drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)] font-heading"
           >
-            Architecting Scalable UX,<br />
-            Code &amp; AI
+            Building the things<br />
+            I <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-fuchsia-200 to-indigo-300">wish existed.</span>
           </motion.h1>
 
           {/* Subtitle / Focus domains */}
           <motion.div
             style={{ opacity: subdomainsOpacity, y: subdomainsY }}
-            className="flex flex-wrap items-center justify-center gap-2.5 mt-5 text-[#A19EB3] text-xs sm:text-sm font-normal font-sans"
+            className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mt-6 text-xs sm:text-sm font-sans"
           >
-            <span>Full Stack Developer</span>
-            <span className="text-violet-500 font-bold">•</span>
-            <span>Machine Learning</span>
-            <span className="text-violet-500 font-bold">•</span>
-            <span>Data Science &amp; Automation</span>
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300 font-medium tracking-wide shadow-sm">
+              Full Stack Developer
+            </span>
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-violet-500/[0.08] border border-violet-400/25 text-violet-300 font-semibold tracking-wide shadow-sm">
+              ML Enthusiast
+            </span>
+            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300 font-medium tracking-wide shadow-sm">
+              AI Engineer
+            </span>
           </motion.div>
 
           {/* Scroll cue: "SCROLL TO CONNECT" with downward chevron */}
@@ -247,14 +206,17 @@ export default function HeroSection() {
           style={{ pointerEvents: scrollVal >= 0.52 ? 'auto' : 'none' }}
           className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 max-w-3xl mx-auto -translate-y-8 sm:-translate-y-12"
         >
-          {/* Status Badge: "• AVAILABLE FOR WORK" */}
+          {/* Live Opportunity Radar Beacon */}
           <motion.div
-            style={{ opacity: statusBadgeOpacity, y: statusBadgeY }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-violet-500/25 shadow-[0_0_15px_rgba(168,85,247,0.15)] backdrop-blur-md mb-4"
+            style={{ opacity: connectHeadingOpacity, y: connectHeadingY }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-violet-500/25 backdrop-blur-md mb-4 shadow-[0_0_20px_rgba(139,92,246,0.15)]"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shadow-[0_0_8px_#c084fc] animate-pulse" />
-            <span className="text-[11px] font-medium text-violet-300 tracking-[0.04em] font-mono">
-              • AVAILABLE FOR WORK
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+            </span>
+            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-zinc-300 font-medium">
+              Open for Opportunities
             </span>
           </motion.div>
 
@@ -273,26 +235,31 @@ export default function HeroSection() {
             </span>
           </motion.h2>
 
-          {/* Subtitle */}
+          {/* Subtitle with styled highlights */}
           <motion.p
             style={{ opacity: connectSubOpacity, y: connectSubY }}
-            className="text-[#A19EB3] text-sm sm:text-base md:text-lg max-w-[540px] mx-auto leading-[1.6] mt-4"
+            className="text-zinc-400 text-sm sm:text-base md:text-lg max-w-[560px] mx-auto leading-relaxed mt-4"
           >
-            Product design, front-end and AI-accelerated delivery — end to end.
+            Open for <span className="text-white font-medium underline decoration-violet-500/40 decoration-2 underline-offset-4">internships</span>,{' '}
+            <span className="text-violet-300 font-medium">cool projects</span>, and{' '}
+            <span className="text-white font-medium">great conversations</span>. Drop a message and let&apos;s make it happen.
           </motion.p>
 
-          {/* CTA Button: "Connect Now" (resting right above the glowing curve) */}
+          {/* CTA Button: "Connect Now" with animated shimmer beam */}
           <motion.div
             style={{ opacity: ctaOpacity, y: ctaY, scale: ctaScale }}
             className="mt-7"
           >
-            <button
-              onClick={() => setFormOpen(true)}
-              className="group flex items-center gap-2.5 px-7 py-3 rounded-full bg-[#0d0e18]/90 border border-violet-500/35 text-white font-medium text-sm transition-all duration-300 hover:border-violet-400 hover:bg-[#161729] hover:shadow-[0_0_35px_rgba(139,92,246,0.45)] hover:scale-105 active:scale-95 cursor-pointer shadow-lg"
+            <a
+              href={`mailto:${PORTFOLIO.personal.email}?subject=${encodeURIComponent("Let's build something great")}`}
+              className="relative group overflow-hidden inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-zinc-900/90 border border-violet-500/40 hover:border-violet-300 text-white font-medium text-sm transition-all duration-300 hover:bg-zinc-800/90 shadow-[0_0_25px_rgba(139,92,246,0.25)] hover:shadow-[0_0_40px_rgba(168,85,247,0.5)] hover:scale-105 active:scale-95 cursor-pointer"
             >
-              <Mail className="w-4 h-4 text-violet-300 group-hover:scale-110 transition-transform" />
-              <span>Connect Now</span>
-            </button>
+              {/* Shimmer sweep */}
+              <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none" />
+              <Mail className="w-4 h-4 text-violet-300 group-hover:scale-110 group-hover:-rotate-6 transition-transform" />
+              <span className="font-semibold tracking-wide">Connect Now</span>
+              <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+            </a>
           </motion.div>
         </div>
 
@@ -303,29 +270,39 @@ export default function HeroSection() {
             y: metaY,
             pointerEvents: scrollVal >= 0.70 ? 'auto' : 'none',
           }}
-          className="absolute bottom-20 sm:bottom-24 inset-x-0 z-20 flex flex-col items-center gap-2 text-center pointer-events-none"
+          className="absolute bottom-20 sm:bottom-24 inset-x-0 z-20 flex flex-col items-center gap-3 text-center"
         >
-          <span className="text-[11px] font-mono tracking-[0.2em] text-[#7E7896] uppercase font-medium">
-            PUNE • AVAILABLE JUN 2026
-          </span>
-          <div className="flex gap-4 text-zinc-400 mt-1 pointer-events-auto">
+          {/* Location Badge */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md shadow-sm">
+            <MapPin className="w-3.5 h-3.5 text-violet-400" />
+            <span className="text-[11px] font-mono tracking-[0.16em] text-zinc-300 uppercase font-medium">
+              Prayagraj, India
+            </span>
+          </div>
+
+          {/* Interactive Social Buttons */}
+          <div className="flex items-center gap-3 mt-1">
             <a
-              href="https://github.com/Nikhil-Yadav15"
+              href={PORTFOLIO.personal.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 rounded-full hover:text-white hover:bg-white/[0.08] transition-all"
+              className="group inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 hover:border-violet-400/50 hover:bg-zinc-800 text-xs font-mono text-zinc-300 hover:text-white transition-all shadow-md hover:shadow-violet-500/20"
               aria-label="GitHub"
             >
-              <FaGithub className="w-4 h-4" />
+              <FaGithub className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white transition-colors" />
+              <span>GitHub</span>
+              <ArrowUpRight className="w-3 h-3 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             </a>
             <a
-              href="https://linkedin.com/in/nikhil-yadav"
+              href={PORTFOLIO.personal.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="p-1.5 rounded-full hover:text-white hover:bg-white/[0.08] transition-all"
+              className="group inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 hover:border-blue-400/50 hover:bg-zinc-800 text-xs font-mono text-zinc-300 hover:text-white transition-all shadow-md hover:shadow-blue-500/20"
               aria-label="LinkedIn"
             >
-              <FaLinkedin className="w-4 h-4" />
+              <FaLinkedin className="w-3.5 h-3.5 text-blue-400 group-hover:scale-110 transition-transform" />
+              <span>LinkedIn</span>
+              <ArrowUpRight className="w-3 h-3 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             </a>
           </div>
         </motion.div>
@@ -363,97 +340,6 @@ export default function HeroSection() {
           </button>
         </div>
       </div>
-
-      {/* ═══ Contact Modal (Triggered by Connect Now button) ═══ */}
-      <AnimatePresence>
-        {formOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setFormOpen(false)}
-              className="absolute inset-0 bg-black/80 backdrop-blur-sm"
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 24 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 24 }}
-              className="relative z-10 w-full max-w-lg p-7 rounded-3xl bg-[#0d0e14] border border-white/10 shadow-2xl"
-            >
-              <button
-                onClick={() => setFormOpen(false)}
-                className="absolute top-5 right-5 p-1.5 rounded-full text-zinc-400 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
-                aria-label="Close"
-              >
-                <X className="w-5 h-5" />
-              </button>
-
-              <div className="mb-6">
-                <span className="px-3 py-1 rounded-full text-xs font-mono uppercase tracking-widest text-violet-300 bg-violet-950/40 border border-violet-800/40">
-                  Get in touch
-                </span>
-                <h3 className="text-2xl font-bold text-white mt-3">Send a Message</h3>
-                <p className="text-sm text-zinc-400 mt-1">Have a project or opportunity? Drop me a message below.</p>
-              </div>
-
-              {submitStatus === 'success' && (
-                <div className="mb-4 p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/30 flex gap-3 text-emerald-300 text-sm">
-                  <CheckCircle2 className="w-5 h-5 shrink-0" />
-                  <span>Message sent! I&apos;ll get back to you soon.</span>
-                </div>
-              )}
-              {submitStatus === 'error' && (
-                <div className="mb-4 p-4 rounded-xl bg-red-950/40 border border-red-500/30 flex gap-3 text-red-300 text-sm">
-                  <AlertCircle className="w-5 h-5 shrink-0" />
-                  <span>Failed to send. Please reach out on LinkedIn.</span>
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-                {[
-                  { field: 'name', placeholder: 'Your Name', type: 'text' },
-                  { field: 'email', placeholder: 'Your Email', type: 'email' },
-                  { field: 'subject', placeholder: 'Subject', type: 'text' },
-                ].map(({ field, placeholder, type }) => (
-                  <div key={field}>
-                    <input
-                      {...register(field)}
-                      type={type}
-                      placeholder={placeholder}
-                      className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 transition-colors"
-                    />
-                    {errors[field] && (
-                      <span className="text-xs text-red-400 mt-1 block">{errors[field].message}</span>
-                    )}
-                  </div>
-                ))}
-
-                <div>
-                  <textarea
-                    {...register('message')}
-                    placeholder="Your Message..."
-                    rows={4}
-                    className="w-full px-4 py-3 rounded-xl bg-zinc-900/80 border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500 transition-colors resize-none"
-                  />
-                  {errors.message && (
-                    <span className="text-xs text-red-400 mt-1 block">{errors.message.message}</span>
-                  )}
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-3 rounded-xl bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-100 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 transition-colors"
-                >
-                  <Send className="w-4 h-4" />
-                  <span>{isSubmitting ? 'Sending…' : 'Send Message'}</span>
-                </button>
-              </form>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
     </div>
   );
 }

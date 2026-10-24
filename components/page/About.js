@@ -137,7 +137,7 @@ export default function About() {
                     <span>Available for Roles</span>
                   </span>
                   <span className="text-[11px] font-mono text-zinc-400 tracking-wider">
-                    PUNE, IN
+                    PRAYAGRAJ, IN
                   </span>
                 </div>
               </div>
