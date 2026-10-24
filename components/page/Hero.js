@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useEffect, useState, useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import WarpStarfield from '@/components/hero/WarpStarfield';
 import CosmicHorizon from '@/components/hero/CosmicHorizon';
 import { useNav } from '@/components/contexts/NavigationContext';
-import { ChevronDown, Mail, ArrowUpRight, MapPin, Sparkles } from 'lucide-react';
+import { ChevronDown, Mail, ArrowUpRight, MapPin } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { PORTFOLIO } from '@/data/portfolio';
 
@@ -32,7 +32,7 @@ export default function HeroSection() {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [setCurrentSection]);
 
-  // Track scroll across the 200vh pinned container (Virtual scroll distance: 150-200vh)
+  // Track scroll across the 220dvh pinned container (Virtual scroll distance: 150-220dvh)
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
@@ -49,53 +49,45 @@ export default function HeroSection() {
   }, [scrollYProgress, setCurrentSection]);
 
   // ════════════════════════════════════════════════════════════
-  // PHASE 1: DEPARTURE (0% -> 16%)
+  // PHASE 1: DEPARTURE (0% -> 22%)
   // ════════════════════════════════════════════════════════════
-  // intro_pill: { opacity: [1, 0], y: [0, -25] }
-  const pillOpacity = useTransform(scrollYProgress, [0, 0.16], [1, 0]);
-  const pillY       = useTransform(scrollYProgress, [0, 0.16], [0, -25]);
-
   // headline: { opacity: [1, 0], y: [0, -35], scale: [1, 0.95] }
-  const headlineOpacity = useTransform(scrollYProgress, [0.02, 0.16], [1, 0]);
-  const headlineY       = useTransform(scrollYProgress, [0.02, 0.16], [0, -35]);
-  const headlineScale   = useTransform(scrollYProgress, [0.02, 0.16], [1, 0.95]);
+  const headlineOpacity = useTransform(scrollYProgress, [0.02, 0.22], [1, 0]);
+  const headlineY       = useTransform(scrollYProgress, [0.02, 0.22], [0, -35]);
+  const headlineScale   = useTransform(scrollYProgress, [0.02, 0.22], [1, 0.95]);
 
   // subdomains focus row:
-  const subdomainsOpacity = useTransform(scrollYProgress, [0.03, 0.15], [1, 0]);
-  const subdomainsY       = useTransform(scrollYProgress, [0.03, 0.15], [0, -22]);
+  const subdomainsOpacity = useTransform(scrollYProgress, [0.03, 0.20], [1, 0]);
+  const subdomainsY       = useTransform(scrollYProgress, [0.03, 0.20], [0, -22]);
 
   // scroll_hint: { opacity: [1, 0], y: [0, -15] }
-  const hintOpacity = useTransform(scrollYProgress, [0, 0.10], [1, 0]);
-  const hintY       = useTransform(scrollYProgress, [0, 0.10], [0, -15]);
+  const hintOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
+  const hintY       = useTransform(scrollYProgress, [0, 0.12], [0, -15]);
 
   // starfield: { scale: [1, 1.4], opacity: [0.85, 0.2] }
   const starfieldScale   = useTransform(scrollYProgress, [0, 0.50], [1, 1.4]);
   const starfieldOpacity = useTransform(scrollYProgress, [0, 0.50], [0.85, 0.25]);
 
   // ════════════════════════════════════════════════════════════
-  // PHASE 3: ARRIVAL (52% -> 90%)
+  // PHASE 3: ARRIVAL (50% -> 90%)
   // ════════════════════════════════════════════════════════════
-  // status_badge: { opacity: [0, 1], y: [20, 0] }
-  const statusBadgeOpacity = useTransform(scrollYProgress, [0.52, 0.70], [0, 1]);
-  const statusBadgeY       = useTransform(scrollYProgress, [0.52, 0.70], [20, 0]);
-
   // main_heading: { opacity: [0, 1], y: [30, 0], scale: [0.95, 1] }
-  const connectHeadingOpacity = useTransform(scrollYProgress, [0.56, 0.75], [0, 1]);
-  const connectHeadingY       = useTransform(scrollYProgress, [0.56, 0.75], [30, 0]);
-  const connectHeadingScale   = useTransform(scrollYProgress, [0.56, 0.75], [0.95, 1]);
+  const connectHeadingOpacity = useTransform(scrollYProgress, [0.50, 0.72], [0, 1]);
+  const connectHeadingY       = useTransform(scrollYProgress, [0.50, 0.72], [30, 0]);
+  const connectHeadingScale   = useTransform(scrollYProgress, [0.50, 0.72], [0.95, 1]);
 
   // subtitle: { opacity: [0, 1], y: [25, 0] }
-  const connectSubOpacity = useTransform(scrollYProgress, [0.62, 0.80], [0, 1]);
-  const connectSubY       = useTransform(scrollYProgress, [0.62, 0.80], [25, 0]);
+  const connectSubOpacity = useTransform(scrollYProgress, [0.56, 0.78], [0, 1]);
+  const connectSubY       = useTransform(scrollYProgress, [0.56, 0.78], [25, 0]);
 
   // cta_button: { opacity: [0, 1], y: [20, 0], scale: [0.9, 1] }
-  const ctaOpacity = useTransform(scrollYProgress, [0.68, 0.86], [0, 1]);
-  const ctaY       = useTransform(scrollYProgress, [0.68, 0.86], [20, 0]);
-  const ctaScale   = useTransform(scrollYProgress, [0.68, 0.86], [0.9, 1]);
+  const ctaOpacity = useTransform(scrollYProgress, [0.62, 0.84], [0, 1]);
+  const ctaY       = useTransform(scrollYProgress, [0.62, 0.84], [20, 0]);
+  const ctaScale   = useTransform(scrollYProgress, [0.62, 0.84], [0.9, 1]);
 
   // location_meta: { opacity: [0, 1], y: [15, 0] }
-  const metaOpacity = useTransform(scrollYProgress, [0.74, 0.92], [0, 1]);
-  const metaY       = useTransform(scrollYProgress, [0.74, 0.92], [15, 0]);
+  const metaOpacity = useTransform(scrollYProgress, [0.70, 0.90], [0, 1]);
+  const metaY       = useTransform(scrollYProgress, [0.70, 0.90], [15, 0]);
 
   const scrollToConnect = () => {
     if (containerRef.current) {
@@ -114,10 +106,10 @@ export default function HeroSection() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[220vh] select-none bg-[#030007]"
+      className="relative w-full h-[320dvh] md:h-[220dvh] select-none bg-[#030007]"
     >
-      {/* ═══ Sticky Viewport (100vh) — holds both states with seamless transition ═══ */}
-      <div className="sticky top-0 w-full h-screen overflow-hidden bg-[#030007]">
+      {/* ═══ Sticky Viewport (100dvh) — holds both states with seamless transition ═══ */}
+      <div className="sticky top-0 w-full h-[100dvh] overflow-hidden bg-[#030007]">
 
         {/* ── 1. Warp-Speed Canvas Starfield (with scale & fade on departure) ── */}
         {mounted && (
@@ -146,7 +138,7 @@ export default function HeroSection() {
             ═════════════════════════════════════════════════════════ */}
         <div
           style={{ pointerEvents: scrollVal < 0.16 ? 'auto' : 'none' }}
-          className="absolute inset-x-0 top-0 z-20 flex flex-col items-center text-center px-4 pt-28 sm:pt-32"
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 -translate-y-8 sm:-translate-y-12 md:translate-y-0 md:inset-x-0 md:top-0 md:justify-start md:pt-32"
         >
  
 
@@ -157,7 +149,7 @@ export default function HeroSection() {
               y: headlineY,
               scale: headlineScale,
             }}
-            className="text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-black tracking-tight text-white leading-[1.08] max-w-4xl drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)] font-heading"
+            className="text-[2.1rem] xs:text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-black tracking-tight text-white leading-[1.12] sm:leading-[1.08] max-w-4xl drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)] font-heading"
           >
             Building the things<br />
             I <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-fuchsia-200 to-indigo-300">wish existed.</span>
@@ -166,15 +158,15 @@ export default function HeroSection() {
           {/* Subtitle / Focus domains */}
           <motion.div
             style={{ opacity: subdomainsOpacity, y: subdomainsY }}
-            className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mt-6 text-xs sm:text-sm font-sans"
+            className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 mt-4 sm:mt-6 text-[11px] sm:text-sm font-sans"
           >
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300 font-medium tracking-wide shadow-sm">
+            <span className="inline-flex items-center px-2.5 sm:px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300 font-medium tracking-wide shadow-sm">
               Full Stack Developer
             </span>
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-violet-500/[0.08] border border-violet-400/25 text-violet-300 font-semibold tracking-wide shadow-sm">
+            <span className="inline-flex items-center px-2.5 sm:px-3.5 py-1 rounded-full bg-violet-500/[0.08] border border-violet-400/25 text-violet-300 font-semibold tracking-wide shadow-sm">
               ML Enthusiast
             </span>
-            <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300 font-medium tracking-wide shadow-sm">
+            <span className="inline-flex items-center px-2.5 sm:px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300 font-medium tracking-wide shadow-sm">
               AI Engineer
             </span>
           </motion.div>
@@ -183,10 +175,10 @@ export default function HeroSection() {
           <motion.button
             style={{ opacity: hintOpacity, y: hintY }}
             onClick={scrollToConnect}
-            className="mt-7 flex flex-col items-center gap-1.5 cursor-pointer group focus:outline-none transition-transform hover:scale-105"
+            className="mt-5 sm:mt-7 flex flex-col items-center gap-1.5 cursor-pointer group focus:outline-none transition-transform hover:scale-105"
             aria-label="Scroll to connect"
           >
-            <span className="text-[11px] uppercase tracking-[0.2em] text-[#7E7896] group-hover:text-white transition-colors font-mono font-medium">
+            <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#7E7896] group-hover:text-white transition-colors font-mono font-medium">
               SCROLL TO CONNECT
             </span>
             <motion.div
@@ -204,18 +196,18 @@ export default function HeroSection() {
             ═════════════════════════════════════════════════════════ */}
         <div
           style={{ pointerEvents: scrollVal >= 0.52 ? 'auto' : 'none' }}
-          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 max-w-3xl mx-auto -translate-y-8 sm:-translate-y-12"
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 max-w-3xl mx-auto -translate-y-10 sm:-translate-y-12 md:-translate-y-14"
         >
           {/* Live Opportunity Radar Beacon */}
           <motion.div
             style={{ opacity: connectHeadingOpacity, y: connectHeadingY }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-violet-500/25 backdrop-blur-md mb-4 shadow-[0_0_20px_rgba(139,92,246,0.15)]"
+            className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/[0.04] border border-violet-500/25 backdrop-blur-md mb-3 sm:mb-4 shadow-[0_0_20px_rgba(139,92,246,0.15)]"
           >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 shadow-[0_0_8px_#34d399]" />
             </span>
-            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-zinc-300 font-medium">
+            <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-zinc-300 font-medium">
               Open for Opportunities
             </span>
           </motion.div>
@@ -227,7 +219,7 @@ export default function HeroSection() {
               y: connectHeadingY,
               scale: connectHeadingScale,
             }}
-            className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.18] drop-shadow-[0_4px_40px_rgba(0,0,0,0.95)] font-heading"
+            className="text-3xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.18] drop-shadow-[0_4px_40px_rgba(0,0,0,0.95)] font-heading"
           >
             Let&apos;s build something{' '}
             <span className="text-[#c084fc] font-serif italic font-normal drop-shadow-[0_0_35px_rgba(168,85,247,0.85)]">
@@ -238,7 +230,7 @@ export default function HeroSection() {
           {/* Subtitle with styled highlights */}
           <motion.p
             style={{ opacity: connectSubOpacity, y: connectSubY }}
-            className="text-zinc-400 text-sm sm:text-base md:text-lg max-w-[560px] mx-auto leading-relaxed mt-4"
+            className="text-zinc-400 text-xs sm:text-base md:text-lg max-w-[560px] mx-auto leading-relaxed mt-3 sm:mt-4 px-2"
           >
             Open for <span className="text-white font-medium underline decoration-violet-500/40 decoration-2 underline-offset-4">internships</span>,{' '}
             <span className="text-violet-300 font-medium">cool projects</span>, and{' '}
@@ -248,11 +240,11 @@ export default function HeroSection() {
           {/* CTA Button: "Connect Now" with animated shimmer beam */}
           <motion.div
             style={{ opacity: ctaOpacity, y: ctaY, scale: ctaScale }}
-            className="mt-7"
+            className="mt-5 sm:mt-7"
           >
             <a
               href={`mailto:${PORTFOLIO.personal.email}?subject=${encodeURIComponent("Let's build something great")}`}
-              className="relative group overflow-hidden inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-zinc-900/90 border border-violet-500/40 hover:border-violet-300 text-white font-medium text-sm transition-all duration-300 hover:bg-zinc-800/90 shadow-[0_0_25px_rgba(139,92,246,0.25)] hover:shadow-[0_0_40px_rgba(168,85,247,0.5)] hover:scale-105 active:scale-95 cursor-pointer"
+              className="relative group overflow-hidden inline-flex items-center gap-2.5 sm:gap-3 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-zinc-900/90 border border-violet-500/40 hover:border-violet-300 text-white font-medium text-xs sm:text-sm transition-all duration-300 hover:bg-zinc-800/90 shadow-[0_0_25px_rgba(139,92,246,0.25)] hover:shadow-[0_0_40px_rgba(168,85,247,0.5)] hover:scale-105 active:scale-95 cursor-pointer"
             >
               {/* Shimmer sweep */}
               <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none" />
@@ -270,23 +262,23 @@ export default function HeroSection() {
             y: metaY,
             pointerEvents: scrollVal >= 0.70 ? 'auto' : 'none',
           }}
-          className="absolute bottom-20 sm:bottom-24 inset-x-0 z-20 flex flex-col items-center gap-3 text-center"
+          className="absolute bottom-16 sm:bottom-24 inset-x-0 z-20 flex flex-col items-center gap-2 sm:gap-3 text-center"
         >
           {/* Location Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md shadow-sm">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md shadow-sm">
             <MapPin className="w-3.5 h-3.5 text-violet-400" />
-            <span className="text-[11px] font-mono tracking-[0.16em] text-zinc-300 uppercase font-medium">
+            <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.16em] text-zinc-300 uppercase font-medium">
               Prayagraj, India
             </span>
           </div>
 
           {/* Interactive Social Buttons */}
-          <div className="flex items-center gap-3 mt-1">
+          <div className="flex items-center gap-2.5 sm:gap-3 mt-0.5 sm:mt-1">
             <a
               href={PORTFOLIO.personal.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 hover:border-violet-400/50 hover:bg-zinc-800 text-xs font-mono text-zinc-300 hover:text-white transition-all shadow-md hover:shadow-violet-500/20"
+              className="group inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 hover:border-violet-400/50 hover:bg-zinc-800 text-[11px] sm:text-xs font-mono text-zinc-300 hover:text-white transition-all shadow-md hover:shadow-violet-500/20"
               aria-label="GitHub"
             >
               <FaGithub className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white transition-colors" />
@@ -297,7 +289,7 @@ export default function HeroSection() {
               href={PORTFOLIO.personal.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 hover:border-blue-400/50 hover:bg-zinc-800 text-xs font-mono text-zinc-300 hover:text-white transition-all shadow-md hover:shadow-blue-500/20"
+              className="group inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 hover:border-blue-400/50 hover:bg-zinc-800 text-[11px] sm:text-xs font-mono text-zinc-300 hover:text-white transition-all shadow-md hover:shadow-blue-500/20"
               aria-label="LinkedIn"
             >
               <FaLinkedin className="w-3.5 h-3.5 text-blue-400 group-hover:scale-110 transition-transform" />
@@ -313,11 +305,11 @@ export default function HeroSection() {
             opacity: metaOpacity,
             pointerEvents: scrollVal >= 0.70 ? 'auto' : 'none',
           }}
-          className="absolute bottom-6 inset-x-0 z-20 flex justify-center"
+          className="absolute bottom-4 sm:bottom-6 inset-x-0 z-20 flex justify-center"
         >
           <button
             onClick={scrollToNextSection}
-            className="group inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#12131c]/80 border border-white/10 hover:border-violet-500/40 backdrop-blur-md text-[11px] font-mono tracking-[0.2em] text-zinc-400 hover:text-white transition-all shadow-lg hover:shadow-violet-500/20 cursor-pointer"
+            className="group inline-flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#12131c]/80 border border-white/10 hover:border-violet-500/40 backdrop-blur-md text-[10px] sm:text-[11px] font-mono tracking-[0.2em] text-zinc-400 hover:text-white transition-all shadow-lg hover:shadow-violet-500/20 cursor-pointer"
           >
             <span>ABOUT</span>
             <ChevronDown className="w-3.5 h-3.5 text-zinc-400 group-hover:text-violet-300 group-hover:translate-y-0.5 transition-all" />
@@ -327,12 +319,12 @@ export default function HeroSection() {
         {/* ── Floating Control: Bottom-Left Stylized 'N' Icon Button (Visible only after scrolling) ── */}
         <div
           style={{ opacity: scrollVal >= 0.5 ? 1 : 0, pointerEvents: scrollVal >= 0.5 ? 'auto' : 'none' }}
-          className="fixed bottom-6 left-6 z-30 transition-opacity duration-300"
+          className="fixed bottom-4 sm:bottom-6 left-4 sm:left-6 z-30 transition-opacity duration-300 hidden md:block"
         >
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Back to top"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0d0e14]/90 border border-white/15 shadow-xl flex items-center justify-center text-zinc-300 hover:text-white hover:border-violet-400 hover:scale-105 transition-all cursor-pointer backdrop-blur-md group"
+            className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#0d0e14]/90 border border-white/15 shadow-xl flex items-center justify-center text-zinc-300 hover:text-white hover:border-violet-400 hover:scale-105 transition-all cursor-pointer backdrop-blur-md group"
           >
             <span className="font-bold text-xs tracking-tight text-zinc-300 group-hover:text-white transition-colors">
               N

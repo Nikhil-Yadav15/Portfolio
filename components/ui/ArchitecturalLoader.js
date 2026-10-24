@@ -156,7 +156,7 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
           {/* ── Centerpiece: Monolithic Architectural SVG Blueprint ── */}
           {phase === 'draw' && (
             <motion.svg
-              className="relative w-[88vw] sm:w-[min(66vw,840px)] h-auto overflow-visible z-10"
+              className="relative w-[88dvw] sm:w-[min(66dvw,840px)] h-auto overflow-visible z-10"
               viewBox="0 0 1000 420"
               fill="none"
               aria-hidden="true"
@@ -293,7 +293,7 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
 
           {/* ── Corner 3: Bottom-Left (Large 3-Digit Tabular Count) ── */}
           <div className="absolute bottom-5 sm:bottom-8 left-5 sm:left-10 z-10">
-            <span className="font-mono font-semibold text-[clamp(32px,4vw,56px)] tracking-[-0.02em] [font-feature-settings:'tnum'_1] text-white">
+            <span className="font-mono font-semibold text-[clamp(32px,4dvw,56px)] tracking-[-0.02em] [font-feature-settings:'tnum'_1] text-white">
               {count}
             </span>
           </div>

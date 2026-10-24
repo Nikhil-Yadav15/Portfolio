@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Hero from '@/components/page/Hero';
 import Projects from '@/components/page/Projects';
 import About from '@/components/page/About';

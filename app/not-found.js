@@ -57,7 +57,7 @@ export default function NotFound() {
   }, []);
 
   return (
-    <div className="relative flex flex-col z-50 items-center justify-center h-screen text-white overflow-hidden bg-black">
+    <div className="relative flex flex-col z-50 items-center justify-center h-[100dvh] text-white overflow-hidden bg-black">
       <div ref={mountRef} className="absolute inset-0 -z-10" />
       <motion.h1
         className="text-5xl font-lora font-bold mb-4 text-center"

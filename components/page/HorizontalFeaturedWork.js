@@ -11,6 +11,7 @@ export default function HorizontalFeaturedWork() {
   const trackRef = useRef(null);
   const [scrollDistance, setScrollDistance] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState(null);
+  const [activeMobileGif, setActiveMobileGif] = useState(null);
 
   // Measure exact pixel distance for horizontal translation on desktop
   useEffect(() => {
@@ -240,42 +241,74 @@ export default function HorizontalFeaturedWork() {
                 className="rounded-[18px] p-5 bg-[rgba(18,12,38,0.78)] border border-[rgba(139,92,246,0.25)] shadow-xl"
               >
                 {/* Category Header */}
-                <div className="mb-3">
+                <div className="mb-3 text-center sm:text-left">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-violet-400 font-semibold">
                     0{index + 1} • {item.title}
                   </span>
-                  <div className="w-10 h-[2px] rounded-full bg-gradient-to-r from-[#9333ea] to-[#6366f1] mt-1 mb-2" />
+                  <div className="w-10 h-[2px] rounded-full bg-gradient-to-r from-[#9333ea] to-[#6366f1] mt-1 mb-2 mx-auto sm:mx-0" />
                 </div>
 
-                {/* Media Preview (Near-Square 4:3 ratio) */}
-                <div className="relative w-full aspect-[4/3] rounded-[10px] overflow-hidden bg-[#0b0817] border border-white/10 mb-4">
+                {/* Media Preview (Near-Square 4:3 ratio with tap-to-toggle GIF on mobile) */}
+                <div
+                  onClick={() => {
+                    if (card.hoverGifUrl) {
+                      setActiveMobileGif(activeMobileGif === index ? null : index);
+                    }
+                  }}
+                  className="relative w-full aspect-[4/3] rounded-[12px] overflow-hidden bg-[#0b0817] border border-white/10 mb-4 cursor-pointer group"
+                >
                   <Image
                     src={card.src}
                     alt={card.title}
                     fill
                     sizes="(max-width: 768px) 90dvw, 500px"
-                    className="object-cover object-top"
+                    className={`object-cover object-top transition-opacity duration-300 ${
+                      activeMobileGif === index && card.hoverGifUrl ? 'opacity-0' : 'opacity-100'
+                    }`}
                   />
+
+                  {card.hoverGifUrl && (
+                    <Image
+                      src={card.hoverGifUrl}
+                      alt={`${card.title} animation`}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 768px) 90dvw, 500px"
+                      className={`object-cover object-top transition-opacity duration-300 ${
+                        activeMobileGif === index ? 'opacity-100' : 'opacity-0'
+                      }`}
+                    />
+                  )}
+
+                  {/* Mobile Tap-to-preview Pill Badge */}
+                  {card.hoverGifUrl && (
+                    <div className="absolute top-2.5 right-2.5 z-10">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-mono font-medium bg-black/70 backdrop-blur-md border border-violet-500/30 text-violet-200 shadow-md">
+                        <Sparkles className="w-2.5 h-2.5 text-violet-400" />
+                        <span>{activeMobileGif === index ? 'Static' : 'Preview GIF'}</span>
+                      </span>
+                    </div>
+                  )}
                 </div>
 
                 {/* Title & Description */}
-                <h3 className="text-base sm:text-lg font-bold text-white mb-1 font-heading">
+                <h3 className="text-base sm:text-lg font-bold text-white mb-1 font-heading text-center sm:text-left">
                   {card.title}
                 </h3>
-                <p className="text-xs text-[#c4b5fd] font-mono mb-2">
+                <p className="text-xs text-[#c4b5fd] font-mono mb-2 text-center sm:text-left">
                   {card.description}
                 </p>
-                <p className="text-xs text-[#cbd5e1] leading-relaxed mb-4">
+                <p className="text-xs text-[#cbd5e1] leading-relaxed mb-4 text-center sm:text-justify">
                   {card.short}
                 </p>
 
                 {/* Tech Pills */}
                 {card.tech && (
-                  <div className="flex flex-wrap gap-1.5 mb-5">
+                  <div className="flex flex-wrap justify-center sm:justify-start gap-1.5 mb-5">
                     {card.tech.map((t, tIdx) => (
                       <span
                         key={tIdx}
-                        className="px-2 py-0.5 rounded-full bg-[rgba(76,29,149,0.35)] border border-[rgba(139,92,246,0.3)] text-[#ddd6fe] text-[10px] font-mono"
+                        className="px-2.5 py-0.5 rounded-full bg-[rgba(76,29,149,0.35)] border border-[rgba(139,92,246,0.3)] text-[#ddd6fe] text-[10px] font-mono"
                       >
                         {t}
                       </span>
@@ -283,17 +316,17 @@ export default function HorizontalFeaturedWork() {
                   </div>
                 )}
 
-                {/* Mobile Action Buttons */}
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/[0.08]">
+                {/* Mobile Action Buttons with Accessible Min Height 42px */}
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-2 border-t border-white/[0.08]">
                   {card.ctaLink && (
                     <a
                       href={card.ctaLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-violet-600/40 border border-violet-500/50 text-xs font-semibold text-white"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-violet-600/40 border border-violet-500/50 text-xs font-semibold text-white active:scale-95 transition-transform"
                     >
                       <span>{card.ctaText || 'Live Site'}</span>
-                      <ExternalLink className="w-3 h-3 text-violet-300" />
+                      <ExternalLink className="w-3.5 h-3.5 text-violet-300" />
                     </a>
                   )}
 
@@ -302,9 +335,9 @@ export default function HorizontalFeaturedWork() {
                       href={card.githubLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-medium text-zinc-300 hover:text-white"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2 rounded-xl bg-white/[0.05] border border-white/10 text-xs font-medium text-zinc-300 hover:text-white active:scale-95 transition-transform"
                     >
-                      <Github className="w-3 h-3 text-zinc-400" />
+                      <Github className="w-3.5 h-3.5 text-zinc-400" />
                       <span>Code</span>
                     </a>
                   )}

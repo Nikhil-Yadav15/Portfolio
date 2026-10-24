@@ -92,7 +92,7 @@ export default function TechStack() {
         onClick={() => {
           setSelectedTech(tech);
         }}
-        className={`group/pill relative flex items-center gap-2.5 px-3 py-1.5 rounded-xl border transition-all duration-200 cursor-pointer ${
+        className={`group/pill relative flex items-center gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border transition-all duration-200 cursor-pointer ${
           isMatchCategory ? 'opacity-100 scale-100' : 'opacity-40 scale-95'
         } ${
           isSelected
@@ -124,7 +124,7 @@ export default function TechStack() {
         </div>
 
         {/* Name Label */}
-        <span className="text-xs font-mono font-medium text-zinc-200 group-hover/pill:text-white transition-colors">
+        <span className="text-[11px] sm:text-xs font-mono font-medium text-zinc-200 group-hover/pill:text-white transition-colors">
           {tech.name}
         </span>
 
@@ -156,7 +156,7 @@ export default function TechStack() {
         </div>
 
         {/* ── Category Filter Dock ── */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-6 sm:mb-7">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 mb-6 sm:mb-7 px-1">
           {categories.map((cat) => {
             const Icon = cat.icon;
             const isActive = activeCategory === cat.id;
@@ -166,7 +166,7 @@ export default function TechStack() {
                 key={cat.id}
                 onMouseEnter={() => setActiveCategory(cat.id)}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`relative flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono transition-all duration-200 cursor-pointer ${
+                className={`relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-mono transition-all duration-200 cursor-pointer min-h-[34px] sm:min-h-[36px] ${
                   isActive
                     ? 'text-white font-semibold shadow-[0_0_14px_rgba(147,51,234,0.4)]'
                     : 'text-zinc-400 hover:text-white bg-white/[0.03] border border-white/[0.08] hover:border-violet-500/30'
@@ -197,27 +197,27 @@ export default function TechStack() {
           <div className="col-span-12 lg:col-span-7">
             <VercelSpotlightCard accentColor="#a855f7" className="p-5 sm:p-6 flex flex-col justify-between h-full">
               <div>
-                <div className="flex items-center gap-2.5 mb-2.5">
+                <div className="flex items-center justify-center sm:justify-start gap-2.5 mb-2.5">
                   <div className="p-2 rounded-xl bg-violet-600/20 border border-violet-500/30 text-violet-300">
                     <Cpu className="w-4 h-4" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight font-heading">
+                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight font-heading text-center sm:text-left">
                     AI &amp; Multi-Agent Intelligence
                   </h3>
                 </div>
 
-                <p className="text-xs text-zinc-400 mb-3.5 font-normal leading-relaxed max-w-lg">
+                <p className="text-xs text-zinc-400 mb-3.5 font-normal leading-relaxed max-w-lg text-center sm:text-left">
                   Multi-agent systems, deep neural networks, computer vision, and generative AI pipelines.
                 </p>
 
                 {/* Tech Pills Cluster */}
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-4">
+                <div className="flex flex-wrap justify-center sm:justify-start gap-1.5 sm:gap-2 mb-4">
                   {aiKeys.map(renderPill)}
                 </div>
               </div>
 
               {/* Bottom Spec Summary */}
-              <div className="flex items-center gap-2.5 pt-2.5 border-t border-white/[0.08] text-[11px] font-mono text-violet-300/80">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-2.5 border-t border-white/[0.08] text-[11px] font-mono text-violet-300/80">
                 <span>Multi-Agent Graphs</span>
                 <span>•</span>
                 <span>Contextual RAG</span>
@@ -233,27 +233,27 @@ export default function TechStack() {
           <div className="col-span-12 lg:col-span-5">
             <VercelSpotlightCard accentColor="#61DAFB" className="p-5 sm:p-6 flex flex-col justify-between h-full">
               <div>
-                <div className="flex items-center gap-2.5 mb-2.5">
+                <div className="flex items-center justify-center sm:justify-start gap-2.5 mb-2.5">
                   <div className="p-2 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-300">
                     <Layers className="w-4 h-4" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight font-heading">
+                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight font-heading text-center sm:text-left">
                     Frontend &amp; Web
                   </h3>
                 </div>
 
-                <p className="text-xs text-zinc-400 mb-3.5 font-normal leading-relaxed">
+                <p className="text-xs text-zinc-400 mb-3.5 font-normal leading-relaxed text-center sm:text-left">
                   Modern web applications, responsive user interfaces, and component libraries.
                 </p>
 
                 {/* Tech Pills Cluster */}
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-4">
+                <div className="flex flex-wrap justify-center sm:justify-start gap-1.5 sm:gap-2 mb-4">
                   {webKeys.map(renderPill)}
                 </div>
               </div>
 
               {/* Bottom Spec Summary */}
-              <div className="flex items-center gap-2.5 pt-2.5 border-t border-white/[0.08] text-[11px] font-mono text-indigo-300/80">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-2.5 border-t border-white/[0.08] text-[11px] font-mono text-indigo-300/80">
                 <span>Next.js 15</span>
                 <span>•</span>
                 <span>React 19</span>
@@ -269,27 +269,27 @@ export default function TechStack() {
           <div className="col-span-12 lg:col-span-6">
             <VercelSpotlightCard accentColor="#009688" className="p-5 sm:p-6 flex flex-col justify-between h-full">
               <div>
-                <div className="flex items-center gap-2.5 mb-2.5">
+                <div className="flex items-center justify-center sm:justify-start gap-2.5 mb-2.5">
                   <div className="p-2 rounded-xl bg-teal-600/20 border border-teal-500/30 text-teal-300">
                     <Database className="w-4 h-4" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight font-heading">
+                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight font-heading text-center sm:text-left">
                     Backend &amp; Databases
                   </h3>
                 </div>
 
-                <p className="text-xs text-zinc-400 mb-3.5 font-normal leading-relaxed">
+                <p className="text-xs text-zinc-400 mb-3.5 font-normal leading-relaxed text-center sm:text-left">
                   REST APIs, asynchronous microservices, and scalable database schemas.
                 </p>
 
                 {/* Tech Pills Cluster */}
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-4">
+                <div className="flex flex-wrap justify-center sm:justify-start gap-1.5 sm:gap-2 mb-4">
                   {backendKeys.map(renderPill)}
                 </div>
               </div>
 
               {/* Bottom Spec Summary */}
-              <div className="flex items-center gap-2.5 pt-2.5 border-t border-white/[0.08] text-[11px] font-mono text-teal-300/80">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-2.5 border-t border-white/[0.08] text-[11px] font-mono text-teal-300/80">
                 <span>FastAPI</span>
                 <span>•</span>
                 <span>Python</span>
@@ -305,27 +305,27 @@ export default function TechStack() {
           <div className="col-span-12 lg:col-span-6">
             <VercelSpotlightCard accentColor="#2496ED" className="p-5 sm:p-6 flex flex-col justify-between h-full">
               <div>
-                <div className="flex items-center gap-2.5 mb-2.5">
+                <div className="flex items-center justify-center sm:justify-start gap-2.5 mb-2.5">
                   <div className="p-2 rounded-xl bg-violet-600/20 border border-violet-500/30 text-violet-300">
                     <Wrench className="w-4 h-4" />
                   </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight font-heading">
+                  <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight font-heading text-center sm:text-left">
                     Systems &amp; DevOps
                   </h3>
                 </div>
 
-                <p className="text-xs text-zinc-400 mb-3.5 font-normal leading-relaxed">
+                <p className="text-xs text-zinc-400 mb-3.5 font-normal leading-relaxed text-center sm:text-left">
                   Containerization, version control, native C++, and 3D simulation engines.
                 </p>
 
                 {/* Tech Pills Cluster */}
-                <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-4">
+                <div className="flex flex-wrap justify-center sm:justify-start gap-1.5 sm:gap-2 mb-4">
                   {systemsKeys.map(renderPill)}
                 </div>
               </div>
 
               {/* Bottom Spec Summary */}
-              <div className="flex items-center gap-2.5 pt-2.5 border-t border-white/[0.08] text-[11px] font-mono text-violet-300/80">
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 pt-2.5 border-t border-white/[0.08] text-[11px] font-mono text-violet-300/80">
                 <span>Docker</span>
                 <span>•</span>
                 <span>Git &amp; GitHub</span>
@@ -338,9 +338,9 @@ export default function TechStack() {
         </div>
 
         {/* ═════════════════════════════════════════════════════════════
-            LIVE PROOF-OF-WORK & PROJECT LINKAGE HUD
+            LIVE PROOF-OF-WORK & PROJECT LINKAGE HUD (Hidden on Mobile)
             ═════════════════════════════════════════════════════════════ */}
-        <div className="relative rounded-2xl p-4 sm:p-5 bg-[#0e0824]/90 backdrop-blur-2xl border border-violet-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden transition-all duration-300">
+        <div className="hidden md:block relative rounded-2xl p-4 sm:p-5 bg-[#0e0824]/90 backdrop-blur-2xl border border-violet-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden transition-all duration-300">
           
           {/* Subtle Ambient HUD Glow in Selected Brand Color */}
           <div
@@ -348,10 +348,10 @@ export default function TechStack() {
             style={{ backgroundColor: selectedTech.color || '#a855f7' }}
           />
 
-          <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div className="relative z-10 flex flex-col md:flex-row items-center md:items-center justify-between gap-5 text-center sm:text-left">
             
             {/* Left: Tech Badge & Description */}
-            <div className="flex items-start gap-4">
+            <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
               <div
                 className="w-12 h-12 rounded-2xl flex items-center justify-center border flex-shrink-0 shadow-lg transition-all duration-300"
                 style={{
@@ -380,7 +380,7 @@ export default function TechStack() {
               </div>
 
               <div className="space-y-1">
-                <div className="flex items-center gap-2.5 flex-wrap">
+                <div className="flex items-center justify-center sm:justify-start gap-2.5 flex-wrap">
                   <h4 className="text-base sm:text-lg font-bold text-white tracking-tight font-heading">
                     {selectedTech.name}
                   </h4>
@@ -404,15 +404,15 @@ export default function TechStack() {
                     <ArrowUpRight className="w-3 h-3" />
                   </a>
                 </div>
-                <p className="text-xs text-zinc-300 font-normal leading-relaxed max-w-xl">
+                <p className="text-xs text-zinc-300 font-normal leading-relaxed max-w-xl text-center sm:text-left">
                   {selectedTech.description}
                 </p>
               </div>
             </div>
 
             {/* Right: Production Proof-of-Work Linkage */}
-            <div className="w-full md:w-auto md:max-w-md pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-white/10 md:pl-6 space-y-1">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-violet-300 font-semibold">
+            <div className="w-full md:w-auto md:max-w-md pt-3 md:pt-0 border-t md:border-t-0 md:border-l border-white/10 md:pl-6 space-y-1 text-center md:text-left">
+              <div className="flex items-center justify-center md:justify-start gap-1.5 text-[11px] font-mono uppercase tracking-wider text-violet-300 font-semibold">
                 <Terminal className="w-3.5 h-3.5 text-violet-400" />
                 <span>Project Usage</span>
               </div>

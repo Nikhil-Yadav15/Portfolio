@@ -13,7 +13,7 @@ import { PORTFOLIO } from '@/data/portfolio';
 // Beat 2: Direct Links Beat (0.50 → 1.00)
 const BEAT1 = {
   from: 0.02,
-  to: 0.24,
+  to: 0.28,
   lines: [
     [{ text: "that's" }, { text: "all" }, { text: "from" }],
     [{ text: "my" }, { text: "side." }],
@@ -40,28 +40,28 @@ function OutroWord({ word, progress, start, end }) {
 
 // ── Typographic Beat Component (Beat 1: "that's all from my side.") ──
 function OutroBeat({ beat, progress }) {
-  // Overall beat opacity: 1.0 during active & reading window, fades out 0.36 → 0.46
+  // Extended reading window for prominent text visibility on mobile (active until 0.44, fades 0.44 -> 0.54)
   const opacity = useTransform(
     progress,
-    [0.0, 0.02, 0.36, 0.46],
+    [0.0, 0.02, 0.44, 0.54],
     [1, 1, 1, 0]
   );
 
   // Floats upward as it exits
   const y = useTransform(
     progress,
-    [0.0, 0.02, 0.36, 0.46],
+    [0.0, 0.02, 0.44, 0.54],
     [0, 0, 0, -40]
   );
 
   // Dissolves into exit optical blur
-  const exitBlur = useTransform(progress, [0.36, 0.46], [0, 10]);
+  const exitBlur = useTransform(progress, [0.44, 0.54], [0, 10]);
   const exitFilter = useTransform(exitBlur, (b) => `blur(${b}px)`);
 
   const allWords = beat.lines.flat();
-  // Rack focus staggered across 0.02 to 0.24 (deliberate, weighted friction)
-  const rackDuration = beat.to - beat.from; // 0.22
-  const wordStep = rackDuration / allWords.length; // ~0.044
+  // Rack focus staggered across 0.02 to 0.28 (deliberate, weighted friction)
+  const rackDuration = beat.to - beat.from; // 0.26
+  const wordStep = rackDuration / allWords.length; // ~0.052
   const lineOffsets = beat.lines.map((_, lineIdx) =>
     beat.lines.slice(0, lineIdx).reduce((acc, line) => acc + line.length, 0)
   );
@@ -74,7 +74,7 @@ function OutroBeat({ beat, progress }) {
       {beat.lines.map((line, lineIdx) => (
         <div
           key={lineIdx}
-          className="flex flex-wrap items-baseline justify-center gap-x-3 sm:gap-x-4 md:gap-x-6 text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.08] font-heading"
+          className="flex flex-wrap items-baseline justify-center gap-x-2 sm:gap-x-4 md:gap-x-6 text-[1.85rem] xs:text-3xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight text-white leading-[1.08] font-heading"
         >
           {line.map((wordObj, wordIdx) => {
             const start = beat.from + wordStep * (lineOffsets[lineIdx] + wordIdx);
@@ -97,13 +97,13 @@ function OutroBeat({ beat, progress }) {
 
 // ── Links Beat (Directly follows Beat 1) ──
 function ContactLinksBeat({ progress, onEmailClick, onResumeClick }) {
-  // Enters with optical rack-focus from 0.50, fully crisp by 0.66, remains steady & interactive through 1.00
-  const opacity = useTransform(progress, [0.50, 0.66], [0, 1]);
-  const y = useTransform(progress, [0.50, 0.66], [40, 0]);
-  const scale = useTransform(progress, [0.50, 0.66], [0.95, 1.0]);
-  const blurVal = useTransform(progress, [0.50, 0.66], [14, 0]);
+  // Enters with optical rack-focus from 0.58, fully crisp by 0.72, remains steady & interactive through 1.00
+  const opacity = useTransform(progress, [0.58, 0.72], [0, 1]);
+  const y = useTransform(progress, [0.58, 0.72], [40, 0]);
+  const scale = useTransform(progress, [0.58, 0.72], [0.95, 1.0]);
+  const blurVal = useTransform(progress, [0.58, 0.72], [14, 0]);
   const filter = useTransform(blurVal, (b) => `blur(${b}px)`);
-  const pointerEvents = useTransform(progress, (p) => (p >= 0.52 ? 'auto' : 'none'));
+  const pointerEvents = useTransform(progress, (p) => (p >= 0.60 ? 'auto' : 'none'));
 
   return (
     <motion.div
@@ -122,19 +122,19 @@ function ContactLinksBeat({ progress, onEmailClick, onResumeClick }) {
 
         {/* Editorial Header */}
         <div className="space-y-3">
-          <h2 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight font-heading">
+          <h2 className="text-2xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white leading-tight font-heading">
             Thank you <span className="font-serif italic font-normal text-zinc-400">for visiting!</span>
           </h2>
-          <p className="text-zinc-400 text-sm sm:text-base md:text-lg max-w-lg mx-auto leading-relaxed">
+          <p className="text-zinc-400 text-xs sm:text-base md:text-lg max-w-lg mx-auto leading-relaxed px-2">
             Let&apos;s work together! You can also say hi to me on
           </p>
         </div>
 
         {/* Contact Action Pills Row */}
-        <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-4 pt-2">
           <button
             onClick={onEmailClick}
-            className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-zinc-900/90 border border-white/10 hover:border-violet-400/50 hover:bg-zinc-800/90 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors duration-200 cursor-pointer shadow-lg"
+            className="group inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 min-h-[42px] rounded-full bg-zinc-900/90 border border-white/10 hover:border-violet-400/50 hover:bg-zinc-800/90 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors duration-200 cursor-pointer shadow-lg active:scale-95"
           >
             <Mail className="w-3.5 h-3.5 text-violet-400 transition-transform group-hover:scale-110" />
             <span>Email</span>
@@ -145,7 +145,7 @@ function ContactLinksBeat({ progress, onEmailClick, onResumeClick }) {
             href={PORTFOLIO.personal.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-zinc-900/90 border border-white/10 hover:border-blue-400/50 hover:bg-zinc-800/90 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors duration-200 cursor-pointer shadow-lg"
+            className="group inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 min-h-[42px] rounded-full bg-zinc-900/90 border border-white/10 hover:border-blue-400/50 hover:bg-zinc-800/90 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors duration-200 cursor-pointer shadow-lg active:scale-95"
           >
             <FaLinkedin className="w-3.5 h-3.5 text-blue-400 transition-transform group-hover:scale-110" />
             <span>LinkedIn</span>
@@ -156,7 +156,7 @@ function ContactLinksBeat({ progress, onEmailClick, onResumeClick }) {
             href={PORTFOLIO.personal.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-zinc-900/90 border border-white/10 hover:border-violet-400/50 hover:bg-zinc-800/90 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors duration-200 cursor-pointer shadow-lg"
+            className="group inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 min-h-[42px] rounded-full bg-zinc-900/90 border border-white/10 hover:border-violet-400/50 hover:bg-zinc-800/90 text-xs sm:text-sm font-medium text-zinc-200 hover:text-white transition-colors duration-200 cursor-pointer shadow-lg active:scale-95"
           >
             <FaGithub className="w-3.5 h-3.5 text-zinc-300 transition-transform group-hover:scale-110" />
             <span>GitHub</span>
@@ -165,7 +165,7 @@ function ContactLinksBeat({ progress, onEmailClick, onResumeClick }) {
 
           <button
             onClick={onResumeClick}
-            className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-white text-zinc-950 text-xs sm:text-sm font-semibold hover:bg-zinc-200 transition-all duration-200 cursor-pointer shadow-xl"
+            className="group inline-flex items-center gap-2 px-4 sm:px-6 py-2.5 sm:py-3 min-h-[42px] rounded-full bg-white text-zinc-950 text-xs sm:text-sm font-semibold hover:bg-zinc-200 transition-all duration-200 cursor-pointer shadow-xl active:scale-95"
           >
             <FileText className="w-3.5 h-3.5 text-zinc-900 transition-transform group-hover:scale-110" />
             <span>Resume</span>
@@ -223,7 +223,7 @@ export default function ContactSection() {
           - Reading Window (0.24 → 0.36): Crisp, centered, legible
           - Beat 2 (0.50 → 1.00): Direct Links Beat (Email, LinkedIn, GitHub, Resume)
           ═════════════════════════════════════════════════════════════ */}
-      <div ref={outroTrackRef} className="relative w-full h-[240dvh] z-10">
+      <div ref={outroTrackRef} className="relative w-full h-[320dvh] md:h-[240dvh] z-10">
         <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex items-center justify-center bg-[#060112]">
           
           {/* Subtle Ambient Cosmic Glows matching website identity */}
@@ -257,12 +257,12 @@ export default function ContactSection() {
           - Navigation links, copyright, and watermark
           ═════════════════════════════════════════════════════════════ */}
       <footer className="relative w-full bg-[#060112] px-6 sm:px-10 lg:px-16 pt-10 pb-12 border-t border-white/[0.08]">
-        <div className="w-full max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500">
+        <div className="w-full max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 text-center sm:text-left">
           <div>
             © {new Date().getFullYear()} {PORTFOLIO.personal.name} · {PORTFOLIO.personal.location}. All rights reserved.
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
             <button
               onClick={() => setToNavigate('hero')}
               className="hover:text-white transition-colors cursor-pointer"
@@ -299,7 +299,7 @@ export default function ContactSection() {
 
         {/* Giant Typographic Watermark */}
         <div className="relative w-full overflow-hidden text-center select-none pointer-events-none pt-10 pb-4">
-          <span className="text-[13vw] font-black tracking-tighter text-white/[0.03] leading-none whitespace-nowrap block font-heading">
+          <span className="text-[13dvw] font-black tracking-tighter text-white/[0.03] leading-none whitespace-nowrap block font-heading">
             {PORTFOLIO.personal.name.toUpperCase()}
           </span>
         </div>

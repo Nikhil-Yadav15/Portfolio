@@ -57,7 +57,7 @@ export default function About() {
   };
 
   return (
-    <section className="relative w-full min-h-screen py-24 sm:py-32 px-4 sm:px-6 lg:px-12 flex items-center justify-center bg-[#060112] text-white overflow-hidden select-none">
+    <section className="relative w-full min-h-[100dvh] py-16 sm:py-24 md:py-32 px-4 sm:px-6 lg:px-12 flex items-center justify-center bg-[#060112] text-white overflow-hidden select-none">
       {/* Ambient background glows */}
       <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-violet-600/10 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none" />
@@ -85,7 +85,7 @@ export default function About() {
                 rotateY,
                 transformStyle: 'preserve-3d',
               }}
-              className="relative group w-full max-w-md aspect-[4/5] rounded-3xl p-1 bg-gradient-to-b from-white/15 via-white/5 to-transparent border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.85)] cursor-pointer transition-shadow duration-500 hover:shadow-[0_25px_60px_rgba(139,92,246,0.25)]"
+              className="relative group w-full max-w-xs sm:max-w-md aspect-[4/5] rounded-3xl p-1 bg-gradient-to-b from-white/15 via-white/5 to-transparent border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.85)] cursor-pointer transition-shadow duration-500 hover:shadow-[0_25px_60px_rgba(139,92,246,0.25)]"
             >
               <div className="relative w-full h-full rounded-[22px] overflow-hidden bg-[#090a12]">
                 
@@ -105,7 +105,7 @@ export default function About() {
                   src="/coder.webp"
                   alt="Nikhil Yadav - Full Stack & AI Engineer"
                   fill
-                  sizes="(max-width: 768px) 100vw, 420px"
+                  sizes="(max-width: 768px) 90dvw, 420px"
                   className="object-cover object-center grayscale contrast-115 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
                   priority
                 />
@@ -150,17 +150,17 @@ export default function About() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 flex flex-col justify-center space-y-6"
+            className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left justify-center space-y-6"
           >
             {/* Pill Badge */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center justify-center lg:justify-start gap-2">
               <span className="px-3.5 py-1 rounded-full text-xs font-mono uppercase tracking-[0.2em] text-violet-300 bg-violet-950/40 border border-violet-800/40">
                 ABOUT ME
               </span>
             </div>
 
             {/* Main Section Heading */}
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.18] font-heading">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white leading-[1.18] font-heading text-center lg:text-left">
               Architecting Scalable Systems with{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-300 via-purple-300 to-indigo-300 hover:from-white hover:to-violet-300 transition-colors cursor-default">
                 Engineering Precision
@@ -168,8 +168,8 @@ export default function About() {
             </h2>
 
             {/* ── Interactive Focus Pillar Tabs (Hover-Triggered with Friction Physics) ── */}
-            <div className="pt-2">
-              <div className="inline-flex p-1 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md gap-1">
+            <div className="pt-2 w-full flex justify-center lg:justify-start">
+              <div className="inline-flex p-1 rounded-2xl bg-white/[0.04] border border-white/10 backdrop-blur-md gap-1 max-w-full overflow-x-auto">
                 {Object.values(pillars).map((p) => {
                   const isActive = activeTab === p.id;
                   return (
@@ -178,7 +178,7 @@ export default function About() {
                       onPointerEnter={() => setActiveTab(p.id)}
                       onFocus={() => setActiveTab(p.id)}
                       onClick={() => setActiveTab(p.id)}
-                      className="relative flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer select-none"
+                      className="relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-medium transition-colors cursor-pointer select-none"
                     >
                       {isActive && (
                         <motion.span
@@ -195,7 +195,7 @@ export default function About() {
                       <span className={`relative z-10 transition-colors duration-200 ${isActive ? 'text-violet-300' : 'text-zinc-400'}`}>
                         {p.icon}
                       </span>
-                      <span className={`relative z-10 hidden sm:inline transition-colors duration-200 ${isActive ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'}`}>
+                      <span className={`relative z-10 transition-colors duration-200 text-[11px] sm:text-sm ${isActive ? 'text-white font-semibold' : 'text-zinc-400 hover:text-white'}`}>
                         {p.title}
                       </span>
                     </button>
@@ -215,21 +215,21 @@ export default function About() {
                   duration: 0.42,
                   ease: [0.16, 1, 0.3, 1], // Heavy viscous friction curve
                 }}
-                className="space-y-4"
+                className="space-y-4 w-full"
               >
-                <p className="text-sm sm:text-base font-medium text-violet-200/90 italic">
+                <p className="text-xs sm:text-base font-medium text-violet-200/90 italic text-center lg:text-left">
                   &ldquo;{pillars[activeTab].tagline}&rdquo;
                 </p>
-                <p className="text-sm sm:text-base text-zinc-400 leading-relaxed font-normal">
+                <p className="text-xs sm:text-base text-zinc-400 leading-relaxed font-normal text-center sm:text-justify lg:text-left">
                   {pillars[activeTab].description}
                 </p>
 
                 {/* Interactive Technical Skill Tags with Cascade Stagger */}
                 <div className="pt-2">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 block mb-2">
+                  <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-zinc-500 block mb-2 text-center lg:text-left">
                     Key Competencies
                   </span>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap justify-center lg:justify-start gap-1.5 sm:gap-2">
                     {pillars[activeTab].skills.map((skill, idx) => (
                       <motion.span
                         key={skill}
@@ -240,7 +240,7 @@ export default function About() {
                           delay: idx * 0.035, // Smooth physical stagger
                           ease: [0.16, 1, 0.3, 1],
                         }}
-                        className="px-3 py-1 rounded-lg text-xs font-mono font-medium text-zinc-300 bg-white/[0.04] border border-white/10 hover:border-violet-400/60 hover:bg-violet-950/40 hover:text-white hover:scale-105 active:scale-95 transition-all cursor-default shadow-sm"
+                        className="px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-lg text-[11px] sm:text-xs font-mono font-medium text-zinc-300 bg-white/[0.04] border border-white/10 hover:border-violet-400/60 hover:bg-violet-950/40 hover:text-white hover:scale-105 active:scale-95 transition-all cursor-default shadow-sm"
                       >
                         {skill}
                       </motion.span>

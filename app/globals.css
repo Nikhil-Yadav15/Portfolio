@@ -541,7 +541,7 @@ html {
   align-items: baseline;
   gap: 0 0.26em;
   margin: 0;
-  font-size: clamp(44px, 7.5vw, 120px);
+  font-size: clamp(32px, 7.5dvw, 120px);
   font-weight: 700;
   line-height: 1.05;
   display: flex;

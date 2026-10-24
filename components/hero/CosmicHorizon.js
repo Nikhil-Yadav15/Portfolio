@@ -26,23 +26,23 @@ import React from 'react';
  * Guaranteed 0% overlap even on the slowest micro-scroll!
  */
 const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0 }) {
-  // ── STATE 1: Black Hole Departure (0.00 -> 0.16) ──
-  const state1Progress = Math.min(Math.max((scrollProgress - 0.01) / 0.15, 0), 1);
+  // ── STATE 1: Black Hole Departure (0.00 -> 0.22) ──
+  const state1Progress = Math.min(Math.max((scrollProgress - 0.01) / 0.20, 0), 1);
   const state1Opacity = 1 - state1Progress;
   const state1Y = state1Progress * 70; // Sinks 70px down
   const state1Scale = 1 - state1Progress * 0.08; // Contracts slightly as it sinks
-  const isState1Visible = scrollProgress < 0.17;
+  const isState1Visible = scrollProgress < 0.23;
 
-  // ── STATE 2: Horizon Dome & Grid Emergence from TOP (0.22 -> 0.58) ──
-  const isState2Visible = scrollProgress > 0.20;
-  const morphT = Math.min(Math.max((scrollProgress - 0.22) / 0.36, 0), 1);
+  // ── STATE 2: Horizon Dome & Grid Emergence from TOP (0.24 -> 0.62) ──
+  const isState2Visible = scrollProgress > 0.22;
+  const morphT = Math.min(Math.max((scrollProgress - 0.24) / 0.38, 0), 1);
   const easeMorph = morphT * morphT * (3 - 2 * morphT); // Smooth cubic ease
 
-  // Curve opacity fades in between 0.22 and 0.40
-  const curveOpacity = Math.min(Math.max((scrollProgress - 0.22) / 0.18, 0), 1);
+  // Curve opacity fades in between 0.24 and 0.46
+  const curveOpacity = Math.min(Math.max((scrollProgress - 0.24) / 0.22, 0), 1);
 
-  // Perspective grid opacity appears between 0.30 and 0.60
-  const gridProgress = Math.min(Math.max((scrollProgress - 0.30) / 0.30, 0), 1);
+  // Perspective grid opacity appears between 0.32 and 0.64
+  const gridProgress = Math.min(Math.max((scrollProgress - 0.32) / 0.32, 0), 1);
   const gridOpacity = gridProgress * 0.85;
 
   return (
@@ -64,7 +64,7 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0 }) 
       >
         {/* Atmospheric Radial Glow behind the black hole */}
         <div
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] sm:w-[1250px] md:w-[1600px] h-[540px] sm:h-[680px] md:h-[800px] pointer-events-none z-[5]"
+          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[650px] sm:w-[1250px] md:w-[1600px] h-[380px] sm:h-[680px] md:h-[800px] pointer-events-none z-[5]"
           style={{
             background:
               'radial-gradient(at 50% 100%, rgba(125, 63, 247, 0.44) 0%, rgba(113, 51, 238, 0.26) 24%, rgba(69, 33, 141, 0.14) 50%, rgba(12, 7, 37, 0.03) 74%, transparent 88%)',
@@ -75,13 +75,13 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0 }) 
 
         {/* Black Hole Video Container with exact dimensions and mask image */}
         <div
-          className="relative w-full max-w-[1700px] h-[400px] sm:h-[500px] md:h-[580px] lg:h-[640px] flex items-end justify-center overflow-hidden pointer-events-none z-10"
+          className="relative w-full max-w-[1700px] h-[280px] xs:h-[340px] sm:h-[500px] md:h-[580px] lg:h-[640px] flex items-end justify-center overflow-hidden pointer-events-none z-10"
           style={{
             maskImage: 'radial-gradient(55% 82% at 50% 100%, rgb(255, 255, 255) 72%, transparent 100%)',
             WebkitMaskImage: 'radial-gradient(55% 82% at 50% 100%, rgb(255, 255, 255) 72%, transparent 100%)',
           }}
         >
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1100px] sm:w-[1450px] md:w-[1800px] lg:w-[2000px] h-[800px] sm:h-[1000px] md:h-[1160px] lg:h-[1280px] pointer-events-none">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[850px] xs:w-[980px] sm:w-[1450px] md:w-[1800px] lg:w-[2000px] h-[560px] xs:h-[680px] sm:h-[1000px] md:h-[1160px] lg:h-[1280px] pointer-events-none">
             <video
               autoPlay
               playsInline
@@ -121,7 +121,7 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollProgress = 0 }) 
         {/* ── 1. The Curve / Horizon Dome with Stacked rounded-[100%] Layers ── */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
           <div
-            className="absolute w-full h-full pointer-events-none"
+            className="absolute w-[280dvw] sm:w-[200dvw] md:w-full h-full left-1/2 -translate-x-1/2 md:left-0 md:translate-x-0 pointer-events-none"
             style={{
               isolation: 'isolate',
               willChange: 'transform, opacity',
