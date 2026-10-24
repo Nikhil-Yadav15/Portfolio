@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   Sparkles,
   Terminal,
@@ -92,13 +92,11 @@ export default function TechStack() {
         onClick={() => {
           setSelectedTech(tech);
         }}
-        className={`group/pill relative flex items-center gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border transition-all duration-200 cursor-pointer ${
-          isMatchCategory ? 'opacity-100 scale-100' : 'opacity-40 scale-95'
-        } ${
-          isSelected
+        className={`group/pill relative flex items-center gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl border transition-all duration-200 cursor-pointer ${isMatchCategory ? 'opacity-100 scale-100' : 'opacity-40 scale-95'
+          } ${isSelected
             ? 'bg-violet-950/80 border-violet-400 shadow-[0_0_16px_rgba(168,85,247,0.4)]'
             : 'bg-white/[0.03] border-white/[0.08] hover:border-violet-500/50 hover:bg-white/[0.07]'
-        }`}
+          }`}
         style={{
           boxShadow: isSelected
             ? `0 0 16px ${tech.color}35, inset 0 0 8px ${tech.color}15`
@@ -134,9 +132,18 @@ export default function TechStack() {
     );
   };
 
+  const titleRef = useRef(null);
+  const { scrollYProgress: techScroll } = useScroll({
+    target: titleRef,
+    offset: ['start 92%', 'center 50%'],
+  });
+  const techUnderlineDraw = useTransform(techScroll, [0.15, 0.90], [0, 1]);
+  const techStrokeDasharray = useTransform(techUnderlineDraw, (v) => `${v} 1`);
+  const techUnderlineOpacity = useTransform(techScroll, [0.10, 0.25], [0, 1]);
+
   return (
     <section className="relative w-full pt-10 sm:pt-14 pb-6 sm:pb-8 px-4 sm:px-6 lg:px-12 bg-[#060112] text-white overflow-hidden select-none">
-      
+
       {/* ── Linear / Vercel Blueprint Ambient Grid ── */}
       <div className="pointer-events-none absolute inset-0 z-0">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff08_1px,transparent_1px),linear-gradient(to_bottom,#ffffff08_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_35%,#000_65%,transparent_100%)] opacity-40" />
@@ -145,14 +152,49 @@ export default function TechStack() {
       </div>
 
       <div className="relative z-10 max-w-6xl w-full mx-auto">
-        
-        {/* ── Section Title: Tech Stack (Centered matching Featured Work) ── */}
-        <div className="relative z-20 text-center select-none mb-4 sm:mb-5">
-          <div className="w-full max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-violet-500/35 to-transparent mb-3" />
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight font-heading">
-            Tech Stack
+
+        {/* ── Section Title: The Technical Arsenal (Centered matching Featured Work) ── */}
+        <div ref={titleRef} className="relative z-20 text-center select-none mb-8 sm:mb-10 lg:mb-12 pb-1 sm:pb-2">
+          <div className="w-full max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-violet-500/35 to-transparent mb-3 sm:mb-4" />
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-white leading-tight font-heading">
+            The Technical{' '}
+            <span className="relative inline-block">
+              <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-fuchsia-200 to-indigo-300">
+                Arsenal
+              </span>
+              {/* Organic Hand-Drawn SVG Underline beneath "Arsenal" */}
+              <span className="absolute left-0 -bottom-2 sm:-bottom-2.5 w-full block pointer-events-none">
+                <svg
+                  viewBox="0 0 400 22"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  className="w-full h-3 sm:h-3.5 md:h-4 overflow-visible"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="tech-stack-underline-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#a855f7" />
+                      <stop offset="50%" stopColor="#c084fc" />
+                      <stop offset="100%" stopColor="#818cf8" />
+                    </linearGradient>
+                  </defs>
+                  <motion.path
+                    d="M4 14c40-10 70 6 112 2s64-12 104-6 62 10 96 4 52-8 80-4"
+                    stroke="url(#tech-stack-underline-grad)"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    pathLength={1}
+                    strokeDashoffset={0}
+                    style={{
+                      strokeDasharray: techStrokeDasharray,
+                      opacity: techUnderlineOpacity,
+                      filter: 'drop-shadow(0 0 8px rgba(168, 85, 247, 0.75))',
+                    }}
+                  />
+                </svg>
+              </span>
+            </span>
           </h2>
-          <div className="w-16 h-1 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 mx-auto mt-2.5 shadow-[0_0_12px_rgba(139,92,246,0.5)]" />
         </div>
 
         {/* ── Category Filter Dock ── */}
@@ -166,11 +208,10 @@ export default function TechStack() {
                 key={cat.id}
                 onMouseEnter={() => setActiveCategory(cat.id)}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-mono transition-all duration-200 cursor-pointer min-h-[34px] sm:min-h-[36px] ${
-                  isActive
+                className={`relative flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-mono transition-all duration-200 cursor-pointer min-h-[34px] sm:min-h-[36px] ${isActive
                     ? 'text-white font-semibold shadow-[0_0_14px_rgba(147,51,234,0.4)]'
                     : 'text-zinc-400 hover:text-white bg-white/[0.03] border border-white/[0.08] hover:border-violet-500/30'
-                }`}
+                  }`}
               >
                 {isActive && (
                   <motion.div
@@ -341,7 +382,7 @@ export default function TechStack() {
             LIVE PROOF-OF-WORK & PROJECT LINKAGE HUD (Hidden on Mobile)
             ═════════════════════════════════════════════════════════════ */}
         <div className="hidden md:block relative rounded-2xl p-4 sm:p-5 bg-[#0e0824]/90 backdrop-blur-2xl border border-violet-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden transition-all duration-300">
-          
+
           {/* Subtle Ambient HUD Glow in Selected Brand Color */}
           <div
             className="pointer-events-none absolute -right-16 -bottom-16 w-72 h-72 rounded-full blur-[100px] transition-all duration-500 opacity-20"
@@ -349,7 +390,7 @@ export default function TechStack() {
           />
 
           <div className="relative z-10 flex flex-col md:flex-row items-center md:items-center justify-between gap-5 text-center sm:text-left">
-            
+
             {/* Left: Tech Badge & Description */}
             <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
               <div
@@ -428,3 +469,4 @@ export default function TechStack() {
     </section>
   );
 }
+

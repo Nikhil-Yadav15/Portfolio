@@ -38,6 +38,25 @@ export default function HorizontalFeaturedWork() {
   // Mathematically exact horizontal translation based on measured pixel scrollDistance
   const x = useTransform(scrollYProgress, [0, 1], [0, -scrollDistance]);
 
+  // Desktop dock scroll progress: as container enters and locks to top of screen
+  const { scrollYProgress: dockProgress } = useScroll({
+    target: containerRef,
+    offset: ['start 85%', 'start start'],
+  });
+  const desktopUnderlineDraw = useTransform(dockProgress, [0.35, 0.95], [0, 1]);
+  const desktopStrokeDasharray = useTransform(desktopUnderlineDraw, (v) => `${v} 1`);
+  const desktopUnderlineOpacity = useTransform(dockProgress, [0.25, 0.40], [0, 1]);
+
+  // Mobile scroll progress: tied to mobile title scrolling into view
+  const mobileTitleRef = useRef(null);
+  const { scrollYProgress: mobileScroll } = useScroll({
+    target: mobileTitleRef,
+    offset: ['start 92%', 'center 50%'],
+  });
+  const mobileUnderlineDraw = useTransform(mobileScroll, [0.15, 0.90], [0, 1]);
+  const mobileStrokeDasharray = useTransform(mobileUnderlineDraw, (v) => `${v} 1`);
+  const mobileUnderlineOpacity = useTransform(mobileScroll, [0.10, 0.25], [0, 1]);
+
   return (
     <div className="relative w-full bg-[#060112] text-white">
 
@@ -52,7 +71,7 @@ export default function HorizontalFeaturedWork() {
         className="hidden lg:block relative w-full h-[320dvh]"
       >
         <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col justify-between pt-14 xl:pt-16 pb-4 xl:pb-6 px-6 xl:px-12 select-none bg-[#060112]">
-          
+
           {/* Ambient Cosmic Lighting */}
           <div className="pointer-events-none absolute inset-0 z-0">
             <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[600px] h-[600px] bg-violet-600/10 rounded-full blur-[140px]" />
@@ -61,17 +80,52 @@ export default function HorizontalFeaturedWork() {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_30%,rgba(255,255,255,0.06)_1px,transparent_1px),radial-gradient(circle_at_80%_70%,rgba(168,85,247,0.08)_1px,transparent_1px)] bg-[size:48px_48px] opacity-40 pointer-events-none" />
           </div>
 
-          {/* ── Section Title: Featured Work (Anchored & clearing navbar perfectly) ── */}
-          <div className="relative z-20 text-center select-none">
-            <div className="w-full max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-violet-500/35 to-transparent mb-3" />
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight font-heading">
-              Featured Work
+          {/* ── Section Title: Welcome to my recent works (Anchored & clearing navbar perfectly) ── */}
+          <div className="relative z-20 text-center select-none mb-6 sm:mb-8 xl:mb-10">
+            <div className="w-full max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-violet-500/35 to-transparent mb-3 sm:mb-4" />
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-white leading-tight font-heading">
+              Welcome to my{' '}
+              <span className="relative inline-block">
+                <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-fuchsia-200 to-indigo-300">
+                  recent works
+                </span>
+                {/* Organic Hand-Drawn SVG Underline beneath recent works */}
+                <span className="absolute left-0 -bottom-2 sm:-bottom-2.5 w-full block pointer-events-none">
+                  <svg
+                    viewBox="0 0 400 22"
+                    fill="none"
+                    preserveAspectRatio="none"
+                    className="w-full h-3 sm:h-3.5 md:h-4 overflow-visible"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="featured-underline-grad-desktop" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stopColor="#a855f7" />
+                        <stop offset="50%" stopColor="#c084fc" />
+                        <stop offset="100%" stopColor="#818cf8" />
+                      </linearGradient>
+                    </defs>
+                    <motion.path
+                      d="M4 14c40-10 70 6 112 2s64-12 104-6 62 10 96 4 52-8 80-4"
+                      stroke="url(#featured-underline-grad-desktop)"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                      pathLength={1}
+                      strokeDashoffset={0}
+                      style={{
+                        strokeDasharray: desktopStrokeDasharray,
+                        opacity: desktopUnderlineOpacity,
+                        filter: 'drop-shadow(0 0 8px rgba(168, 85, 247, 0.75))',
+                      }}
+                    />
+                  </svg>
+                </span>
+              </span>
             </h2>
-            <div className="w-16 h-1 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 mx-auto mt-2.5 shadow-[0_0_12px_rgba(139,92,246,0.5)]" />
           </div>
 
           {/* ── Main Horizontal Track (Centered, Near-Square Cards with Wide Gap) ── */}
-          <div className="relative z-10 w-full flex-1 flex items-center my-auto overflow-visible">
+          <div className="relative z-10 w-full flex-1 flex items-center my-auto overflow-visible pt-4 xl:pt-8">
             <motion.div
               ref={trackRef}
               style={{ x }}
@@ -87,7 +141,7 @@ export default function HorizontalFeaturedWork() {
                     className="w-[88dvw] max-w-[1280px] shrink-0"
                   >
                     <div className="grid grid-cols-12 gap-8 xl:gap-14 items-center">
-                      
+
                       {/* Left: Glassmorphic Project Card Shell (+10% wider, same vertical length) */}
                       <div className="col-span-7 flex justify-end">
                         <div
@@ -103,9 +157,8 @@ export default function HorizontalFeaturedWork() {
                               alt={card.title}
                               fill
                               sizes="(max-width: 1200px) 60dvw, 680px"
-                              className={`object-cover object-top transition-opacity duration-500 ${
-                                isHovered && card.hoverGifUrl ? 'opacity-0' : 'opacity-100'
-                              }`}
+                              className={`object-cover object-top transition-opacity duration-500 ${isHovered && card.hoverGifUrl ? 'opacity-0' : 'opacity-100'
+                                }`}
                               priority={index === 0}
                             />
 
@@ -117,9 +170,8 @@ export default function HorizontalFeaturedWork() {
                                 fill
                                 unoptimized
                                 sizes="(max-width: 1200px) 60dvw, 680px"
-                                className={`object-cover object-top transition-opacity duration-500 ${
-                                  isHovered ? 'opacity-100' : 'opacity-0'
-                                }`}
+                                className={`object-cover object-top transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'
+                                  }`}
                               />
                             )}
 
@@ -135,7 +187,7 @@ export default function HorizontalFeaturedWork() {
                             <h3 className="text-xl xl:text-2xl font-bold text-white group-hover:text-violet-200 transition-colors font-heading">
                               {card.title}
                             </h3>
-                            
+
                             <p className="text-xs sm:text-sm font-medium text-[#c4b5fd] mt-0.5 mb-2 font-mono">
                               {card.description}
                             </p>
@@ -223,11 +275,46 @@ export default function HorizontalFeaturedWork() {
       <div className="block lg:hidden w-full min-h-[100dvh] pt-16 pb-20 px-4 sm:px-6 bg-[#060112] text-white">
 
         {/* Mobile Section Title */}
-        <div className="text-center mb-10 space-y-2.5">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-heading">
-            Featured Work
+        <div ref={mobileTitleRef} className="text-center mb-10">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white font-heading leading-snug">
+            Welcome to my{' '}
+            <span className="relative inline-block">
+              <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-fuchsia-200 to-indigo-300">
+                recent works
+              </span>
+              {/* Hand-Drawn SVG Underline beneath recent works (Mobile) */}
+              <span className="absolute left-0 -bottom-2 sm:-bottom-2.5 w-full block pointer-events-none">
+                <svg
+                  viewBox="0 0 400 22"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  className="w-full h-2.5 sm:h-3 overflow-visible"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="featured-underline-grad-mobile" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stopColor="#a855f7" />
+                      <stop offset="50%" stopColor="#c084fc" />
+                      <stop offset="100%" stopColor="#818cf8" />
+                    </linearGradient>
+                  </defs>
+                  <motion.path
+                    d="M4 14c40-10 70 6 112 2s64-12 104-6 62 10 96 4 52-8 80-4"
+                    stroke="url(#featured-underline-grad-mobile)"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    pathLength={1}
+                    strokeDashoffset={0}
+                    style={{
+                      strokeDasharray: mobileStrokeDasharray,
+                      opacity: mobileUnderlineOpacity,
+                      filter: 'drop-shadow(0 0 8px rgba(168, 85, 247, 0.75))',
+                    }}
+                  />
+                </svg>
+              </span>
+            </span>
           </h2>
-          <div className="w-12 h-1 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 mx-auto shadow-[0_0_10px_rgba(139,92,246,0.5)]" />
         </div>
 
         {/* Vertical Stack of Near-Square Cards (+10% size) */}
@@ -262,9 +349,8 @@ export default function HorizontalFeaturedWork() {
                     alt={card.title}
                     fill
                     sizes="(max-width: 768px) 90dvw, 500px"
-                    className={`object-cover object-top transition-opacity duration-300 ${
-                      activeMobileGif === index && card.hoverGifUrl ? 'opacity-0' : 'opacity-100'
-                    }`}
+                    className={`object-cover object-top transition-opacity duration-300 ${activeMobileGif === index && card.hoverGifUrl ? 'opacity-0' : 'opacity-100'
+                      }`}
                   />
 
                   {card.hoverGifUrl && (
@@ -274,9 +360,8 @@ export default function HorizontalFeaturedWork() {
                       fill
                       unoptimized
                       sizes="(max-width: 768px) 90dvw, 500px"
-                      className={`object-cover object-top transition-opacity duration-300 ${
-                        activeMobileGif === index ? 'opacity-100' : 'opacity-0'
-                      }`}
+                      className={`object-cover object-top transition-opacity duration-300 ${activeMobileGif === index ? 'opacity-100' : 'opacity-0'
+                        }`}
                     />
                   )}
 

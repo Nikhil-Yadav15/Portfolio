@@ -180,7 +180,7 @@ function ContactLinksBeat({ progress, onEmailClick, onResumeClick }) {
       style={{ opacity, y, scale, filter, pointerEvents }}
     >
       <div className="w-full max-w-4xl mx-auto flex flex-col items-center space-y-6 sm:space-y-8">
-        
+
         {/* Minimalist Contact Pill */}
         <div className="inline-flex items-center">
           <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-mono uppercase tracking-[0.2em] text-violet-300 bg-white/[0.04] border border-white/[0.08] shadow-sm">
@@ -284,7 +284,7 @@ export default function ContactSection() {
 
   return (
     <section className="relative w-full bg-[#060112] text-white select-none">
-      
+
       {/* ═════════════════════════════════════════════════════════════
           1. OUTRO STAGE: 2-BEAT SEQUENTIAL SCROLL WITH WEIGHTED FRICTION
           - Runway: 240dvh gives authentic kinetic resistance and scroll weight
@@ -294,7 +294,7 @@ export default function ContactSection() {
           ═════════════════════════════════════════════════════════════ */}
       <div ref={outroTrackRef} className="relative w-full h-[320dvh] md:h-[240dvh] z-10">
         <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex items-center justify-center bg-[#060112]">
-          
+
           {/* Subtle Ambient Cosmic Glows matching website identity */}
           <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
             <div className="w-[680px] h-[400px] bg-violet-600/15 rounded-full blur-[160px]" />

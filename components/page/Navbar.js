@@ -36,7 +36,7 @@ export default function DarkNavbar({
     () => [
       { id: 'about', label: 'About', action: () => setToNavigate('about') },
       { id: 'projects', label: 'Portfolio', action: () => setToNavigate('projects') },
-      { id: 'tech', label: 'Tech Stack', action: () => setToNavigate('tech') },
+      { id: 'tech', label: 'Tech Arsenal', action: () => setToNavigate('tech') },
       { id: 'contact', label: 'Contact', action: () => setToNavigate('contact') },
     ],
     [setToNavigate]
