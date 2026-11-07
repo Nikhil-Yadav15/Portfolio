@@ -33,8 +33,32 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL('https://nikhilyadav.dev'),
   title: "Nikhil Yadav — Full-Stack & Multi-Agent AI Engineer",
-  description: "Portfolio of Nikhil Yadav — Architecting Scalable UX, Code & AI.",
+  description: "Portfolio of Nikhil Yadav — building full-stack web apps, multi-agent AI systems, and computer vision tools. Open for internships and collaborations.",
+  keywords: ["full-stack developer", "AI engineer", "LangGraph", "Next.js", "multi-agent", "React", "portfolio", "Nikhil Yadav"],
+  authors: [{ name: "Nikhil Yadav", url: "https://nikhilyadav.dev" }],
+  openGraph: {
+    type: "website",
+    url: "https://nikhilyadav.dev",
+    title: "Nikhil Yadav — Full-Stack & Multi-Agent AI Engineer",
+    description: "Building full-stack web apps, multi-agent AI systems, and computer vision tools. Prayagraj, India.",
+    siteName: "Nikhil Yadav Portfolio",
+    images: [
+      {
+        url: "/coder.webp",
+        width: 1200,
+        height: 630,
+        alt: "Nikhil Yadav — Full-Stack & Multi-Agent AI Engineer",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Nikhil Yadav — Full-Stack & Multi-Agent AI Engineer",
+    description: "Building full-stack web apps, multi-agent AI systems, and computer vision tools.",
+    images: ["/coder.webp"],
+  },
 };
 
 export default function RootLayout({ children }) {

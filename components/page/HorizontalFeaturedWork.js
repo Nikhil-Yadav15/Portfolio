@@ -253,7 +253,7 @@ export default function HorizontalFeaturedWork() {
                         {/* Accent Bar */}
                         <div className="w-14 h-[2.5px] rounded-full bg-gradient-to-r from-[#9333ea] to-[#6366f1] shadow-[0_0_10px_rgba(147,51,234,0.5)]" />
 
-                        <p className="text-xs xl:text-sm text-[#94a3b8] leading-relaxed max-w-sm">
+                        <p className="text-xs xl:text-sm text-slate-300 leading-relaxed max-w-sm">
                           {item.description}
                         </p>
                       </div>

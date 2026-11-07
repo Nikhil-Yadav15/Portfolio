@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Mail, ArrowUpRight, FileText, Sparkles } from 'lucide-react';
+import { Mail, ArrowUpRight, FileText, Sparkles, X, Send, CheckCircle2, AlertCircle } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { useNav } from '@/components/contexts/NavigationContext';
 import { PORTFOLIO } from '@/data/portfolio';
@@ -258,6 +258,10 @@ function ContactLinksBeat({ progress, onEmailClick, onResumeClick }) {
 }
 
 export default function ContactSection() {
+  const [showModal, setShowModal] = useState(false);
+  const [formState, setFormState] = useState({ name: '', email: '', subject: '', message: '' });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitResult, setSubmitResult] = useState(null); // 'success' | 'error' | null
   const { setToNavigate } = useNav();
   const outroTrackRef = useRef(null);
 
@@ -268,9 +272,7 @@ export default function ContactSection() {
     offset: ['start start', 'end end'],
   });
 
-  const onEmailClick = () => {
-    window.location.href = `mailto:${PORTFOLIO.personal.email}`;
-  };
+  const handleEmailClick = () => setShowModal(true);
 
   const onResumeClick = () => {
     window.open(PORTFOLIO.personal.resumeUrl, '_blank');
@@ -312,7 +314,7 @@ export default function ContactSection() {
             {/* Direct Links Beat: Action Pills & Contact */}
             <ContactLinksBeat
               progress={scrollYProgress}
-              onEmailClick={onEmailClick}
+              onEmailClick={handleEmailClick}
               onResumeClick={onResumeClick}
             />
           </div>
@@ -374,6 +376,121 @@ export default function ContactSection() {
         </div>
       </footer>
 
+      {/* ── Quick Contact Modal ── */}
+      {showModal && (
+        <div className="fixed inset-0 z-[200] flex items-center justify-center p-4" onClick={() => setShowModal(false)}>
+          <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+          <div
+            className="relative z-10 w-full max-w-md bg-[#0c0916] border border-violet-500/30 rounded-2xl shadow-[0_0_60px_rgba(139,92,246,0.25)] p-6 sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close */}
+            <button
+              onClick={() => { setShowModal(false); setSubmitResult(null); }}
+              className="absolute top-4 right-4 text-zinc-400 hover:text-white transition-colors"
+              aria-label="Close"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {submitResult === 'success' ? (
+              <div className="flex flex-col items-center gap-4 py-6 text-center">
+                <CheckCircle2 className="w-12 h-12 text-emerald-400" />
+                <h3 className="text-xl font-bold text-white font-heading">Message Sent!</h3>
+                <p className="text-zinc-400 text-sm">Thanks for reaching out. I&apos;ll get back to you soon.</p>
+                <button onClick={() => { setShowModal(false); setSubmitResult(null); }} className="mt-2 px-6 py-2 rounded-full bg-violet-600 hover:bg-violet-500 text-white text-sm font-medium transition-colors">Done</button>
+              </div>
+            ) : (
+              <>
+                <h3 className="text-xl font-bold text-white mb-1 font-heading">Send a Message</h3>
+                <p className="text-zinc-400 text-sm mb-6">I read every message and reply within 48 hours.</p>
+
+                <form
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    setSubmitting(true);
+                    setSubmitResult(null);
+                    try {
+                      const res = await fetch('/api/contact', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formState),
+                      });
+                      if (res.ok) {
+                        setSubmitResult('success');
+                        setFormState({ name: '', email: '', subject: '', message: '' });
+                      } else {
+                        setSubmitResult('error');
+                      }
+                    } catch {
+                      setSubmitResult('error');
+                    } finally {
+                      setSubmitting(false);
+                    }
+                  }}
+                  className="space-y-4"
+                >
+                  <div className="grid grid-cols-2 gap-3">
+                    <input
+                      type="text"
+                      placeholder="Your name"
+                      required
+                      minLength={2}
+                      value={formState.name}
+                      onChange={(e) => setFormState(s => ({ ...s, name: e.target.value }))}
+                      className="col-span-1 w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500/60 transition-colors"
+                    />
+                    <input
+                      type="email"
+                      placeholder="Your email"
+                      required
+                      value={formState.email}
+                      onChange={(e) => setFormState(s => ({ ...s, email: e.target.value }))}
+                      className="col-span-1 w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500/60 transition-colors"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    placeholder="Subject"
+                    required
+                    minLength={3}
+                    value={formState.subject}
+                    onChange={(e) => setFormState(s => ({ ...s, subject: e.target.value }))}
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500/60 transition-colors"
+                  />
+                  <textarea
+                    placeholder="Your message..."
+                    required
+                    minLength={10}
+                    rows={4}
+                    value={formState.message}
+                    onChange={(e) => setFormState(s => ({ ...s, message: e.target.value }))}
+                    className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/10 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-violet-500/60 transition-colors resize-none"
+                  />
+                  {submitResult === 'error' && (
+                    <div className="flex items-center gap-2 text-red-400 text-sm">
+                      <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                      <span>Something went wrong. Try emailing directly.</span>
+                    </div>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold text-sm transition-colors"
+                  >
+                    {submitting ? (
+                      <span className="inline-block w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                    ) : (
+                      <Send className="w-4 h-4" />
+                    )}
+                    {submitting ? 'Sending…' : 'Send Message'}
+                  </button>
+                </form>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </section>
   );
 }

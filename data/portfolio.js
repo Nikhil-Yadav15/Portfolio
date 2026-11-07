@@ -59,7 +59,7 @@ export const PORTFOLIO = {
       ctaText: "Visit Live Site",
       tech: ["React", "Vite", "LangChain", "LangGraph", "Google Gemini", "Mermaid", "Markdown", "PPT APIs"],
       short: "Slack-style workspace where CEO/CTO/CMO/CFO agents co-create pitches, plans, and exportable packs.",
-      overview: "AI agents with distinct roles coordinate via LangGraph + ReAct to plan strategy, tech, marketing, and finance. Includes an export system that auto-generates ZIP packs with business plans, slides, logos, and tech specs.",
+      overview: "Built a multi-agent ReAct orchestration system using LangGraph. Autonomous CEO, CTO, CMO, and CFO agents collaborate in parallel to produce a complete startup pack. The export pipeline auto-generates structured ZIP archives with business plans, architecture diagrams, slides, and financial models — compressing 10+ hours of planning into minutes.",
     },
     {
       id: "storagecube",
@@ -74,7 +74,7 @@ export const PORTFOLIO = {
       ctaText: "Visit Live Site",
       tech: ["Next.js", "Tailwind CSS", "MongoDB", "Cloudinary", "Stripe", "JWT", "Nodemailer"],
       short: "Secure cloud storage with OTP auth, media previews, usage analytics, and paid plans.",
-      overview: "Implements OTP-based authentication, file upload/share/rename, usage tracking, and responsive UI. Stripe integration for plan upgrades with webhooks; polished UX with Lucide React components.",
+      overview: "Production SaaS with OTP email authentication, file upload/share/rename, real-time usage analytics, and a Stripe billing integration with webhook event handling. Cloudinary delivers media previews with on-the-fly transformation, while JWT sessions enforce per-user storage quotas across paid plans.",
     },
     {
       id: "bridgeball",
@@ -118,7 +118,7 @@ export const PORTFOLIO = {
       ctaText: "View Repository",
       tech: ["Python", "TensorFlow", "Keras", "OpenCV"],
       short: "CNN-based CAPTCHA recognizer built for Turing’s Playground; ranked 1st among first-years.",
-      overview: "Image preprocessing pipelines and a tailored CNN to decode distorted alphanumeric characters. Achieved 96% recognition accuracy in event benchmarks.",
+      overview: "Designed a CNN trained on distorted alphanumeric CAPTCHA images using custom OpenCV preprocessing pipelines for noise removal, skew correction, and character segmentation. Ranked 1st among first-year participants in Turing's Playground event with 96% recognition accuracy on the benchmark test set.",
     },
     {
       id: "skysprint",
@@ -494,7 +494,7 @@ export const PORTFOLIO = {
       title: 'Systems & Architecture',
       tagline: 'Designing resilient distributed backends, clean state machines, and low-latency APIs.',
       description:
-        'With a foundation in engineering and systems thinking, I build software that scales reliably under pressure. I architect modular codebases with strict type safety, event-driven pipelines, and relational & vector data storage that power modern, dependable web apps.',
+        'I build software designed to run reliably under load. My focus is modular codebases with strict type safety, event-driven pipelines, and relational or vector data layers that back modern web apps.',
       skills: ['Next.js 15', 'TypeScript', 'Node.js', 'PostgreSQL', 'Docker', 'Redis', 'REST & GraphQL'],
     },
     ai: {
@@ -502,7 +502,7 @@ export const PORTFOLIO = {
       title: 'AI & Intelligence',
       tagline: 'Bridging deep learning models, neural pipelines, and real-time inference into user applications.',
       description:
-        'From developing computer vision and NLP models to orchestrating agentic LLM workflows, I integrate machine intelligence seamlessly into digital products. I specialize in latency-optimized inference, automated pipeline telemetry, and practical AI tooling.',
+        'From training computer vision and NLP models to orchestrating agentic LLM workflows, I connect machine intelligence directly into production apps. I focus on low-latency inference, pipeline telemetry, and reliable developer tooling.',
       skills: ['PyTorch', 'Transformers', 'FastAPI', 'LangChain', 'Scikit-Learn', 'Pandas', 'Vector Search'],
     },
     craft: {
@@ -510,7 +510,7 @@ export const PORTFOLIO = {
       title: 'Precision & UX Craft',
       tagline: 'Obsessed with fluid 60fps physics, micro-interactions, and accessibility.',
       description:
-        'Technical depth meets meticulous visual polish. I craft experiences that feel responsive and alive with silky spring animations, WebGL canvas effects, and zero-compromise Core Web Vitals. Every click, scroll, and micro-transition is tuned with intentional weight.',
+        'Focused on 60fps physics, micro-interactions, and accessible interfaces. Technical depth pairs with clear visual hierarchy. I build responsive UI with physics-based springs, clean WebGL shaders, and high Core Web Vitals. Every click, scroll, and transition responds with tactile weight.',
       skills: ['Framer Motion', 'WebGL / Three.js', 'TailwindCSS', 'Design Systems', 'A11y (WCAG)', 'Performance'],
     },
   },

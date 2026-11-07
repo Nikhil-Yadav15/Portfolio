@@ -38,6 +38,22 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
   // 1. Initial Font / Readiness Check
   useEffect(() => {
     let active = true;
+
+    // ── Session-once logic: skip full animation on return visits ──
+    const hasVisited = typeof sessionStorage !== 'undefined' && sessionStorage.getItem('portfolio_visited');
+
+    if (hasVisited) {
+      // Skip instantly on return visits in the same session
+      setPhase('done');
+      if (onLoadingComplete) onLoadingComplete();
+      return () => { active = false; };
+    }
+
+    // Mark session as visited so the next reload skips the loader
+    if (typeof sessionStorage !== 'undefined') {
+      sessionStorage.setItem('portfolio_visited', '1');
+    }
+
     const startDraw = () => {
       if (active) setPhase((p) => (p === 'wait' ? 'draw' : p));
     };
@@ -60,7 +76,7 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
       active = false;
       clearTimeout(timer);
     };
-  }, []);
+  }, [onLoadingComplete]);
 
   // 2. Measure exact bounding box of the word to dynamically position the target dot & center group
   useLayoutEffect(() => {

@@ -106,7 +106,7 @@ export default function HeroSection() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[320dvh] md:h-[220dvh] select-none bg-[#030007]"
+      className="relative w-full h-[180dvh] md:h-[220dvh] select-none bg-[#030007]"
     >
       {/* ═══ Sticky Viewport (100dvh) — holds both states with seamless transition ═══ */}
       <div className="sticky top-0 w-full h-[100dvh] overflow-hidden bg-[#030007]">
@@ -151,8 +151,8 @@ export default function HeroSection() {
             }}
             className="text-[2.1rem] xs:text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-black tracking-tight text-white leading-[1.12] sm:leading-[1.08] max-w-4xl drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)] font-heading"
           >
-            Building the things<br />
-            I <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-fuchsia-200 to-indigo-300">wish existed.</span>
+            Nikhil Yadav<br />
+            <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-fuchsia-200 to-indigo-300">builds things.</span>
           </motion.h1>
 
           {/* Subtitle / Focus domains */}
@@ -161,25 +161,25 @@ export default function HeroSection() {
             className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 mt-4 sm:mt-6 text-[11px] sm:text-sm font-sans"
           >
             <span className="inline-flex items-center px-2.5 sm:px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300 font-medium tracking-wide shadow-sm">
-              Full Stack Developer
+              Full-Stack Web
             </span>
             <span className="inline-flex items-center px-2.5 sm:px-3.5 py-1 rounded-full bg-violet-500/[0.08] border border-violet-400/25 text-violet-300 font-semibold tracking-wide shadow-sm">
-              ML Enthusiast
+              Multi-Agent AI
             </span>
             <span className="inline-flex items-center px-2.5 sm:px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300 font-medium tracking-wide shadow-sm">
-              AI Engineer
+              Computer Vision
             </span>
           </motion.div>
 
-          {/* Scroll cue: "SCROLL TO CONNECT" with downward chevron */}
+          {/* Scroll cue: "EXPLORE MY WORK" with downward chevron */}
           <motion.button
             style={{ opacity: hintOpacity, y: hintY }}
             onClick={scrollToConnect}
             className="mt-5 sm:mt-7 flex flex-col items-center gap-1.5 cursor-pointer group focus:outline-none transition-transform hover:scale-105"
-            aria-label="Scroll to connect"
+            aria-label="EXPLORE MY WORK"
           >
             <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#7E7896] group-hover:text-white transition-colors font-mono font-medium">
-              SCROLL TO CONNECT
+              EXPLORE MY WORK
             </span>
             <motion.div
               animate={{ y: [0, 6, 0] }}
@@ -233,8 +233,8 @@ export default function HeroSection() {
             className="text-zinc-400 text-xs sm:text-base md:text-lg max-w-[560px] mx-auto leading-relaxed mt-3 sm:mt-4 px-2"
           >
             Open for <span className="text-white font-medium underline decoration-violet-500/40 decoration-2 underline-offset-4">internships</span>,{' '}
-            <span className="text-violet-300 font-medium">cool projects</span>, and{' '}
-            <span className="text-white font-medium">great conversations</span>. Drop a message and let&apos;s make it happen.
+            <span className="text-violet-300 font-medium">freelance projects</span>, and{' '}
+            <span className="text-white font-medium">ambitious ideas</span>. If you&apos;re building something interesting, reach out.
           </motion.p>
 
           {/* CTA Button: "Connect Now" with animated shimmer beam */}
