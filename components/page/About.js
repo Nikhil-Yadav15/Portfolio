@@ -92,13 +92,13 @@ export default function About() {
 
       <div className="relative z-10 max-w-6xl w-full mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start lg:items-center">
-          {/* Left Column: Unobstructed Artwork Frame + Quiet Caption */}
+          {/* Left Column: Unobstructed Artwork Frame + Quiet Caption (aligned to one spine) */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex flex-col items-center lg:items-stretch [perspective:1200px]"
+            className="lg:col-span-5 flex flex-col items-start lg:items-stretch [perspective:1200px]"
           >
             <motion.div
               ref={tiltCardRef}
@@ -109,7 +109,7 @@ export default function About() {
                   ? undefined
                   : { rotateX, rotateY, transformStyle: 'preserve-3d' }
               }
-              className="relative group w-full max-w-xs sm:max-w-sm lg:max-w-md aspect-[4/5] rounded-2xl overflow-hidden bg-[#0b0817] border border-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.75)]"
+              className="relative group w-full max-w-[300px] sm:max-w-sm lg:max-w-md aspect-[4/5] rounded-2xl overflow-hidden bg-[#0b0817] ring-1 ring-inset ring-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.75)]"
             >
               {!prefersReducedMotion && (
                 <motion.div
@@ -129,7 +129,7 @@ export default function About() {
             </motion.div>
 
             {/* Clean caption underneath the image instead of overlapping pills */}
-            <div className="w-full max-w-xs sm:max-w-sm lg:max-w-md flex items-center justify-between pt-3.5 text-xs font-mono text-zinc-400">
+            <div className="w-full max-w-[300px] sm:max-w-sm lg:max-w-md flex items-center justify-between pt-3.5 text-xs font-mono text-zinc-400">
               <span className="text-zinc-200">{PORTFOLIO.personal.name}</span>
               <span>{PORTFOLIO.personal.location}</span>
             </div>
@@ -176,7 +176,7 @@ export default function About() {
               <div
                 role="tablist"
                 aria-label="Engineering focus areas"
-                className="no-scrollbar flex flex-nowrap gap-6 sm:gap-8 border-b border-white/10 overflow-x-auto"
+                className="no-scrollbar flex flex-nowrap gap-6 sm:gap-8 border-b border-white/10 overflow-x-auto [mask-image:linear-gradient(to_right,black_88%,transparent)] sm:[mask-image:none]"
               >
                 {TAB_ORDER.map((id, idx) => {
                   const p = PORTFOLIO.aboutPillars[id];

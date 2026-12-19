@@ -102,7 +102,7 @@ export default function HeroSection() {
             ═════════════════════════════════════════════════════════ */}
         <div
           style={{ pointerEvents: phase === 'hero' ? 'auto' : 'none' }}
-          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 -translate-y-12 sm:-translate-y-14 md:translate-y-0 md:justify-start md:pt-24 lg:pt-26"
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 -translate-y-8 sm:-translate-y-12 md:translate-y-0 md:justify-start md:pt-24 lg:pt-26"
         >
           <motion.p
             style={{ opacity: subOpacity, y: subY }}
@@ -180,7 +180,7 @@ export default function HeroSection() {
             ═════════════════════════════════════════════════════════ */}
         <div
           style={{ pointerEvents: phase === 'connect' ? 'auto' : 'none' }}
-          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 max-w-2xl mx-auto -translate-y-12 sm:-translate-y-16 md:-translate-y-20"
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-6 max-w-2xl mx-auto -translate-y-8 sm:-translate-y-14 md:-translate-y-20"
         >
           {/* Plain tracked metadata — no glowing pill box */}
           <motion.p
