@@ -1,11 +1,12 @@
 import React from 'react';
 import { PORTFOLIO } from './portfolio';
 
-// Automatically maps clean PORTFOLIO.projects schema with full backwards compatibility
 export const RecentProjects = PORTFOLIO.projects.map((proj) => ({
+  id: proj.id,
   title: proj.categoryTitle,
   description: proj.categoryDesc,
   card: {
+    id: proj.id,
     title: proj.title,
     description: proj.tagline,
     src: proj.image,
@@ -16,6 +17,7 @@ export const RecentProjects = PORTFOLIO.projects.map((proj) => ({
     githubLink: proj.githubUrl,
     tech: proj.tech,
     short: proj.short,
+    overview: proj.overview,
     content: () => (
       <div>
         <p>{proj.overview}</p>

@@ -5,332 +5,294 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import WarpStarfield from '@/components/hero/WarpStarfield';
 import CosmicHorizon from '@/components/hero/CosmicHorizon';
 import { useNav } from '@/components/contexts/NavigationContext';
-import { ChevronDown, Mail, ArrowUpRight, MapPin } from 'lucide-react';
+import { ChevronDown, Mail, ArrowUpRight, MapPin, ArrowDownRight } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { PORTFOLIO } from '@/data/portfolio';
 
 export default function HeroSection() {
   const containerRef = useRef(null);
   const [mounted, setMounted] = useState(false);
-  const [scrollVal, setScrollVal] = useState(0);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-
-  const { setCurrentSection } = useNav();
+  const [phase, setPhase] = useState('hero'); // 'hero' | 'void' | 'connect'
+  const { setCurrentSection, setToNavigate } = useNav();
 
   useEffect(() => {
     setMounted(true);
     setCurrentSection('hero');
-
-    const handleMouseMove = (e) => {
-      const { innerWidth, innerHeight } = window;
-      const x = (e.clientX / innerWidth - 0.5) * 2;
-      const y = (e.clientY / innerHeight - 0.5) * 2;
-      setMousePos({ x, y });
-    };
-
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [setCurrentSection]);
 
-  // Track scroll across the 220dvh pinned container (Virtual scroll distance: 150-220dvh)
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ['start start', 'end end'],
   });
 
-  // Track scroll value for 3D model morphing and section indicator
+  // Only trigger React re-render when crossing discrete pointer-events phase thresholds
   useEffect(() => {
     return scrollYProgress.on('change', (v) => {
-      setScrollVal(v);
-      if (v > 0.45) {
-        setCurrentSection('hero');
-      }
+      const next = v < 0.16 ? 'hero' : v >= 0.52 ? 'connect' : 'void';
+      setPhase((prev) => (prev === next ? prev : next));
     });
-  }, [scrollYProgress, setCurrentSection]);
+  }, [scrollYProgress]);
 
-  // ════════════════════════════════════════════════════════════
-  // PHASE 1: DEPARTURE (0% -> 22%)
-  // ════════════════════════════════════════════════════════════
-  // headline: { opacity: [1, 0], y: [0, -35], scale: [1, 0.95] }
+  // Phase 1: Departure (0% -> 22%)
   const headlineOpacity = useTransform(scrollYProgress, [0.02, 0.22], [1, 0]);
-  const headlineY       = useTransform(scrollYProgress, [0.02, 0.22], [0, -35]);
-  const headlineScale   = useTransform(scrollYProgress, [0.02, 0.22], [1, 0.95]);
+  const headlineY = useTransform(scrollYProgress, [0.02, 0.22], [0, -35]);
+  const headlineScale = useTransform(scrollYProgress, [0.02, 0.22], [1, 0.96]);
 
-  // subdomains focus row:
-  const subdomainsOpacity = useTransform(scrollYProgress, [0.03, 0.20], [1, 0]);
-  const subdomainsY       = useTransform(scrollYProgress, [0.03, 0.20], [0, -22]);
+  const subOpacity = useTransform(scrollYProgress, [0.03, 0.2], [1, 0]);
+  const subY = useTransform(scrollYProgress, [0.03, 0.2], [0, -24]);
 
-  // scroll_hint: { opacity: [1, 0], y: [0, -15] }
   const hintOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
-  const hintY       = useTransform(scrollYProgress, [0, 0.12], [0, -15]);
+  const hintY = useTransform(scrollYProgress, [0, 0.12], [0, -14]);
 
-  // starfield: { scale: [1, 1.4], opacity: [0.85, 0.2] }
-  const starfieldScale   = useTransform(scrollYProgress, [0, 0.50], [1, 1.4]);
-  const starfieldOpacity = useTransform(scrollYProgress, [0, 0.50], [0.85, 0.25]);
+  const starfieldScale = useTransform(scrollYProgress, [0, 0.5], [1, 1.35]);
+  const starfieldOpacity = useTransform(scrollYProgress, [0, 0.34], [0.9, 0]);
 
-  // ════════════════════════════════════════════════════════════
-  // PHASE 3: ARRIVAL (50% -> 90%)
-  // ════════════════════════════════════════════════════════════
-  // main_heading: { opacity: [0, 1], y: [30, 0], scale: [0.95, 1] }
-  const connectHeadingOpacity = useTransform(scrollYProgress, [0.50, 0.72], [0, 1]);
-  const connectHeadingY       = useTransform(scrollYProgress, [0.50, 0.72], [30, 0]);
-  const connectHeadingScale   = useTransform(scrollYProgress, [0.50, 0.72], [0.95, 1]);
+  // Phase 3: Arrival (50% -> 90%)
+  const connectHeadingOpacity = useTransform(scrollYProgress, [0.5, 0.72], [0, 1]);
+  const connectHeadingY = useTransform(scrollYProgress, [0.5, 0.72], [28, 0]);
+  const connectHeadingScale = useTransform(scrollYProgress, [0.5, 0.72], [0.96, 1]);
 
-  // subtitle: { opacity: [0, 1], y: [25, 0] }
   const connectSubOpacity = useTransform(scrollYProgress, [0.56, 0.78], [0, 1]);
-  const connectSubY       = useTransform(scrollYProgress, [0.56, 0.78], [25, 0]);
+  const connectSubY = useTransform(scrollYProgress, [0.56, 0.78], [22, 0]);
 
-  // cta_button: { opacity: [0, 1], y: [20, 0], scale: [0.9, 1] }
   const ctaOpacity = useTransform(scrollYProgress, [0.62, 0.84], [0, 1]);
-  const ctaY       = useTransform(scrollYProgress, [0.62, 0.84], [20, 0]);
-  const ctaScale   = useTransform(scrollYProgress, [0.62, 0.84], [0.9, 1]);
+  const ctaY = useTransform(scrollYProgress, [0.62, 0.84], [18, 0]);
+  const ctaScale = useTransform(scrollYProgress, [0.62, 0.84], [0.94, 1]);
 
-  // location_meta: { opacity: [0, 1], y: [15, 0] }
-  const metaOpacity = useTransform(scrollYProgress, [0.70, 0.90], [0, 1]);
-  const metaY       = useTransform(scrollYProgress, [0.70, 0.90], [15, 0]);
-
-  const scrollToConnect = () => {
-    if (containerRef.current) {
-      const targetY = containerRef.current.offsetTop + window.innerHeight * 0.95;
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
-    }
-  };
-
-  const scrollToNextSection = () => {
-    const nextEl = document.getElementById('about');
-    if (nextEl) {
-      nextEl.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+  const metaOpacity = useTransform(scrollYProgress, [0.7, 0.9], [0, 1]);
+  const metaY = useTransform(scrollYProgress, [0.7, 0.9], [14, 0]);
 
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[180dvh] md:h-[220dvh] select-none bg-[#030007]"
+      className="relative w-full h-[180dvh] md:h-[205dvh] select-none bg-[#030007]"
     >
-      {/* ═══ Sticky Viewport (100dvh) — holds both states with seamless transition ═══ */}
+      {/* Sticky Viewport (100dvh) */}
       <div className="sticky top-0 w-full h-[100dvh] overflow-hidden bg-[#030007]">
-
-        {/* ── 1. Warp-Speed Canvas Starfield (with scale & fade on departure) ── */}
+        {/* 1. HiDPI Warp-Speed Orbital Starfield (pauses off-screen, zero re-renders) */}
         {mounted && (
           <motion.div
-            style={{
-              scale: starfieldScale,
-              opacity: starfieldOpacity,
-            }}
+            style={{ scale: starfieldScale, opacity: starfieldOpacity }}
             className="absolute inset-0 pointer-events-none"
           >
-            <WarpStarfield scrollProgress={scrollVal} />
+            <WarpStarfield scrollYProgress={scrollYProgress} />
           </motion.div>
         )}
 
-        {/* ── 2. Cosmic Celestial Horizon & Morphing Concave Eclipse Arc ── */}
-        {mounted && (
-          <CosmicHorizon
-            scrollProgress={scrollVal}
-            mouseX={mousePos.x}
-            mouseY={mousePos.y}
-          />
-        )}
+        {/* 2. Cosmic Horizon Video & Morphing Dome (pauses video off-screen, zero re-renders) */}
+        {mounted && <CosmicHorizon scrollYProgress={scrollYProgress} />}
 
         {/* ═════════════════════════════════════════════════════════
-            STATE 1: HERO VIEW (Visible at scroll 0%)
+            STATE 1: HERO VIEW (Instant 5-Second Clarity + Direct CTAs)
             ═════════════════════════════════════════════════════════ */}
         <div
-          style={{ pointerEvents: scrollVal < 0.16 ? 'auto' : 'none' }}
-          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 -translate-y-8 sm:-translate-y-12 md:translate-y-0 md:inset-x-0 md:top-0 md:justify-start md:pt-32"
+          style={{ pointerEvents: phase === 'hero' ? 'auto' : 'none' }}
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 -translate-y-6 sm:-translate-y-8 md:translate-y-0 md:justify-start md:pt-28 lg:pt-32"
         >
- 
-
-          {/* Main H1 Heading */}
-          <motion.h1
-            style={{
-              opacity: headlineOpacity,
-              y: headlineY,
-              scale: headlineScale,
-            }}
-            className="text-[2.1rem] xs:text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-black tracking-tight text-white leading-[1.12] sm:leading-[1.08] max-w-4xl drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)] font-heading"
-          >
-            Nikhil Yadav<br />
-            <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-fuchsia-200 to-indigo-300">builds things.</span>
-          </motion.h1>
-
-          {/* Subtitle / Focus domains */}
+          {/* Availability Eyebrow Pill */}
           <motion.div
-            style={{ opacity: subdomainsOpacity, y: subdomainsY }}
-            className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-3 mt-4 sm:mt-6 text-[11px] sm:text-sm font-sans"
+            style={{ opacity: subOpacity, y: subY }}
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.12] backdrop-blur-md mb-4 sm:mb-5 shadow-[0_0_24px_rgba(139,92,246,0.16)]"
           >
-            <span className="inline-flex items-center px-2.5 sm:px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300 font-medium tracking-wide shadow-sm">
-              Full-Stack Web
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 shadow-[0_0_8px_#34d399]" />
             </span>
-            <span className="inline-flex items-center px-2.5 sm:px-3.5 py-1 rounded-full bg-violet-500/[0.08] border border-violet-400/25 text-violet-300 font-semibold tracking-wide shadow-sm">
-              Multi-Agent AI
-            </span>
-            <span className="inline-flex items-center px-2.5 sm:px-3.5 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300 font-medium tracking-wide shadow-sm">
-              Computer Vision
+            <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-zinc-200 font-medium">
+              Open for Internships &amp; AI Roles
             </span>
           </motion.div>
 
-          {/* Scroll cue: "EXPLORE MY WORK" with downward chevron */}
-          <motion.button
-            style={{ opacity: hintOpacity, y: hintY }}
-            onClick={scrollToConnect}
-            className="mt-5 sm:mt-7 flex flex-col items-center gap-1.5 cursor-pointer group focus:outline-none transition-transform hover:scale-105"
-            aria-label="EXPLORE MY WORK"
+          {/* Main H1 Heading — Answers "What do you build?" in 2 seconds */}
+          <motion.h1
+            style={{ opacity: headlineOpacity, y: headlineY, scale: headlineScale }}
+            className="text-[2.35rem] sm:text-6xl md:text-[4.3rem] lg:text-[5.25rem] font-black tracking-tight text-white leading-[1.08] max-w-4xl drop-shadow-[0_4px_30px_rgba(0,0,0,0.9)] font-heading"
           >
-            <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#7E7896] group-hover:text-white transition-colors font-mono font-medium">
-              EXPLORE MY WORK
+            I build web apps
+            <br />
+            &amp;{' '}
+            <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-fuchsia-200 to-indigo-300">
+              multi-agent AI.
             </span>
-            <motion.div
-              animate={{ y: [0, 6, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          </motion.h1>
+
+          {/* Concise One-Line Value Statement */}
+          <motion.p
+            style={{ opacity: subOpacity, y: subY }}
+            className="mt-4 sm:mt-5 max-w-xl text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed font-normal"
+          >
+            Next.js, FastAPI, LangGraph &amp; Computer Vision — shipping fast products from prototype to production.
+          </motion.p>
+
+          {/* Primary Above-the-Fold Action Buttons */}
+          <motion.div
+            style={{ opacity: subOpacity, y: subY }}
+            className="flex flex-wrap items-center justify-center gap-3 mt-6 sm:mt-7"
+          >
+            <button
+              type="button"
+              onClick={() => setToNavigate('projects')}
+              className="group inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-200 active:scale-95 transition-[background-color,transform] duration-200 shadow-[0_8px_30px_rgba(168,85,247,0.28)] cursor-pointer"
             >
-              <ChevronDown className="w-4 h-4 text-[#7E7896] group-hover:text-violet-300 transition-colors" />
-            </motion.div>
+              <span>View Projects</span>
+              <ArrowDownRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setToNavigate('contact')}
+              className="group inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-[#120c26]/80 border border-violet-400/35 hover:border-violet-300/70 hover:bg-[#1b1238]/90 text-white font-medium text-sm active:scale-95 transition-[background-color,border-color,transform] duration-200 backdrop-blur-md cursor-pointer"
+            >
+              <Mail className="w-4 h-4 text-violet-300" />
+              <span>Get in Touch</span>
+            </button>
+          </motion.div>
+
+          {/* Subtle Scroll Cue */}
+          <motion.button
+            type="button"
+            style={{ opacity: hintOpacity, y: hintY }}
+            onClick={() => setToNavigate('about')}
+            className="mt-6 sm:mt-8 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full cursor-pointer group transition-transform duration-200 hover:translate-y-0.5"
+            aria-label="Scroll to About section"
+          >
+            <span className="text-[11px] uppercase tracking-[0.2em] text-zinc-400 group-hover:text-white transition-colors font-mono font-medium">
+              Scroll to explore
+            </span>
+            <motion.span
+              animate={{ y: [0, 4, 0] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+              className="inline-flex"
+            >
+              <ChevronDown className="w-3.5 h-3.5 text-zinc-400 group-hover:text-violet-300 transition-colors" />
+            </motion.span>
           </motion.button>
         </div>
 
         {/* ═════════════════════════════════════════════════════════
-            STATE 2: "Let's build something great" (Scroll Phase 3)
-            Positioned above and inside the concave glowing eclipse arc
+            STATE 2: "Let's build something great" (Scroll Arrival)
             ═════════════════════════════════════════════════════════ */}
         <div
-          style={{ pointerEvents: scrollVal >= 0.52 ? 'auto' : 'none' }}
-          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 max-w-3xl mx-auto -translate-y-10 sm:-translate-y-12 md:-translate-y-14"
+          style={{ pointerEvents: phase === 'connect' ? 'auto' : 'none' }}
+          className="absolute inset-0 z-20 flex flex-col items-center justify-center text-center px-4 max-w-3xl mx-auto -translate-y-8 sm:-translate-y-12 md:-translate-y-14"
         >
-          {/* Live Opportunity Radar Beacon */}
           <motion.div
             style={{ opacity: connectHeadingOpacity, y: connectHeadingY }}
-            className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-white/[0.04] border border-violet-500/25 backdrop-blur-md mb-3 sm:mb-4 shadow-[0_0_20px_rgba(139,92,246,0.15)]"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-violet-500/30 backdrop-blur-md mb-4 shadow-[0_0_20px_rgba(139,92,246,0.16)]"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+            <span className="relative flex h-2 w-2" aria-hidden="true">
+              <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 shadow-[0_0_8px_#34d399]" />
             </span>
-            <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.18em] text-zinc-300 font-medium">
+            <span className="text-[11px] font-mono uppercase tracking-[0.18em] text-zinc-200 font-medium">
               Open for Opportunities
             </span>
           </motion.div>
 
-          {/* Headline: "Let's build something great" */}
           <motion.h2
             style={{
               opacity: connectHeadingOpacity,
               y: connectHeadingY,
               scale: connectHeadingScale,
             }}
-            className="text-3xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white leading-[1.18] drop-shadow-[0_4px_40px_rgba(0,0,0,0.95)] font-heading"
+            className="text-3xl sm:text-5xl md:text-7xl font-bold tracking-tight text-white leading-[1.14] drop-shadow-[0_4px_40px_rgba(0,0,0,0.95)] font-heading"
           >
             Let&apos;s build something{' '}
-            <span className="text-[#c084fc] font-serif italic font-normal drop-shadow-[0_0_35px_rgba(168,85,247,0.85)]">
+            <span className="text-[#c084fc] font-serif italic font-normal drop-shadow-[0_0_35px_rgba(168,85,247,0.75)]">
               great
             </span>
           </motion.h2>
 
-          {/* Subtitle with styled highlights */}
           <motion.p
             style={{ opacity: connectSubOpacity, y: connectSubY }}
-            className="text-zinc-400 text-xs sm:text-base md:text-lg max-w-[560px] mx-auto leading-relaxed mt-3 sm:mt-4 px-2"
+            className="text-slate-300 text-sm sm:text-base md:text-lg max-w-[540px] mx-auto leading-relaxed mt-3.5 px-2"
           >
-            Open for <span className="text-white font-medium underline decoration-violet-500/40 decoration-2 underline-offset-4">internships</span>,{' '}
-            <span className="text-violet-300 font-medium">freelance projects</span>, and{' '}
-            <span className="text-white font-medium">ambitious ideas</span>. If you&apos;re building something interesting, reach out.
+            Available for{' '}
+            <span className="text-white font-medium underline decoration-violet-400/50 decoration-2 underline-offset-4">
+              internships
+            </span>
+            , <span className="text-violet-300 font-medium">freelance builds</span>, and{' '}
+            <span className="text-white font-medium">ambitious ideas</span>. If you&apos;re shipping something interesting, reach out.
           </motion.p>
 
-          {/* CTA Button: "Connect Now" with animated shimmer beam */}
           <motion.div
             style={{ opacity: ctaOpacity, y: ctaY, scale: ctaScale }}
-            className="mt-5 sm:mt-7"
+            className="mt-6 sm:mt-7"
           >
             <a
               href={`mailto:${PORTFOLIO.personal.email}?subject=${encodeURIComponent("Let's build something great")}`}
-              className="relative group overflow-hidden inline-flex items-center gap-2.5 sm:gap-3 px-6 sm:px-8 py-3 sm:py-3.5 rounded-full bg-zinc-900/90 border border-violet-500/40 hover:border-violet-300 text-white font-medium text-xs sm:text-sm transition-all duration-300 hover:bg-zinc-800/90 shadow-[0_0_25px_rgba(139,92,246,0.25)] hover:shadow-[0_0_40px_rgba(168,85,247,0.5)] hover:scale-105 active:scale-95 cursor-pointer"
+              className="relative group overflow-hidden inline-flex items-center gap-2.5 sm:gap-3 px-7 py-3.5 min-h-[46px] rounded-full bg-[#120c26]/90 border border-violet-400/45 hover:border-violet-300 text-white font-semibold text-sm transition-[background-color,border-color,box-shadow,transform] duration-200 hover:bg-[#1c1338] shadow-[0_0_25px_rgba(139,92,246,0.28)] hover:shadow-[0_0_38px_rgba(168,85,247,0.48)] active:scale-95"
             >
-              {/* Shimmer sweep */}
-              <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none" />
-              <Mail className="w-4 h-4 text-violet-300 group-hover:scale-110 group-hover:-rotate-6 transition-transform" />
-              <span className="font-semibold tracking-wide">Connect Now</span>
-              <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none"
+              />
+              <Mail className="w-4 h-4 text-violet-300 transition-transform duration-200 group-hover:scale-110" />
+              <span>Connect Now</span>
+              <ArrowUpRight className="w-4 h-4 text-zinc-300 group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </motion.div>
         </div>
 
-        {/* ── Geographical & Availability Metadata (Directly below the lowest trough) ── */}
+        {/* Location & Social Row */}
         <motion.div
           style={{
             opacity: metaOpacity,
             y: metaY,
-            pointerEvents: scrollVal >= 0.70 ? 'auto' : 'none',
+            pointerEvents: phase === 'connect' ? 'auto' : 'none',
           }}
-          className="absolute bottom-16 sm:bottom-24 inset-x-0 z-20 flex flex-col items-center gap-2 sm:gap-3 text-center"
+          className="absolute bottom-16 sm:bottom-20 inset-x-0 z-20 flex flex-col items-center gap-2.5 text-center"
         >
-          {/* Location Badge */}
-          <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1 sm:py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] backdrop-blur-md shadow-sm">
-            <MapPin className="w-3.5 h-3.5 text-violet-400" />
-            <span className="text-[10px] sm:text-[11px] font-mono tracking-[0.16em] text-zinc-300 uppercase font-medium">
-              Prayagraj, India
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.1] backdrop-blur-md">
+            <MapPin className="w-3.5 h-3.5 text-violet-300" aria-hidden="true" />
+            <span className="text-[11px] font-mono tracking-[0.16em] text-zinc-200 uppercase font-medium">
+              {PORTFOLIO.personal.location}
             </span>
           </div>
 
-          {/* Interactive Social Buttons */}
-          <div className="flex items-center gap-2.5 sm:gap-3 mt-0.5 sm:mt-1">
+          <div className="flex items-center gap-2.5">
             <a
               href={PORTFOLIO.personal.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 hover:border-violet-400/50 hover:bg-zinc-800 text-[11px] sm:text-xs font-mono text-zinc-300 hover:text-white transition-all shadow-md hover:shadow-violet-500/20"
-              aria-label="GitHub"
+              className="group inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-full bg-[#0f0a21]/85 border border-white/10 hover:border-violet-400/50 hover:bg-[#191033] text-xs font-mono text-zinc-200 hover:text-white transition-[background-color,border-color,color] duration-200"
+              aria-label="GitHub profile"
             >
-              <FaGithub className="w-3.5 h-3.5 text-zinc-400 group-hover:text-white transition-colors" />
+              <FaGithub className="w-3.5 h-3.5 text-zinc-300 group-hover:text-white transition-colors" />
               <span>GitHub</span>
-              <ArrowUpRight className="w-3 h-3 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <ArrowUpRight className="w-3 h-3 text-zinc-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <a
               href={PORTFOLIO.personal.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 rounded-full bg-zinc-900/80 border border-white/10 hover:border-blue-400/50 hover:bg-zinc-800 text-[11px] sm:text-xs font-mono text-zinc-300 hover:text-white transition-all shadow-md hover:shadow-blue-500/20"
-              aria-label="LinkedIn"
+              className="group inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-full bg-[#0f0a21]/85 border border-white/10 hover:border-violet-400/50 hover:bg-[#191033] text-xs font-mono text-zinc-200 hover:text-white transition-[background-color,border-color,color] duration-200"
+              aria-label="LinkedIn profile"
             >
-              <FaLinkedin className="w-3.5 h-3.5 text-blue-400 group-hover:scale-110 transition-transform" />
+              <FaLinkedin className="w-3.5 h-3.5 text-sky-400 transition-transform duration-200 group-hover:scale-110" />
               <span>LinkedIn</span>
-              <ArrowUpRight className="w-3 h-3 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <ArrowUpRight className="w-3 h-3 text-zinc-400 group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
         </motion.div>
 
-        {/* ── Portfolio Continuation Prompt: Centered at the bottom edge ── */}
+        {/* Bottom Continuation Button */}
         <motion.div
           style={{
             opacity: metaOpacity,
-            pointerEvents: scrollVal >= 0.70 ? 'auto' : 'none',
+            pointerEvents: phase === 'connect' ? 'auto' : 'none',
           }}
           className="absolute bottom-4 sm:bottom-6 inset-x-0 z-20 flex justify-center"
         >
           <button
-            onClick={scrollToNextSection}
-            className="group inline-flex items-center gap-2 px-3.5 sm:px-4 py-1 sm:py-1.5 rounded-full bg-[#12131c]/80 border border-white/10 hover:border-violet-500/40 backdrop-blur-md text-[10px] sm:text-[11px] font-mono tracking-[0.2em] text-zinc-400 hover:text-white transition-all shadow-lg hover:shadow-violet-500/20 cursor-pointer"
+            type="button"
+            onClick={() => setToNavigate('about')}
+            className="group inline-flex items-center gap-2 px-4 py-1.5 min-h-[36px] rounded-full bg-[#120c26]/85 border border-white/10 hover:border-violet-400/50 backdrop-blur-md text-[11px] font-mono tracking-[0.2em] text-zinc-300 hover:text-white transition-[border-color,color] duration-200 cursor-pointer"
           >
             <span>ABOUT</span>
-            <ChevronDown className="w-3.5 h-3.5 text-zinc-400 group-hover:text-violet-300 group-hover:translate-y-0.5 transition-all" />
+            <ChevronDown className="w-3.5 h-3.5 text-zinc-300 group-hover:text-violet-300 transition-transform duration-200 group-hover:translate-y-0.5" />
           </button>
         </motion.div>
-
-        {/* ── Floating Control: Bottom-Left Stylized 'N' Icon Button (Visible only after scrolling) ── */}
-        <div
-          style={{ opacity: scrollVal >= 0.5 ? 1 : 0, pointerEvents: scrollVal >= 0.5 ? 'auto' : 'none' }}
-          className="fixed bottom-4 sm:bottom-6 left-4 sm:left-6 z-30 transition-opacity duration-300 hidden md:block"
-        >
-          <button
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            aria-label="Back to top"
-            className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-[#0d0e14]/90 border border-white/15 shadow-xl flex items-center justify-center text-zinc-300 hover:text-white hover:border-violet-400 hover:scale-105 transition-all cursor-pointer backdrop-blur-md group"
-          >
-            <span className="font-bold text-xs tracking-tight text-zinc-300 group-hover:text-white transition-colors">
-              N
-            </span>
-          </button>
-        </div>
       </div>
     </div>
   );

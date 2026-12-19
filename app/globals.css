@@ -1,37 +1,27 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-
-
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
-  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
-  --animate-background-position-spin: background-position-spin 4000ms infinite alternate;
-  --animate-spotlight: spotlight 2s ease 0.75s 1 forwards;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-void: var(--bg-void);
+  --color-obsidian: var(--bg-obsidian);
+  --color-surface: var(--bg-surface);
+  --color-surface-elevated: var(--bg-surface-elevated);
+  --color-accent-violet: var(--accent-violet);
+  --color-accent-lilac: var(--accent-lilac);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-bricolage), sans-serif;
-  --font-display: var(--font-bricolage), sans-serif;
-  --font-bricolage: var(--font-bricolage), sans-serif;
+  --font-heading: var(--font-bricolage), ui-sans-serif, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, sans-serif;
+  --font-bricolage: var(--font-bricolage), ui-sans-serif, sans-serif;
   --font-serif: var(--font-serif), ui-serif, Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -53,426 +43,166 @@
   --radius-lg: var(--radius);
 }
 
-.font-heading, .font-bricolage {
-  font-family: var(--font-bricolage), sans-serif;
+.font-heading,
+.font-bricolage {
+  font-family: var(--font-bricolage), ui-sans-serif, sans-serif;
 }
 
-.font-inter, .font-sans {
+.font-inter,
+.font-sans {
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Single Cosmic Obsidian & Ultraviolet Token Palette */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.147 0.004 49.25);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.147 0.004 49.25);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.147 0.004 49.25);
-  --primary: oklch(0.216 0.006 56.043);
-  --primary-foreground: oklch(0.985 0.001 106.423);
-  --secondary: oklch(0.97 0.001 106.424);
-  --secondary-foreground: oklch(0.216 0.006 56.043);
-  --muted: oklch(0.97 0.001 106.424);
-  --muted-foreground: oklch(0.553 0.013 58.071);
-  --accent: oklch(0.97 0.001 106.424);
-  --accent-foreground: oklch(0.216 0.006 56.043);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.923 0.003 48.717);
-  --input: oklch(0.923 0.003 48.717);
-  --ring: oklch(0.709 0.01 56.259);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.985 0.001 106.423);
-  --sidebar-foreground: oklch(0.147 0.004 49.25);
-  --sidebar-primary: oklch(0.216 0.006 56.043);
-  --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-accent: oklch(0.97 0.001 106.424);
-  --sidebar-accent-foreground: oklch(0.216 0.006 56.043);
-  --sidebar-border: oklch(0.923 0.003 48.717);
-  --sidebar-ring: oklch(0.709 0.01 56.259);
+  --radius: 0.75rem;
+  --bg-void: #030007;
+  --bg-obsidian: #060112;
+  --bg-surface: #0b0817;
+  --bg-surface-elevated: #120c26;
+  --accent-violet: #a855f7;
+  --accent-indigo: #6366f1;
+  --accent-lilac: #c4b5fd;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #a1a1aa;
+
+  --background: var(--bg-obsidian);
+  --foreground: var(--text-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-surface-elevated);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--text-primary);
+  --primary-foreground: var(--bg-obsidian);
+  --secondary: #16102b;
+  --secondary-foreground: var(--text-primary);
+  --muted: #16102b;
+  --muted-foreground: var(--text-muted);
+  --accent: rgba(168, 85, 247, 0.16);
+  --accent-foreground: var(--accent-lilac);
+  --destructive: #f87171;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: rgba(168, 85, 247, 0.75);
 }
 
 .dark {
-  --background: oklch(0.147 0.004 49.25);
-  --foreground: oklch(0.985 0.001 106.423);
-  --card: oklch(0.216 0.006 56.043);
-  --card-foreground: oklch(0.985 0.001 106.423);
-  --popover: oklch(0.216 0.006 56.043);
-  --popover-foreground: oklch(0.985 0.001 106.423);
-  --primary: oklch(0.923 0.003 48.717);
-  --primary-foreground: oklch(0.216 0.006 56.043);
-  --secondary: oklch(0.268 0.007 34.298);
-  --secondary-foreground: oklch(0.985 0.001 106.423);
-  --muted: oklch(0.268 0.007 34.298);
-  --muted-foreground: oklch(0.709 0.01 56.259);
-  --accent: oklch(0.268 0.007 34.298);
-  --accent-foreground: oklch(0.985 0.001 106.423);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.553 0.013 58.071);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.216 0.006 56.043);
-  --sidebar-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-accent: oklch(0.268 0.007 34.298);
-  --sidebar-accent-foreground: oklch(0.985 0.001 106.423);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.553 0.013 58.071);
+  --background: var(--bg-obsidian);
+  --foreground: var(--text-primary);
+  --card: var(--bg-surface);
+  --card-foreground: var(--text-primary);
+  --popover: var(--bg-surface-elevated);
+  --popover-foreground: var(--text-primary);
+  --primary: var(--text-primary);
+  --primary-foreground: var(--bg-obsidian);
+  --secondary: #16102b;
+  --secondary-foreground: var(--text-primary);
+  --muted: #16102b;
+  --muted-foreground: var(--text-muted);
+  --accent: rgba(168, 85, 247, 0.16);
+  --accent-foreground: var(--accent-lilac);
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: rgba(168, 85, 247, 0.75);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
   }
 
   html,
   body {
     margin: 0;
     padding: 0;
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    /* Prevent scroll chaining fighting Lenis */
+    overflow-x: clip;
   }
 
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-
-
-@keyframes gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0% 50%;
+  /* Consistent accessible keyboard focus indicator across the entire app */
+  :focus-visible {
+    outline: 2px solid var(--accent-lilac);
+    outline-offset: 2px;
   }
 }
 
-.animate-gradient {
-  animation: gradient 8s linear infinite;
+/* Native <dialog> modal scroll containment (prevents background page scroll) */
+dialog:modal {
+  overscroll-behavior: contain;
 }
 
-@keyframes shine {
-  0% {
-    background-position: 100%;
-  }
-
-  100% {
-    background-position: -100%;
-  }
-}
-
-.animate-shine {
-  animation-name: shine;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-
-.gpu-accelerated {
-  will-change: transform;
-  transform: translateZ(0);
-}
-
-.motion-div {
-  transform: translateZ(0);
-  backface-visibility: hidden;
-  perspective: 1000px;
-}
-
-.border-gradient-to-r {
-  border-image: linear-gradient(45deg, #a855f7, #ec4899, #ef4444) 1;
-}
-
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-20px);
-  }
-}
-
-.animate-float {
-  animation: float 3s ease-in-out infinite;
-}
-
-.glow-on-hover {
-  transition: all 0.3s ease;
-}
-
-.glow-on-hover:hover {
-  box-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
-}
-
-
-.hexagon-clip {
-  clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
-}
-
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes scan-down {
-  0% {
-    top: -100%;
-    opacity: 0;
-  }
-
-  50% {
-    opacity: 1;
-  }
-
-  100% {
-    top: 100%;
-    opacity: 0;
-  }
-}
-
-.animate-spin-slow {
-  animation: spin-slow 8s linear infinite;
-}
-
-.animate-scan-down {
-  animation: scan-down 1.5s ease-in-out;
-}
-
-.avatar-container::before {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  padding: 2px;
-  background: linear-gradient(45deg, #3b82f6, #06b6d4, #8b5cf6, #3b82f6);
-  border-radius: 50%;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.avatar-container:hover::before {
-  opacity: 1;
-}
-
-.glass-fragment {
-  position: relative;
+dialog::backdrop {
   overflow: hidden;
-  transition: all 0.3s ease;
+  overscroll-behavior: contain;
+  background-color: rgba(3, 0, 10, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
-.glass-fragment--frosted {
-  backdrop-filter: blur(2px) saturate(1.2);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.25) 0%, rgba(255, 255, 255, 0.1) 100%);
-}
-
-.glass-fragment--clear {
-  backdrop-filter: blur(0.5px) brightness(1.1);
-  background: linear-gradient(45deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
-}
-
-.glass-fragment--tinted {
-  backdrop-filter: blur(1px) hue-rotate(10deg) saturate(1.1);
-  background: linear-gradient(90deg, rgba(200, 220, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%);
-}
-
-.glass-fragment--reflective {
-  backdrop-filter: blur(0.8px) contrast(1.1);
-  background: linear-gradient(135deg,
-      rgba(255, 255, 255, 0.4) 0%,
-      rgba(255, 255, 255, 0.1) 30%,
-      rgba(255, 255, 255, 0.3) 70%,
-      rgba(255, 255, 255, 0.15) 100%);
-}
-
-.glass-fragment::before {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(45deg,
-      transparent 30%,
-      rgba(255, 255, 255, 0.5) 50%,
-      transparent 70%);
+/* Case Study Dialog entry transition (progressive enhancement via @starting-style) */
+.case-study-dialog {
+  transition:
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    display 260ms allow-discrete,
+    overlay 260ms allow-discrete;
   opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
+  transform: translateY(14px) scale(0.98);
 }
 
-.glass-fragment:hover::before {
+.case-study-dialog[open] {
   opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
-@keyframes spotlight {
-  0% {
+@starting-style {
+  .case-study-dialog[open] {
     opacity: 0;
-    transform: translate(-72%, -62%) scale(0.5);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translate(-50%, -40%) scale(1);
+    transform: translateY(18px) scale(0.97);
   }
 }
 
-@keyframes harmonic-oscillation {
-  0% {
-    transform: translateY(0px);
-  }
-
-  25% {
-    transform: translateY(-3px);
-  }
-
-  50% {
-    transform: translateY(-6px);
-  }
-
-  75% {
-    transform: translateY(-3px);
-  }
-
-  100% {
-    transform: translateY(0px);
+@media (prefers-reduced-motion: reduce) {
+  .case-study-dialog {
+    transition: opacity 120ms ease, display 120ms allow-discrete, overlay 120ms allow-discrete;
+    transform: none;
   }
 }
 
-
-@layer utilities {
-  .hide-spline-watermark::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 15dvw;
-    height: 15dvh;
-    min-width: 80px;
-    min-height: 30px;
-    background: linear-gradient(to top, black, black, transparent);
-    pointer-events: none;
-    z-index: 10;
-  }
-
+/* Cursor-following spotlight surface (zero React re-renders via CSS custom properties) */
+.spotlight-surface {
+  --mx: -400px;
+  --my: -400px;
+  --spot-color: rgba(168, 85, 247, 0.14);
 }
 
-.fade-up {
-  transition: opacity 450ms var(--ease, cubic-bezier(.2, .9, .2, 1)), transform 450ms var(--ease);
+.spotlight-surface::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 280ms ease;
+  background: radial-gradient(
+    420px circle at var(--mx) var(--my),
+    var(--spot-color),
+    transparent 70%
+  );
 }
 
-.fade-up-visible {
-  opacity: 1 !important;
-  transform: translateY(0) !important;
-}
-
-
-@keyframes shimmer-slide {
-  to {
-    transform: translate(calc(100cqw - 100%), 0);
-  }
-}
-
-@keyframes spin-around {
-  0% {
-    transform: translateZ(0) rotate(0);
-  }
-
-  15%,
-  35% {
-    transform: translateZ(0) rotate(90deg);
-  }
-
-  65%,
-  85% {
-    transform: translateZ(0) rotate(270deg);
-  }
-
-  100% {
-    transform: translateZ(0) rotate(360deg);
-  }
-}
-
-@keyframes background-position-spin {
-  0% {
-    background-position: top center;
-  }
-
-  100% {
-    background-position: bottom center;
-  }
-}
-
-/* Cosmic Horizon Utilities (Aarslan Aesthetic) */
-@layer utilities {
-  .font-serif-italic {
-    font-family: var(--font-serif), var(--font-lora), serif;
-    font-style: italic;
-  }
-
-  .perspective-grid {
-    background-image:
-      linear-gradient(to right, rgba(139, 92, 246, 0.12) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(139, 92, 246, 0.12) 1px, transparent 1px);
-    background-size: 48px 48px;
-    transform: perspective(600px) rotateX(65deg);
-    transform-origin: bottom center;
-    mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, transparent 85%);
-    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 1) 0%, transparent 85%);
-  }
-
-  .horizon-glow {
-    background: radial-gradient(ellipse 90% 60% at 50% 100%, rgba(139, 92, 246, 0.4) 0%, rgba(139, 92, 246, 0.15) 50%, transparent 80%);
-  }
-
-  .cosmic-glass-pill {
-    background: rgba(12, 13, 18, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-  }
-
-  .cosmic-card {
-    background: rgba(13, 14, 20, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .cosmic-card:hover {
-    border-color: rgba(168, 85, 247, 0.35);
-    box-shadow: 0 10px 40px -10px rgba(139, 92, 246, 0.2);
-  }
+.spotlight-surface:hover::before,
+.spotlight-surface:focus-within::before {
+  opacity: 1;
 }
 
 /* Custom sleek dark scrollbar */
 html {
   scrollbar-width: thin;
-  scrollbar-color: rgba(139, 92, 246, 0.3) #030305;
-  scroll-behavior: smooth;
-  background-color: #030305;
+  scrollbar-color: rgba(139, 92, 246, 0.35) var(--bg-void);
 }
 
 ::-webkit-scrollbar {
@@ -480,16 +210,25 @@ html {
 }
 
 ::-webkit-scrollbar-track {
-  background: #030305;
+  background: var(--bg-void);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.25);
+  background: rgba(139, 92, 246, 0.3);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(168, 85, 247, 0.5);
+  background: rgba(168, 85, 247, 0.6);
+}
+
+/* Hide scrollbars cleanly for horizontal tab strip */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Film Grain Texture Crawl for Architectural Loader */
@@ -497,67 +236,44 @@ html {
   0% {
     transform: translate(0, 0);
   }
-
   20% {
-    transform: translate(-20px, 15px);
+    transform: translate(-18px, 14px);
   }
-
   40% {
-    transform: translate(15px, -20px);
+    transform: translate(14px, -18px);
   }
-
   60% {
-    transform: translate(-15px, -15px);
+    transform: translate(-14px, -14px);
   }
-
   80% {
-    transform: translate(20px, 20px);
+    transform: translate(18px, 18px);
   }
-
   100% {
     transform: translate(0, 0);
   }
 }
 
-/* ── Outro Stage & Celestial Horizon Footer ── */
-.outro-beat {
-  text-align: center;
-  will-change: transform, opacity;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 0.04em;
-  padding-inline: 6%;
-  display: flex;
-  position: absolute;
-  inset: 0;
+.loader-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
 }
 
-.outro-line {
-  letter-spacing: -0.035em;
-  color: #ffffff;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: baseline;
-  gap: 0 0.26em;
-  margin: 0;
-  font-size: clamp(32px, 7.5dvw, 120px);
-  font-weight: 700;
-  line-height: 1.05;
-  display: flex;
+@media (prefers-reduced-motion: no-preference) {
+  .loader-grain {
+    animation: texture-crawl 1.4s steps(5, end) infinite;
+  }
 }
 
-.outro-word {
-  will-change: transform, opacity, filter;
-  display: inline-block;
+/* Skip to main content link for keyboard users */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100000;
+  transform: translateY(-200%);
+  transition: transform 180ms ease;
 }
 
-.outro-accent {
-  font-family: var(--font-serif), Georgia, serif;
-  letter-spacing: -0.01em;
-  color: #c084fc;
-  font-size: 1.08em;
-  font-style: italic;
-  font-weight: 400;
-  text-shadow: 0 0 35px rgba(168, 85, 247, 0.4);
+.skip-link:focus {
+  transform: translateY(0);
 }
