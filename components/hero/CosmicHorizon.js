@@ -54,10 +54,10 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollYProgress }) {
         state2Ref.current.style.visibility = s2Visible ? 'visible' : 'hidden';
       }
       if (domeRef.current) {
-        domeRef.current.style.transform = `translateY(${-74 + easeMorph * 24}%)`;
+        domeRef.current.style.transform = `translateY(${-62 + easeMorph * 26}%)`;
       }
       if (gridRef.current) {
-        gridRef.current.style.opacity = String(gridProgress * 0.85);
+        gridRef.current.style.opacity = String(gridProgress * 0.65);
       }
     };
 
@@ -131,21 +131,22 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollYProgress }) {
           <div
             ref={domeRef}
             className="absolute w-[280dvw] sm:w-[200dvw] md:w-full h-full left-1/2 -translate-x-1/2 md:left-0 md:translate-x-0 pointer-events-none will-change-transform"
-            style={{ isolation: 'isolate', transform: 'translateY(-74%)' }}
+            style={{ isolation: 'isolate', transform: 'translateY(-62%)' }}
           >
             <div
               className="absolute inset-0 rounded-[100%]"
               style={{
                 background: 'rgb(255, 255, 255)',
-                boxShadow: 'rgba(255, 255, 255, 0.71) 0px -4px 23px 0px',
-                transform: 'scale(1.32)',
+                boxShadow: 'rgba(255, 255, 255, 0.55) 0px -3px 18px 0px',
+                transform: 'scale(1.30)',
               }}
             />
             <div
               className="absolute inset-0 rounded-[100%]"
               style={{
                 background: '#a855f7',
-                filter: 'blur(31px)',
+                filter: 'blur(34px)',
+                opacity: 0.82,
                 transform: 'scale(1.2)',
               }}
             />
@@ -153,7 +154,8 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollYProgress }) {
               className="absolute inset-0 rounded-[100%]"
               style={{
                 background: '#4922e5',
-                filter: 'blur(21px)',
+                filter: 'blur(24px)',
+                opacity: 0.85,
                 transform: 'scale(1.24)',
               }}
             />
@@ -161,8 +163,8 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollYProgress }) {
               className="absolute inset-0 rounded-[100%]"
               style={{
                 background: '#030007',
-                filter: 'blur(51px)',
-                transform: 'scale(1.2)',
+                filter: 'blur(46px)',
+                transform: 'scale(1.21)',
               }}
             />
           </div>

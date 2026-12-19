@@ -491,26 +491,23 @@ export const PORTFOLIO = {
   aboutPillars: {
     systems: {
       id: 'systems',
-      title: 'Systems & Architecture',
-      tagline: 'Building dependable full-stack web apps, clean APIs, and scalable data models.',
+      title: 'Full-Stack',
       description:
-        'I build full-stack web apps and backend APIs designed to stay reliable under load. My focus is clean API design, auth and webhook workflows, containerized setups, and MongoDB/MySQL data modeling.',
+        'From StorageCube to QuickVault, I ship web apps end to end — auth, file uploads, Stripe webhooks, automated cleanup, and clean MongoDB or MySQL schemas.',
       skills: ['Next.js 15', 'FastAPI', 'MongoDB', 'MySQL', 'Docker', 'Git & GitHub', 'REST APIs'],
     },
     ai: {
       id: 'ai',
-      title: 'AI & Intelligence',
-      tagline: 'Turning multi-agent LLM workflows and computer vision models into usable products.',
+      title: 'AI & Vision',
       description:
-        'From multi-agent LangGraph workflows to TensorFlow and OpenCV vision pipelines, I connect ML models directly into working web apps. I focus on reliable orchestration, preprocessing pipelines, and fast inference.',
+        'I built CoPilotX to coordinate parallel CEO, CTO, CMO, and CFO agents with LangGraph, and trained a TensorFlow + OpenCV CNN that took 1st place with 96% accuracy.',
       skills: ['LangGraph', 'LangChain', 'TensorFlow', 'Keras', 'OpenCV', 'Pandas', 'NumPy'],
     },
     craft: {
       id: 'craft',
-      title: 'Precision & UX Craft',
-      tagline: 'Obsessed with fluid 60fps physics, micro-interactions, and accessibility.',
+      title: 'UI & Motion',
       description:
-        'Focused on 60fps interactions, clear visual hierarchy, and accessible interfaces. I build responsive UI with physics-based springs, smooth Canvas 2D visuals, and fast Core Web Vitals. Every click, scroll, and transition responds with tactile weight.',
+        'I sweat layout rhythm, keyboard navigation, and 60fps interactions. Every transition stays smooth on the GPU, respects reduced motion, and keeps load times lean.',
       skills: ['React 19', 'Tailwind CSS', 'Framer Motion', 'Canvas 2D', 'WCAG A11y', 'Core Web Vitals'],
     },
   },

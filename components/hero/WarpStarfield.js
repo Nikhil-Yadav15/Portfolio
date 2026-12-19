@@ -165,7 +165,7 @@ export default function WarpStarfield({ scrollYProgress }) {
 
         // Softly dim streaks behind center hero typography for readability
         const isOverCenterText =
-          Math.abs(headX - width * 0.5) < 330 && Math.abs(headY - height * 0.42) < 165;
+          Math.abs(headX - width * 0.5) < 350 && Math.abs(headY - height * 0.36) < 220;
         const headAlpha = s.opacity * (isOverCenterText ? 0.34 : 1.0);
 
         const grad = ctx.createLinearGradient(tailX, tailY, headX, headY);

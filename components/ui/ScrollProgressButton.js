@@ -44,7 +44,7 @@ export default function ScrollProgressButton() {
       transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
       style={{ pointerEvents: visible ? 'auto' : 'none' }}
       tabIndex={visible ? 0 : -1}
-      className="fixed bottom-5 left-5 z-40 group hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-[#0b0817]/90 border border-white/10 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.65)] text-zinc-200 hover:text-white hover:border-violet-400/50 transition-colors cursor-pointer"
+      className="fixed bottom-5 right-5 z-40 group hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-[#0b0817]/90 border border-white/10 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.65)] text-zinc-200 hover:text-white hover:border-violet-400/50 transition-colors cursor-pointer"
     >
       <svg
         viewBox="0 0 44 44"
