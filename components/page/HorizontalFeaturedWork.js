@@ -568,7 +568,7 @@ export default function HorizontalFeaturedWork() {
           2. MOBILE: CLEAN LEFT-ALIGNED VERTICAL STACK (< lg)
           ═════════════════════════════════════════════════════════════ */}
       <div className="block lg:hidden w-full pt-20 pb-16 px-5 sm:px-8 bg-[#09090b] text-white">
-        <div ref={mobileTitleRef} className="text-center mb-10">
+        <div ref={mobileTitleRef} className="relative text-center mb-10">
           <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-400 mb-3">
             Projects
           </p>

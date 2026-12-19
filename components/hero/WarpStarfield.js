@@ -57,20 +57,16 @@ export default function WarpStarfield({ scrollYProgress }) {
     resize();
 
     const colorPalette = [
-      { r: 168, g: 85, b: 247 },
-      { r: 147, g: 51, b: 234 },
-      { r: 139, g: 92, b: 246 },
-      { r: 167, g: 139, b: 250 },
-      { r: 192, g: 132, b: 252 },
-      { r: 216, g: 180, b: 254 },
-      { r: 196, g: 181, b: 253 },
-      { r: 99, g: 102, b: 241 },
-      { r: 129, g: 140, b: 248 },
-      { r: 79, g: 70, b: 229 },
-      { r: 233, g: 213, b: 255 },
-      { r: 243, g: 232, b: 255 },
-      { r: 255, g: 255, b: 255 },
-      { r: 255, g: 255, b: 255 },
+      { r: 255, g: 255, b: 255 }, // Pure white
+      { r: 255, g: 255, b: 255 }, // Pure white
+      { r: 255, g: 255, b: 255 }, // Pure white
+      { r: 244, g: 244, b: 245 }, // Crisp zinc-100
+      { r: 212, g: 212, b: 216 }, // Soft silver
+      { r: 255, g: 251, b: 235 }, // Warm starlight (amber-50)
+      { r: 254, g: 243, b: 199 }, // Champagne (amber-100)
+      { r: 253, g: 230, b: 138 }, // Soft gold (amber-200)
+      { r: 251, g: 191, b: 36 },  // Amber-400 highlight
+      { r: 245, g: 158, b: 11 },  // Amber-500 accent
     ];
 
     const STAR_COUNT = isCompact ? 220 : 440;
@@ -121,7 +117,7 @@ export default function WarpStarfield({ scrollYProgress }) {
       const centerY = height * 0.62 + mouseRef.current.y * 12;
       const maxR = Math.sqrt(width * width + height * height) * 0.82;
 
-      // Ambient deep violet radial nebula wash
+      // Subtle warm starlight radial wash (avoids muddy brown haze)
       const baseGrad = ctx.createRadialGradient(
         centerX,
         centerY - 100,
@@ -130,10 +126,10 @@ export default function WarpStarfield({ scrollYProgress }) {
         centerY - 100,
         maxR * 0.72
       );
-      baseGrad.addColorStop(0, 'rgba(120, 53, 15, 0.38)');
-      baseGrad.addColorStop(0.36, 'rgba(69, 26, 3, 0.22)');
-      baseGrad.addColorStop(0.72, 'rgba(28, 15, 5, 0.08)');
-      baseGrad.addColorStop(1, 'rgba(3, 0, 7, 0)');
+      baseGrad.addColorStop(0, 'rgba(245, 158, 11, 0.10)');
+      baseGrad.addColorStop(0.4, 'rgba(120, 53, 15, 0.05)');
+      baseGrad.addColorStop(0.75, 'rgba(9, 9, 11, 0.02)');
+      baseGrad.addColorStop(1, 'rgba(5, 5, 7, 0)');
       ctx.fillStyle = baseGrad;
       ctx.fillRect(0, 0, width, height);
 

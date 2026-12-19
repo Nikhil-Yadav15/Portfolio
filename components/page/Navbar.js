@@ -134,21 +134,6 @@ export default function DarkNavbar({
         </div>
       </header>
 
-      {/* Mobile Floating Brand / Home Anchor (keeps identity visible while scrolling) */}
-      <motion.a
-        href="#hero"
-        onClick={handleLogoClick}
-        aria-label="Back to top"
-        initial={{ scale: 0.85, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.25 }}
-        className="fixed top-4 left-4 z-50 md:hidden w-12 h-12 rounded-full border border-white/15 bg-[#111114]/90 backdrop-blur-xl shadow-2xl flex items-center justify-center text-white hover:border-amber-400/50 active:scale-95 transition-[border-color,transform] duration-200"
-      >
-        <span className="flex items-center justify-center w-6 h-6 bg-white text-zinc-950 rounded-md font-bold text-xs font-heading">
-          N
-        </span>
-      </motion.a>
-
       {/* Mobile Floating Menu Button */}
       <div className="fixed top-4 right-4 z-50 md:hidden pointer-events-auto">
         <motion.button
