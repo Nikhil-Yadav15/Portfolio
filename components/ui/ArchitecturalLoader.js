@@ -40,33 +40,26 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
     if (onLoadingComplete) onLoadingComplete();
   }, [onLoadingComplete]);
 
-  // 1. Session-once & reduced-motion gate + readiness check
+  // 1. Readiness check (plays on every page load/refresh; respects reduced motion)
   useEffect(() => {
     let active = true;
 
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const hasVisited =
-      typeof sessionStorage !== 'undefined' &&
-      sessionStorage.getItem('portfolio_visited');
 
-    if (hasVisited || prefersReduced) {
+    if (prefersReduced) {
       skipIntro();
       return () => {
         active = false;
       };
     }
 
-    if (typeof sessionStorage !== 'undefined') {
-      sessionStorage.setItem('portfolio_visited', '1');
-    }
-
     const startDraw = () => {
       if (active) setPhase((p) => (p === 'wait' ? 'draw' : p));
     };
 
-    const timer = setTimeout(startDraw, 400);
+    const timer = setTimeout(startDraw, 300);
     if (typeof document !== 'undefined' && document.fonts?.ready) {
       document.fonts.ready.then(() => {
         clearTimeout(timer);
@@ -100,7 +93,7 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
     if (phase !== 'draw' || !measureRef.current) return;
     try {
       const bbox = measureRef.current.getBBox();
-      const dotXPos = bbox.x + bbox.width + 22;
+      const dotXPos = bbox.x + bbox.width + 44;
       const shiftX = 500 - (bbox.x + dotXPos + 30) / 2;
       setLayout({ dotX: dotXPos, shift: shiftX });
     } catch {
@@ -144,10 +137,9 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
     <AnimatePresence onExitComplete={handleExitComplete}>
       {phase !== 'done' && (
         <motion.div
-          className="fixed inset-0 z-[99999] grid place-items-center backdrop-blur-2xl text-[#f8f7ff] overflow-hidden select-none"
+          className="fixed inset-0 z-[99999] grid place-items-center backdrop-blur-2xl text-[#f4f4f5] overflow-hidden select-none"
           style={{
-            background:
-              'radial-gradient(ellipse 70% 60% at 50% 50%, rgba(48, 16, 96, 0.42) 0%, rgba(28, 9, 58, 0.78) 55%, rgba(8, 2, 18, 0.96) 100%)',
+            backgroundColor: '#09090b',
           }}
           role="status"
           aria-label="Loading Nikhil Yadav's portfolio"
@@ -157,10 +149,18 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
             transition: { duration: 0.75, ease: easeCurtain },
           }}
         >
-          {/* Ambient Center Aperture Glow */}
-          <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
-            <div className="w-[850px] h-[460px] bg-gradient-to-r from-violet-600/28 via-fuchsia-600/20 to-indigo-600/28 rounded-full blur-[140px]" />
-          </div>
+          {/* Faint Architectural Blueprint Grid (replaces muddy brown oval glow) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{
+              backgroundImage:
+                'linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px)',
+              backgroundSize: '64px 64px',
+              maskImage: 'radial-gradient(ellipse 68% 62% at 50% 50%, black 25%, transparent 90%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 68% 62% at 50% 50%, black 25%, transparent 90%)',
+            }}
+          />
 
           {/* Inline SVG grain overlay (0 KB extra network fetch vs 146 KB noise.jpg) */}
           <div
@@ -169,19 +169,16 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
           />
 
           {/* Top-Left Identity */}
-          <div className="absolute top-5 sm:top-8 left-5 sm:left-10 flex flex-col gap-1 text-[11px] font-mono uppercase tracking-[0.16em] text-[#e9d5ffd9] font-medium z-10">
+          <div className="absolute top-5 sm:top-8 left-5 sm:left-10 flex flex-col gap-1 text-[11px] font-mono uppercase tracking-[0.16em] text-[#fef3c7d9] font-medium z-10">
             <span className="font-semibold text-white">nikhil yadav</span>
           </div>
 
           {/* Top-Right Skip Control */}
-          <div className="absolute top-5 sm:top-8 right-5 sm:right-10 flex items-center gap-4 z-10">
-            <span className="hidden sm:inline text-[11px] font-mono uppercase tracking-[0.16em] text-[#c4b5fd]">
-              portfolio 2026
-            </span>
+          <div className="absolute top-5 sm:top-8 right-5 sm:right-10 flex items-center z-10">
             <button
               type="button"
               onClick={skipIntro}
-              className="px-3 py-1 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] hover:border-violet-400/50 text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-200 hover:text-white transition-colors cursor-pointer"
+              className="px-3 py-1 rounded-full border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] hover:border-amber-400/50 text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-200 hover:text-white transition-colors cursor-pointer"
             >
               Skip
             </button>
@@ -205,13 +202,13 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
                   ref={measureRef}
                   x="176"
                   y="280"
-                  className="font-sans font-semibold text-[250px] tracking-[-0.035em]"
+                  className="font-heading font-semibold text-[250px] tracking-[-0.035em]"
                   style={{ opacity: 0, pointerEvents: 'none' }}
                 >
                   nikhil
                 </text>
 
-                <g className="stroke-[rgba(192,132,252,0.65)] stroke-[1px] fill-none [vector-effect:non-scaling-stroke]">
+                <g className="stroke-[rgba(251,191,36,0.65)] stroke-[1px] fill-none [vector-effect:non-scaling-stroke]">
                   {GUIDES.map((guide, idx) => (
                     <motion.path
                       key={idx}
@@ -235,7 +232,7 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
                     cy="252"
                     r="36"
                     strokeDasharray="1 1"
-                    className="stroke-[rgba(216,180,254,0.85)]"
+                    className="stroke-[rgba(253,230,138,0.85)]"
                     pathLength={1}
                     initial={{ pathLength: 0 }}
                     animate={{ pathLength: 1 }}
@@ -248,7 +245,7 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
                     key={idx}
                     x={spec.x}
                     y={spec.y}
-                    className="font-mono text-[13px] uppercase tracking-[0.14em] fill-[#e9d5ff] font-medium"
+                    className="font-mono text-[13px] uppercase tracking-[0.14em] fill-[#fef3c7] font-medium"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: [0, 1, 1, 0.75] }}
                     transition={{ duration: 1.3, delay: spec.delay, times: [0, 0.15, 0.7, 1] }}
@@ -299,7 +296,7 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
                   cx={layout.dotX}
                   cy="252"
                   r="30"
-                  className="fill-[#c084fc]"
+                  className="fill-[#fbbf24]"
                   initial={{ scale: 0, y: -90 }}
                   animate={{ scale: 1, y: 0 }}
                   transition={{
@@ -311,7 +308,7 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
                   style={{
                     transformBox: 'fill-box',
                     transformOrigin: 'center',
-                    filter: 'drop-shadow(0 0 16px rgba(192, 132, 252, 0.95))',
+                    filter: 'drop-shadow(0 0 16px rgba(251, 191, 36, 0.95))',
                   }}
                 />
               </g>
@@ -326,7 +323,7 @@ export default function ArchitecturalLoader({ onLoadingComplete }) {
           </div>
 
           {/* Bottom-Right Role */}
-          <div className="hidden sm:flex absolute bottom-5 sm:bottom-8 right-5 sm:right-10 flex-col gap-1 text-[11px] font-mono uppercase tracking-[0.16em] text-[#e9d5ffd9] font-medium text-right z-10">
+          <div className="hidden sm:flex absolute bottom-5 sm:bottom-8 right-5 sm:right-10 flex-col gap-1 text-[11px] font-mono uppercase tracking-[0.16em] text-[#fef3c7d9] font-medium text-right z-10">
             <span className="font-semibold text-white">full-stack &amp; ai engineer</span>
           </div>
         </motion.div>

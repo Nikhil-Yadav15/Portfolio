@@ -80,10 +80,10 @@ export default function HeroSection() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[180dvh] md:h-[205dvh] select-none bg-[#030007]"
+      className="relative w-full h-[180dvh] md:h-[205dvh] select-none bg-[#050507]"
     >
       {/* Sticky Viewport (100dvh) */}
-      <div className="sticky top-0 w-full h-[100dvh] overflow-hidden bg-[#030007]">
+      <div className="sticky top-0 w-full h-[100dvh] overflow-hidden bg-[#050507]">
         {/* 1. HiDPI Warp-Speed Orbital Starfield (pauses off-screen, zero re-renders) */}
         {mounted && (
           <motion.div
@@ -118,7 +118,7 @@ export default function HeroSection() {
             Full-stack developer
             <br />
             working with{' '}
-            <span className="font-serif italic font-normal text-violet-200">
+            <span className="font-serif italic font-normal text-amber-200">
               AI.
             </span>
           </motion.h1>
@@ -170,7 +170,7 @@ export default function HeroSection() {
               transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
               className="inline-flex"
             >
-              <ChevronDown className="w-3.5 h-3.5 transition-colors group-hover:text-violet-300" aria-hidden="true" />
+              <ChevronDown className="w-3.5 h-3.5 transition-colors group-hover:text-amber-300" aria-hidden="true" />
             </motion.span>
           </motion.button>
         </div>
@@ -199,7 +199,7 @@ export default function HeroSection() {
             className="text-[2.1rem] sm:text-5xl md:text-[3.75rem] font-bold tracking-[-0.03em] text-white leading-[1.08] font-heading"
           >
             Let&apos;s work{' '}
-            <span className="font-serif italic font-normal text-violet-200 whitespace-nowrap">
+            <span className="font-serif italic font-normal text-amber-200 whitespace-nowrap">
               together.
             </span>
           </motion.h2>

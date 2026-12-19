@@ -39,7 +39,7 @@ export default function ScrollProgressButton() {
       >
         <motion.div
           style={{ scaleX: smoothProgress, transformOrigin: '0% 50%' }}
-          className="h-full w-full bg-gradient-to-r from-violet-400 via-fuchsia-300 to-indigo-400"
+          className="h-full w-full bg-gradient-to-r from-amber-400 via-amber-200 to-amber-500"
         />
       </div>
 
@@ -57,7 +57,7 @@ export default function ScrollProgressButton() {
         transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
         style={{ pointerEvents: visible ? 'auto' : 'none' }}
         tabIndex={visible ? 0 : -1}
-        className="fixed bottom-5 right-5 z-40 group hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-[#0b0817]/90 border border-white/10 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.65)] text-zinc-200 hover:text-white hover:border-violet-400/50 transition-colors cursor-pointer"
+        className="fixed bottom-5 right-5 z-40 group hidden sm:flex items-center justify-center w-11 h-11 rounded-full bg-[#111114]/90 border border-white/10 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.65)] text-zinc-200 hover:text-white hover:border-amber-400/50 transition-colors cursor-pointer"
       >
         <svg
           viewBox="0 0 44 44"
@@ -84,8 +84,8 @@ export default function ScrollProgressButton() {
           />
           <defs>
             <linearGradient id="scroll-ring-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="#a855f7" />
-              <stop offset="100%" stopColor="#c4b5fd" />
+              <stop offset="0%" stopColor="#f59e0b" />
+              <stop offset="100%" stopColor="#fde68a" />
             </linearGradient>
           </defs>
         </svg>

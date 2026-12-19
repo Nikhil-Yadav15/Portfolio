@@ -75,7 +75,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#060112",
+  themeColor: "#09090b",
   colorScheme: "dark",
 };
 
@@ -83,7 +83,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="dark">
       <body
-        className={`${inter.variable} ${bricolageGrotesque.variable} ${playfair.variable} ${geistMono.variable} font-sans antialiased bg-[#060112] text-white selection:bg-violet-500/30 selection:text-violet-100`}
+        className={`${inter.variable} ${bricolageGrotesque.variable} ${playfair.variable} ${geistMono.variable} font-sans antialiased bg-[#09090b] text-white selection:bg-amber-500/30 selection:text-amber-100`}
       >
         <a
           href="#main-content"

@@ -130,9 +130,9 @@ export default function WarpStarfield({ scrollYProgress }) {
         centerY - 100,
         maxR * 0.72
       );
-      baseGrad.addColorStop(0, 'rgba(76, 29, 149, 0.38)');
-      baseGrad.addColorStop(0.36, 'rgba(59, 7, 100, 0.22)');
-      baseGrad.addColorStop(0.72, 'rgba(23, 7, 48, 0.08)');
+      baseGrad.addColorStop(0, 'rgba(120, 53, 15, 0.38)');
+      baseGrad.addColorStop(0.36, 'rgba(69, 26, 3, 0.22)');
+      baseGrad.addColorStop(0.72, 'rgba(28, 15, 5, 0.08)');
       baseGrad.addColorStop(1, 'rgba(3, 0, 7, 0)');
       ctx.fillStyle = baseGrad;
       ctx.fillRect(0, 0, width, height);

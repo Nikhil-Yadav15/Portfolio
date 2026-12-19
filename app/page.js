@@ -133,7 +133,7 @@ export default function PortfolioPage() {
 
       <main
         id="main-content"
-        className="relative w-full min-h-[100dvh] bg-[#060112] text-white selection:bg-violet-500/30 selection:text-violet-100"
+        className="relative w-full min-h-[100dvh] bg-[#09090b] text-white selection:bg-amber-500/30 selection:text-amber-100"
       >
         {/* 1. Hero & Scroll Transition */}
         <section id="hero" className="relative w-full">

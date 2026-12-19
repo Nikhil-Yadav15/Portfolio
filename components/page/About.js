@@ -83,11 +83,11 @@ export default function About() {
   const currentPillar = PORTFOLIO.aboutPillars[activeTab];
 
   return (
-    <section className="relative w-full py-24 sm:py-32 px-5 sm:px-8 lg:px-12 bg-[#060112] text-white overflow-hidden">
+    <section className="relative w-full py-24 sm:py-32 px-5 sm:px-8 lg:px-12 bg-[#09090b] text-white overflow-hidden">
       {/* Subtle single ambient depth glow */}
       <div
         aria-hidden="true"
-        className="absolute top-1/3 left-1/4 w-[520px] h-[520px] bg-violet-600/[0.07] rounded-full blur-[160px] pointer-events-none"
+        className="absolute top-1/3 left-1/4 w-[520px] h-[520px] bg-amber-600/[0.07] rounded-full blur-[160px] pointer-events-none"
       />
 
       <div className="relative z-10 max-w-6xl w-full mx-auto">
@@ -109,7 +109,7 @@ export default function About() {
                   ? undefined
                   : { rotateX, rotateY, transformStyle: 'preserve-3d' }
               }
-              className="relative group w-full max-w-[300px] sm:max-w-sm lg:max-w-md aspect-[4/5] rounded-2xl overflow-hidden bg-[#0b0817] ring-1 ring-inset ring-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.75)]"
+              className="relative group w-full max-w-[300px] sm:max-w-sm lg:max-w-md aspect-[4/5] rounded-2xl overflow-hidden bg-[#111114] ring-1 ring-inset ring-white/10 shadow-[0_24px_60px_rgba(0,0,0,0.75)]"
             >
               {!prefersReducedMotion && (
                 <motion.div
@@ -151,7 +151,7 @@ export default function About() {
 
               <h2 className="text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-[-0.03em] text-white leading-[1.12] font-heading max-w-xl">
                 A bit about me and{' '}
-                <span className="font-serif italic font-normal text-violet-200">
+                <span className="font-serif italic font-normal text-amber-200">
                   what I build.
                 </span>
               </h2>
@@ -203,7 +203,7 @@ export default function About() {
                         <motion.span
                           layoutId="about-tab-underline"
                           aria-hidden="true"
-                          className="absolute inset-x-0 -bottom-px border-b-2 border-violet-300"
+                          className="absolute inset-x-0 -bottom-px border-b-2 border-amber-300"
                           transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                         />
                       )}

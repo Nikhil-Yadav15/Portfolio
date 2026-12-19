@@ -68,15 +68,15 @@ export default function DarkNavbar({
             className={cn(
               'relative overflow-hidden rounded-full border backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-300',
               scrolled
-                ? 'bg-[#0b0817]/90 border-white/14 shadow-[0_18px_50px_rgba(0,0,0,0.75)]'
-                : 'bg-[#0b0817]/60 border-white/10 shadow-[0_10px_35px_rgba(0,0,0,0.45)]',
+                ? 'bg-[#111114]/90 border-white/14 shadow-[0_18px_50px_rgba(0,0,0,0.75)]'
+                : 'bg-[#111114]/60 border-white/10 shadow-[0_10px_35px_rgba(0,0,0,0.45)]',
               desktopClassName
             )}
           >
             {/* Subtle top specular rim */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-violet-300/35 to-transparent"
+              className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-amber-300/35 to-transparent"
             />
             <div className="flex items-center justify-between h-14 px-5 w-full">
               {/* Brand Logo */}
@@ -110,7 +110,7 @@ export default function DarkNavbar({
                         <motion.span
                           layoutId="nav-active-pill"
                           aria-hidden="true"
-                          className="absolute inset-0 rounded-full bg-violet-500/20 border border-violet-400/35"
+                          className="absolute inset-0 rounded-full bg-amber-500/20 border border-amber-400/35"
                           transition={{ type: 'spring', stiffness: 400, damping: 32 }}
                         />
                       )}
@@ -142,7 +142,7 @@ export default function DarkNavbar({
         initial={{ scale: 0.85, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.25 }}
-        className="fixed top-4 left-4 z-50 md:hidden w-12 h-12 rounded-full border border-white/15 bg-[#0b0817]/90 backdrop-blur-xl shadow-2xl flex items-center justify-center text-white hover:border-violet-400/50 active:scale-95 transition-[border-color,transform] duration-200"
+        className="fixed top-4 left-4 z-50 md:hidden w-12 h-12 rounded-full border border-white/15 bg-[#111114]/90 backdrop-blur-xl shadow-2xl flex items-center justify-center text-white hover:border-amber-400/50 active:scale-95 transition-[border-color,transform] duration-200"
       >
         <span className="flex items-center justify-center w-6 h-6 bg-white text-zinc-950 rounded-md font-bold text-xs font-heading">
           N
@@ -160,7 +160,7 @@ export default function DarkNavbar({
           aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={mobileMenuOpen}
           aria-controls="mobile-nav-menu"
-          className="w-12 h-12 rounded-full border border-white/15 bg-[#0b0817]/90 backdrop-blur-xl shadow-2xl flex items-center justify-center text-white hover:border-violet-400/50 hover:bg-[#120c26] active:scale-95 transition-[background-color,border-color,transform] duration-200 cursor-pointer"
+          className="w-12 h-12 rounded-full border border-white/15 bg-[#111114]/90 backdrop-blur-xl shadow-2xl flex items-center justify-center text-white hover:border-amber-400/50 hover:bg-[#18181b] active:scale-95 transition-[background-color,border-color,transform] duration-200 cursor-pointer"
         >
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </motion.button>
@@ -189,7 +189,7 @@ export default function DarkNavbar({
               exit={{ opacity: 0, scale: 0.96, y: -14 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
               className={cn(
-                'fixed top-20 right-4 left-4 z-50 md:hidden p-5 rounded-3xl border shadow-[0_25px_60px_rgba(0,0,0,0.95)] bg-[#0b0817]/95 backdrop-blur-2xl border-white/15 pointer-events-auto',
+                'fixed top-20 right-4 left-4 z-50 md:hidden p-5 rounded-3xl border shadow-[0_25px_60px_rgba(0,0,0,0.95)] bg-[#111114]/95 backdrop-blur-2xl border-white/15 pointer-events-auto',
                 mobileClassName
               )}
             >
@@ -204,7 +204,7 @@ export default function DarkNavbar({
                   </span>
                   <span className="font-heading font-bold">{logoText}</span>
                 </a>
-                <span className="text-[11px] font-mono uppercase tracking-wider text-violet-300 font-semibold px-2.5 py-0.5 rounded-full bg-violet-950/60 border border-violet-800/40">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-amber-300 font-semibold px-2.5 py-0.5 rounded-full bg-amber-950/60 border border-amber-800/40">
                   Menu
                 </span>
               </div>
@@ -224,13 +224,13 @@ export default function DarkNavbar({
                       className={cn(
                         'flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-medium transition-colors cursor-pointer text-left min-h-[44px]',
                         isActive
-                          ? 'bg-violet-600/25 border border-violet-500/40 text-white font-semibold'
+                          ? 'bg-amber-600/25 border border-amber-500/40 text-white font-semibold'
                           : 'text-zinc-200 hover:bg-white/[0.06] hover:text-white'
                       )}
                     >
                       <span>{link.label}</span>
                       {isActive && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-violet-400 shadow-[0_0_8px_#a855f7]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#f59e0b]" />
                       )}
                     </button>
                   );

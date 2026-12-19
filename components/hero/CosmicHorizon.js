@@ -82,7 +82,7 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollYProgress }) {
           className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[650px] sm:w-[1250px] md:w-[1600px] h-[380px] sm:h-[680px] md:h-[800px] pointer-events-none z-[5]"
           style={{
             background:
-              'radial-gradient(at 50% 100%, rgba(125, 63, 247, 0.44) 0%, rgba(113, 51, 238, 0.26) 24%, rgba(69, 33, 141, 0.14) 50%, rgba(12, 7, 37, 0.03) 74%, transparent 88%)',
+              'radial-gradient(at 50% 100%, rgba(245, 158, 11, 0.22) 0%, rgba(217, 119, 6, 0.12) 24%, rgba(120, 53, 15, 0.06) 50%, rgba(24, 15, 6, 0.02) 74%, transparent 88%)',
             filter: 'blur(50px)',
             transformOrigin: '50% 100%',
           }}
@@ -107,7 +107,7 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollYProgress }) {
               className="w-full h-full object-cover object-top pointer-events-none select-none"
               style={{
                 mixBlendMode: 'screen',
-                filter: 'brightness(1.15) contrast(1.08) saturate(1.22)',
+                filter: 'hue-rotate(127deg) brightness(0.84) contrast(1.12) saturate(1.12)',
               }}
             >
               <source src="/videos/black-hole.webm" type="video/webm" />
@@ -116,7 +116,7 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollYProgress }) {
           </div>
           <div
             className="absolute bottom-0 left-0 right-0 h-[6px] pointer-events-none"
-            style={{ background: 'linear-gradient(transparent, #030007)' }}
+            style={{ background: 'linear-gradient(transparent, #050507)' }}
           />
         </div>
       </div>
@@ -144,7 +144,7 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollYProgress }) {
             <div
               className="absolute inset-0 rounded-[100%]"
               style={{
-                background: '#a855f7',
+                background: '#f59e0b',
                 filter: 'blur(34px)',
                 opacity: 0.82,
                 transform: 'scale(1.2)',
@@ -153,7 +153,7 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollYProgress }) {
             <div
               className="absolute inset-0 rounded-[100%]"
               style={{
-                background: '#4922e5',
+                background: '#b45309',
                 filter: 'blur(24px)',
                 opacity: 0.85,
                 transform: 'scale(1.24)',
@@ -162,7 +162,7 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollYProgress }) {
             <div
               className="absolute inset-0 rounded-[100%]"
               style={{
-                background: '#030007',
+                background: '#050507',
                 filter: 'blur(46px)',
                 transform: 'scale(1.21)',
               }}
@@ -175,7 +175,7 @@ const CosmicHorizon = React.memo(function CosmicHorizon({ scrollYProgress }) {
             className="absolute left-1/2 top-1/2 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full"
             style={{
               background:
-                'radial-gradient(circle, rgba(168, 85, 247, 0.24) 0%, rgba(147, 51, 234, 0.08) 42%, rgba(147, 51, 234, 0) 70%)',
+                'radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(217, 119, 6, 0.08) 42%, rgba(217, 119, 6, 0) 70%)',
             }}
           />
           <div

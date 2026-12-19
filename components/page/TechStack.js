@@ -116,10 +116,10 @@ function ToolDetailBody({ tech, linkedProject, onJumpProjects, compact = false }
           href={tech.link}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-violet-200 transition-colors underline decoration-white/25 underline-offset-4 hover:decoration-violet-300"
+          className="group inline-flex items-center gap-1.5 text-sm font-medium text-white hover:text-amber-200 transition-colors underline decoration-white/25 underline-offset-4 hover:decoration-amber-300"
         >
           <span>Official docs</span>
-          <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-violet-200 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+          <ArrowUpRight className="w-3.5 h-3.5 text-zinc-400 group-hover:text-amber-200 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
         </a>
 
         {linkedProject && (
@@ -199,23 +199,21 @@ export default function TechStack() {
   );
 
   return (
-    <section className="relative w-full py-20 sm:py-28 px-5 sm:px-8 lg:px-12 bg-[#060112] text-white overflow-x-clip">
+    <section className="relative w-full py-20 sm:py-28 px-5 sm:px-8 lg:px-12 bg-[#09090b] text-white overflow-x-clip">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 right-1/4 w-[520px] h-[520px] bg-violet-600/[0.06] rounded-full blur-[160px]"
+        className="pointer-events-none absolute top-1/3 right-1/4 w-[520px] h-[520px] bg-amber-600/[0.06] rounded-full blur-[160px]"
       />
 
       <div className="relative z-10 max-w-6xl w-full mx-auto">
         {/* Centered Header with Signature Underline */}
         <div ref={titleRef} className="relative z-20 text-center select-none mb-9 sm:mb-11">
-          <div className="w-full max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-violet-500/35 to-transparent mb-4" />
-          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-400 mb-3">
-            Stack
-          </p>
+          <div className="w-full max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-amber-500/35 to-transparent mb-4" />
+          
           <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white leading-tight font-heading">
             My{' '}
             <span className="relative inline-block">
-              <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-fuchsia-200 to-indigo-300">
+              <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-100 to-amber-200">
                 tech stack
               </span>
               <span className="absolute left-0 -bottom-2 sm:-bottom-2.5 w-full block pointer-events-none">
@@ -228,9 +226,9 @@ export default function TechStack() {
                 >
                   <defs>
                     <linearGradient id="tech-stack-underline-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#a855f7" />
-                      <stop offset="50%" stopColor="#c084fc" />
-                      <stop offset="100%" stopColor="#818cf8" />
+                      <stop offset="0%" stopColor="#f59e0b" />
+                      <stop offset="50%" stopColor="#fbbf24" />
+                      <stop offset="100%" stopColor="#d97706" />
                     </linearGradient>
                   </defs>
                   <motion.path
@@ -243,7 +241,7 @@ export default function TechStack() {
                     style={{
                       strokeDasharray: techStrokeDasharray,
                       opacity: techUnderlineOpacity,
-                      filter: 'drop-shadow(0 0 8px rgba(168, 85, 247, 0.75))',
+                      filter: 'drop-shadow(0 0 8px rgba(245, 158, 11, 0.75))',
                     }}
                   />
                 </svg>
@@ -281,7 +279,7 @@ export default function TechStack() {
                   <motion.span
                     layoutId="stack-filter-underline"
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-px border-b-2 border-violet-300"
+                    className="absolute inset-x-0 -bottom-px border-b-2 border-amber-300"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 )}
@@ -308,7 +306,7 @@ export default function TechStack() {
                         onClick={() =>
                           handleCategoryChange(activeCategory === group.id ? 'all' : group.id)
                         }
-                        className="text-left text-sm font-semibold text-white hover:text-violet-200 transition-colors cursor-pointer font-heading"
+                        className="text-left text-sm font-semibold text-white hover:text-amber-200 transition-colors cursor-pointer font-heading"
                       >
                         {group.heading}
                       </button>
@@ -364,7 +362,7 @@ export default function TechStack() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                        className="lg:hidden mt-5 rounded-2xl bg-[#0b0817]/90 border border-white/10 overflow-hidden"
+                        className="lg:hidden mt-5 rounded-2xl bg-[#111114]/90 border border-white/10 overflow-hidden"
                       >
                         <div
                           aria-hidden="true"
@@ -393,7 +391,7 @@ export default function TechStack() {
           <div className="hidden lg:block lg:col-span-5 lg:sticky lg:top-28">
             <div
               aria-live="polite"
-              className="relative rounded-2xl bg-[#0b0817]/90 border border-white/10 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
+              className="relative rounded-2xl bg-[#111114]/90 border border-white/10 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.55)]"
             >
               {/* Razor-thin accent + progress hairline */}
               <div className="relative h-[2px] w-full bg-white/[0.06]" aria-hidden="true">

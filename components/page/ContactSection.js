@@ -87,9 +87,9 @@ function OutroBeat({ beat, progress, reduced }) {
                 >
                   <defs>
                     <linearGradient id="outro-underline-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#a855f7" />
-                      <stop offset="50%" stopColor="#c084fc" />
-                      <stop offset="100%" stopColor="#818cf8" />
+                      <stop offset="0%" stopColor="#f59e0b" />
+                      <stop offset="50%" stopColor="#fbbf24" />
+                      <stop offset="100%" stopColor="#d97706" />
                     </linearGradient>
                   </defs>
                   <motion.path
@@ -102,7 +102,7 @@ function OutroBeat({ beat, progress, reduced }) {
                     style={{
                       strokeDasharray,
                       opacity: underlineOpacity,
-                      filter: 'drop-shadow(0 0 8px rgba(168, 85, 247, 0.75))',
+                      filter: 'drop-shadow(0 0 8px rgba(245, 158, 11, 0.75))',
                     }}
                   />
                 </svg>
@@ -160,7 +160,7 @@ function ContactLinksBeat({ progress, reduced, active, copied, onCopyEmail }) {
 
         <h2 className="text-3xl sm:text-5xl md:text-[3.75rem] font-bold tracking-[-0.03em] text-white leading-[1.08] font-heading">
           Thank you{' '}
-          <span className="font-serif italic font-normal text-violet-200 whitespace-nowrap">
+          <span className="font-serif italic font-normal text-amber-200 whitespace-nowrap">
             for visiting.
           </span>
         </h2>
@@ -288,7 +288,7 @@ export default function ContactSection() {
   }, []);
 
   return (
-    <section className="relative w-full bg-[#060112] text-white">
+    <section className="relative w-full bg-[#09090b] text-white">
       {/* Tightened Outro Stage */}
       <div ref={outroTrackRef} className="relative w-full h-[160dvh] md:h-[175dvh] z-10">
         {/* Direct anchor for navbar/CTA "Contact" jumps — lands straight on revealed links */}
@@ -297,10 +297,10 @@ export default function ContactSection() {
           aria-hidden="true"
           className="absolute bottom-0 inset-x-0 h-[100dvh] pointer-events-none"
         />
-        <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex items-center justify-center bg-[#060112]">
+        <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex items-center justify-center bg-[#09090b]">
           <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center" aria-hidden="true">
-            <div className="w-[640px] h-[380px] bg-violet-600/12 rounded-full blur-[160px]" />
-            <div className="absolute top-1/4 right-1/4 w-[380px] h-[380px] bg-indigo-600/8 rounded-full blur-[140px]" />
+            <div className="w-[640px] h-[380px] bg-amber-600/12 rounded-full blur-[160px]" />
+            <div className="absolute top-1/4 right-1/4 w-[380px] h-[380px] bg-amber-700/8 rounded-full blur-[140px]" />
           </div>
 
           <div className="relative z-10 w-full max-w-5xl h-full flex items-center justify-center">
@@ -317,7 +317,7 @@ export default function ContactSection() {
       </div>
 
       {/* Footer & Colophon */}
-      <footer className="relative w-full bg-[#060112] px-6 sm:px-10 lg:px-16 pt-10 pb-12 border-t border-white/10">
+      <footer className="relative w-full bg-[#09090b] px-6 sm:px-10 lg:px-16 pt-10 pb-12 border-t border-white/10">
         <div className="w-full max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-400 text-center sm:text-left">
           <div>
             © {new Date().getFullYear()} {PORTFOLIO.personal.name} · {PORTFOLIO.personal.location}
@@ -370,7 +370,7 @@ export default function ContactSection() {
           aria-hidden="true"
           className="relative w-full overflow-hidden text-center select-none pointer-events-none pt-10 pb-4"
         >
-          <span className="text-[12.5dvw] font-black tracking-tighter text-white/[0.055] leading-none whitespace-nowrap block font-heading">
+          <span className="text-[12.5dvw] font-black tracking-tighter bg-gradient-to-b from-white/[0.12] via-white/[0.05] to-transparent bg-clip-text text-transparent leading-none whitespace-nowrap block font-heading">
             {PORTFOLIO.personal.name.toUpperCase()}
           </span>
         </div>

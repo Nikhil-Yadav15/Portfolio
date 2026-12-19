@@ -6,12 +6,12 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div
-      className="relative flex flex-col z-50 items-center justify-center h-[100dvh] text-white overflow-hidden bg-[#030007]"
+      className="relative flex flex-col z-50 items-center justify-center h-[100dvh] text-white overflow-hidden bg-[#050507]"
       style={{
         background: `
-          radial-gradient(ellipse at 20% 50%, rgba(139,92,246,0.08) 0%, transparent 60%),
-          radial-gradient(ellipse at 80% 20%, rgba(99,102,241,0.06) 0%, transparent 50%),
-          #030007
+          radial-gradient(ellipse at 20% 50%, rgba(217, 119, 6,0.08) 0%, transparent 60%),
+          radial-gradient(ellipse at 80% 20%, rgba(217, 119, 6,0.06) 0%, transparent 50%),
+          #050507
         `,
       }}
     >
@@ -32,7 +32,7 @@ export default function NotFound() {
             radial-gradient(1px 1px at 60% 45%, rgba(255,255,255,0.5) 0%, transparent 100%),
             radial-gradient(1px 1px at 35% 92%, rgba(255,255,255,0.3) 0%, transparent 100%),
             radial-gradient(1px 1px at 48% 8%, rgba(255,255,255,0.6) 0%, transparent 100%),
-            radial-gradient(1.5px 1.5px at 72% 72%, rgba(168,85,247,0.6) 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 72% 72%, rgba(245, 158, 11,0.6) 0%, transparent 100%),
             radial-gradient(1px 1px at 88% 88%, rgba(255,255,255,0.4) 0%, transparent 100%),
             radial-gradient(1px 1px at 5% 45%, rgba(255,255,255,0.5) 0%, transparent 100%),
             radial-gradient(1px 1px at 95% 70%, rgba(255,255,255,0.4) 0%, transparent 100%)
@@ -41,7 +41,7 @@ export default function NotFound() {
       />
 
       <motion.h1
-        className="text-5xl font-serif font-bold mb-4 text-center drop-shadow-[0_0_30px_rgba(139,92,246,0.5)]"
+        className="text-5xl font-serif font-bold mb-4 text-center drop-shadow-[0_0_30px_rgba(217,119,6,0.5)]"
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}

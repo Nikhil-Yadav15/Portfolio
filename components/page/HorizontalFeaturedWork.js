@@ -76,7 +76,7 @@ function CaseStudyDialog({ project, onClose }) {
       closedby="any"
       aria-labelledby="case-study-title"
       onClose={handleClose}
-      className="case-study-dialog m-auto w-[min(92dvw,760px)] max-h-[88dvh] overflow-y-auto rounded-3xl bg-[#0b0817] border border-white/15 p-0 text-white shadow-[0_30px_90px_rgba(0,0,0,0.85)]"
+      className="case-study-dialog m-auto w-[min(92dvw,760px)] max-h-[88dvh] overflow-y-auto rounded-3xl bg-[#111114] border border-white/15 p-0 text-white shadow-[0_30px_90px_rgba(0,0,0,0.85)]"
     >
       {project && card && (
         <div className="relative p-5 sm:p-8">
@@ -91,7 +91,7 @@ function CaseStudyDialog({ project, onClose }) {
               >
                 {card.title}
               </h1>
-              <p className="text-xs sm:text-sm font-mono text-violet-200 mt-1">
+              <p className="text-xs sm:text-sm font-mono text-amber-200 mt-1">
                 {card.description}
               </p>
             </div>
@@ -99,13 +99,13 @@ function CaseStudyDialog({ project, onClose }) {
               type="button"
               onClick={() => dialogRef.current?.close()}
               aria-label="Close case study"
-              className="flex-shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/[0.06] border border-white/12 text-zinc-200 hover:text-white hover:bg-white/[0.12] hover:border-violet-400/50 transition-colors cursor-pointer"
+              className="flex-shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/[0.06] border border-white/12 text-zinc-200 hover:text-white hover:bg-white/[0.12] hover:border-amber-400/50 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-[#060112] border border-white/10 mb-6">
+          <div className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-[#09090b] border border-white/10 mb-6">
             {playGif && card.hoverGifUrl ? (
               <Image
                 src={card.hoverGifUrl}
@@ -133,12 +133,12 @@ function CaseStudyDialog({ project, onClose }) {
               >
                 {playGif ? (
                   <>
-                    <Square className="w-3 h-3 fill-violet-300 text-violet-300" aria-hidden="true" />
+                    <Square className="w-3 h-3 fill-amber-300 text-amber-300" aria-hidden="true" />
                     <span>Snapshot</span>
                   </>
                 ) : (
                   <>
-                    <Play className="w-3 h-3 fill-violet-300 text-violet-300" aria-hidden="true" />
+                    <Play className="w-3 h-3 fill-amber-300 text-amber-300" aria-hidden="true" />
                     <span>Play preview</span>
                   </>
                 )}
@@ -298,7 +298,7 @@ export default function HorizontalFeaturedWork() {
   const mobileUnderlineOpacity = useTransform(mobileScroll, [0.1, 0.25], [0, 1]);
 
   return (
-    <div className="relative w-full bg-[#060112] text-white">
+    <div className="relative w-full bg-[#09090b] text-white">
       {/* ═════════════════════════════════════════════════════════════
           1. DESKTOP: PINNED HORIZONTAL SHOWCASE DECK (lg:block)
           ═════════════════════════════════════════════════════════════ */}
@@ -306,23 +306,23 @@ export default function HorizontalFeaturedWork() {
         ref={containerRef}
         className="hidden lg:block relative w-full h-[300dvh]"
       >
-        <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col justify-between pt-16 xl:pt-20 pb-6 px-6 xl:px-12 select-none bg-[#060112]">
+        <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col justify-between pt-16 xl:pt-20 pb-6 px-6 xl:px-12 select-none bg-[#09090b]">
           {/* Subtle Ambient Depth */}
           <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
-            <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[580px] h-[580px] bg-violet-600/[0.08] rounded-full blur-[150px]" />
-            <div className="absolute top-1/3 right-1/4 w-[420px] h-[420px] bg-indigo-600/[0.07] rounded-full blur-[130px]" />
+            <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[580px] h-[580px] bg-amber-600/[0.08] rounded-full blur-[150px]" />
+            <div className="absolute top-1/3 right-1/4 w-[420px] h-[420px] bg-amber-700/[0.07] rounded-full blur-[130px]" />
           </div>
 
           {/* Section Title — preserved generous spacing above the cards */}
           <div className="relative z-20 text-center select-none mb-10 xl:mb-14">
-            <div className="w-full max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-violet-500/35 to-transparent mb-4" />
+            <div className="w-full max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-amber-500/35 to-transparent mb-4" />
             <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-400 mb-3">
               Projects
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-[-0.03em] text-white leading-tight font-heading">
               Welcome to my{' '}
               <span className="relative inline-block">
-                <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-fuchsia-200 to-indigo-300">
+                <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-100 to-amber-200">
                   recent works
                 </span>
                 <span className="absolute left-0 -bottom-2 w-full block pointer-events-none">
@@ -335,9 +335,9 @@ export default function HorizontalFeaturedWork() {
                   >
                     <defs>
                       <linearGradient id="featured-underline-grad-desktop" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" stopColor="#a855f7" />
-                        <stop offset="50%" stopColor="#c084fc" />
-                        <stop offset="100%" stopColor="#818cf8" />
+                        <stop offset="0%" stopColor="#f59e0b" />
+                        <stop offset="50%" stopColor="#fbbf24" />
+                        <stop offset="100%" stopColor="#d97706" />
                       </linearGradient>
                     </defs>
                     <motion.path
@@ -350,7 +350,7 @@ export default function HorizontalFeaturedWork() {
                       style={{
                         strokeDasharray: desktopStrokeDasharray,
                         opacity: desktopUnderlineOpacity,
-                        filter: 'drop-shadow(0 0 8px rgba(168, 85, 247, 0.75))',
+                        filter: 'drop-shadow(0 0 8px rgba(245, 158, 11, 0.75))',
                       }}
                     />
                   </svg>
@@ -381,14 +381,14 @@ export default function HorizontalFeaturedWork() {
                         <div
                           onMouseEnter={() => setHoveredIndex(index)}
                           onMouseLeave={() => setHoveredIndex(null)}
-                          className="group relative w-full max-w-[605px] xl:max-w-[635px] rounded-2xl p-5 bg-[#0b0817]/90 border border-white/10 shadow-[0_24px_55px_rgba(0,0,0,0.7)] hover:border-violet-400/40 transition-colors duration-300"
+                          className="group relative w-full max-w-[605px] xl:max-w-[635px] rounded-2xl p-5 bg-[#111114]/90 border border-white/10 shadow-[0_24px_55px_rgba(0,0,0,0.7)] hover:border-amber-400/40 transition-colors duration-300"
                         >
                           {/* Media Frame — animated WebP lazy-mounted ONLY on hover */}
                           <button
                             type="button"
                             onClick={() => setSelectedProject(item)}
                             aria-label={`Open ${card.title} case study`}
-                            className="relative block w-full h-[250px] xl:h-[280px] rounded-xl overflow-hidden bg-[#030007] border border-white/10 cursor-pointer text-left"
+                            className="relative block w-full h-[250px] xl:h-[280px] rounded-xl overflow-hidden bg-[#050507] border border-white/10 cursor-pointer text-left"
                           >
                             <Image
                               src={card.src}
@@ -412,7 +412,7 @@ export default function HorizontalFeaturedWork() {
 
                             {card.hoverGifUrl && !isHovered && (
                               <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/15 text-[11px] font-mono text-zinc-200 inline-flex items-center gap-1.5">
-                                <Play className="w-2.5 h-2.5 fill-violet-300 text-violet-300" aria-hidden="true" />
+                                <Play className="w-2.5 h-2.5 fill-amber-300 text-amber-300" aria-hidden="true" />
                                 <span>Hover to preview</span>
                               </span>
                             )}
@@ -424,7 +424,7 @@ export default function HorizontalFeaturedWork() {
                               {card.title}
                             </h3>
 
-                            <p className="text-xs font-mono text-violet-200 mt-1 mb-2.5">
+                            <p className="text-xs font-mono text-amber-200 mt-1 mb-2.5">
                               {card.description}
                             </p>
 
@@ -468,7 +468,7 @@ export default function HorizontalFeaturedWork() {
                                 onClick={() => setSelectedProject(item)}
                                 className="group/cs inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-white transition-colors cursor-pointer ml-auto"
                               >
-                                <BookOpen className="w-3.5 h-3.5 text-zinc-400 group-hover/cs:text-violet-200" aria-hidden="true" />
+                                <BookOpen className="w-3.5 h-3.5 text-zinc-400 group-hover/cs:text-amber-200" aria-hidden="true" />
                                 <span>Case study</span>
                               </button>
                             </div>
@@ -486,7 +486,7 @@ export default function HorizontalFeaturedWork() {
                           {item.title}
                         </h3>
 
-                        <div className="w-12 h-px bg-violet-400/70" aria-hidden="true" />
+                        <div className="w-12 h-px bg-amber-400/70" aria-hidden="true" />
 
                         <p className="text-sm xl:text-[15px] text-slate-300 leading-relaxed max-w-sm">
                           {item.description}
@@ -495,7 +495,7 @@ export default function HorizontalFeaturedWork() {
                         <button
                           type="button"
                           onClick={() => setSelectedProject(item)}
-                          className="group/read mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-violet-200 hover:text-white transition-colors cursor-pointer"
+                          className="group/read mt-1 inline-flex items-center gap-1.5 text-sm font-medium text-amber-200 hover:text-white transition-colors cursor-pointer"
                         >
                           <span>Read full overview</span>
                           <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/read:translate-x-1" aria-hidden="true" />
@@ -515,19 +515,19 @@ export default function HorizontalFeaturedWork() {
               onClick={() => jumpToProject(activeProjectIndex - 1)}
               disabled={activeProjectIndex === 0}
               aria-label="Previous project"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/[0.04] border border-white/10 text-zinc-200 hover:text-white hover:border-violet-400/50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/[0.04] border border-white/10 text-zinc-200 hover:text-white hover:border-amber-400/50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
 
-            <div className="flex items-center gap-3 px-4 py-2 rounded-full bg-[#0b0817]/90 border border-white/10 backdrop-blur-md">
+            <div className="flex items-center gap-3 px-4 py-2 rounded-full bg-[#111114]/90 border border-white/10 backdrop-blur-md">
               <span className="text-[11px] font-mono text-zinc-200 tabular-nums">
                 0{activeProjectIndex + 1}
               </span>
               <div className="relative w-28 h-1 rounded-full bg-white/10 overflow-hidden" aria-hidden="true">
                 <motion.div
                   style={{ scaleX: smoothScaleX, transformOrigin: '0% 50%' }}
-                  className="absolute inset-0 bg-gradient-to-r from-violet-400 to-indigo-400 rounded-full"
+                  className="absolute inset-0 bg-gradient-to-r from-amber-400 to-amber-500 rounded-full"
                 />
               </div>
               <span className="text-[11px] font-mono text-zinc-400 tabular-nums">
@@ -543,7 +543,7 @@ export default function HorizontalFeaturedWork() {
                     aria-current={activeProjectIndex === idx ? 'true' : undefined}
                     className={`h-2 rounded-full transition-[width,background-color] duration-200 cursor-pointer ${
                       activeProjectIndex === idx
-                        ? 'w-5 bg-violet-400'
+                        ? 'w-5 bg-amber-400'
                         : 'w-2 bg-white/25 hover:bg-white/50'
                     }`}
                   />
@@ -556,7 +556,7 @@ export default function HorizontalFeaturedWork() {
               onClick={() => jumpToProject(activeProjectIndex + 1)}
               disabled={activeProjectIndex === PROJECT_COUNT - 1}
               aria-label="Next project"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/[0.04] border border-white/10 text-zinc-200 hover:text-white hover:border-violet-400/50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/[0.04] border border-white/10 text-zinc-200 hover:text-white hover:border-amber-400/50 disabled:opacity-30 disabled:cursor-not-allowed transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -567,7 +567,7 @@ export default function HorizontalFeaturedWork() {
       {/* ═════════════════════════════════════════════════════════════
           2. MOBILE: CLEAN LEFT-ALIGNED VERTICAL STACK (< lg)
           ═════════════════════════════════════════════════════════════ */}
-      <div className="block lg:hidden w-full pt-20 pb-16 px-5 sm:px-8 bg-[#060112] text-white">
+      <div className="block lg:hidden w-full pt-20 pb-16 px-5 sm:px-8 bg-[#09090b] text-white">
         <div ref={mobileTitleRef} className="text-center mb-10">
           <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-zinc-400 mb-3">
             Projects
@@ -575,7 +575,7 @@ export default function HorizontalFeaturedWork() {
           <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white font-heading leading-snug">
             Welcome to my{' '}
             <span className="relative inline-block">
-              <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-violet-200 via-fuchsia-200 to-indigo-300">
+              <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-100 to-amber-200">
                 recent works
               </span>
               <span className="absolute left-0 -bottom-2 w-full block pointer-events-none">
@@ -588,9 +588,9 @@ export default function HorizontalFeaturedWork() {
                 >
                   <defs>
                     <linearGradient id="featured-underline-grad-mobile" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%" stopColor="#a855f7" />
-                      <stop offset="50%" stopColor="#c084fc" />
-                      <stop offset="100%" stopColor="#818cf8" />
+                      <stop offset="0%" stopColor="#f59e0b" />
+                      <stop offset="50%" stopColor="#fbbf24" />
+                      <stop offset="100%" stopColor="#d97706" />
                     </linearGradient>
                   </defs>
                   <motion.path
@@ -603,7 +603,7 @@ export default function HorizontalFeaturedWork() {
                     style={{
                       strokeDasharray: mobileStrokeDasharray,
                       opacity: mobileUnderlineOpacity,
-                      filter: 'drop-shadow(0 0 8px rgba(168, 85, 247, 0.75))',
+                      filter: 'drop-shadow(0 0 8px rgba(245, 158, 11, 0.75))',
                     }}
                   />
                 </svg>
@@ -620,7 +620,7 @@ export default function HorizontalFeaturedWork() {
             return (
               <article
                 key={item.id}
-                className="rounded-2xl p-4 sm:p-5 bg-[#0b0817]/90 border border-white/10 shadow-xl text-left"
+                className="rounded-2xl p-4 sm:p-5 bg-[#111114]/90 border border-white/10 shadow-xl text-left"
               >
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-zinc-400">
@@ -632,7 +632,7 @@ export default function HorizontalFeaturedWork() {
                 </div>
 
                 {/* Tapping screenshot opens Case Study; Preview toggle plays WebP inline */}
-                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#030007] border border-white/10 mb-4">
+                <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden bg-[#050507] border border-white/10 mb-4">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(item)}
@@ -670,12 +670,12 @@ export default function HorizontalFeaturedWork() {
                     >
                       {isGifActive ? (
                         <>
-                          <Square className="w-2.5 h-2.5 fill-violet-300 text-violet-300" aria-hidden="true" />
+                          <Square className="w-2.5 h-2.5 fill-amber-300 text-amber-300" aria-hidden="true" />
                           <span>Static</span>
                         </>
                       ) : (
                         <>
-                          <Play className="w-2.5 h-2.5 fill-violet-300 text-violet-300" aria-hidden="true" />
+                          <Play className="w-2.5 h-2.5 fill-amber-300 text-amber-300" aria-hidden="true" />
                           <span>Preview</span>
                         </>
                       )}
@@ -686,7 +686,7 @@ export default function HorizontalFeaturedWork() {
                 <h3 className="text-lg font-bold text-white tracking-[-0.02em] font-heading">
                   {card.title}
                 </h3>
-                <p className="text-xs text-violet-200 font-mono mt-0.5 mb-2">
+                <p className="text-xs text-amber-200 font-mono mt-0.5 mb-2">
                   {card.description}
                 </p>
                 <p className="text-sm text-slate-300 leading-relaxed mb-3">
