@@ -63,6 +63,18 @@ export default function PortfolioPage() {
       } else {
         window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
       }
+    } else if (toNavigate === 'contact') {
+      // Jump straight to the revealed contact links state, skipping the outro transition beat
+      const contactLinks = document.getElementById('contact-links') || document.getElementById('contact');
+      if (contactLinks) {
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(contactLinks, { duration: 1.0, offset: 0 });
+        } else {
+          contactLinks.scrollIntoView({
+            behavior: prefersReduced ? 'auto' : 'smooth',
+          });
+        }
+      }
     } else {
       const targetElement = document.getElementById(toNavigate);
       if (targetElement) {

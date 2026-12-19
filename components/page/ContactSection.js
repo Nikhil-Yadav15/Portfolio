@@ -301,6 +301,12 @@ export default function ContactSection() {
     <section className="relative w-full bg-[#060112] text-white">
       {/* Tightened Outro Stage (snappier on both mobile and desktop) */}
       <div ref={outroTrackRef} className="relative w-full h-[185dvh] md:h-[195dvh] z-10">
+        {/* Direct anchor for navbar/CTA "Contact" jumps — lands on revealed links */}
+        <div
+          id="contact-links"
+          aria-hidden="true"
+          className="absolute bottom-0 inset-x-0 h-[100dvh] pointer-events-none"
+        />
         <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex items-center justify-center bg-[#060112]">
           <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center" aria-hidden="true">
             <div className="w-[680px] h-[400px] bg-violet-600/14 rounded-full blur-[160px]" />

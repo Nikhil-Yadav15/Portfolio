@@ -303,7 +303,7 @@ export default function HorizontalFeaturedWork() {
         ref={containerRef}
         className="hidden lg:block relative w-full h-[300dvh]"
       >
-        <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col justify-between pt-20 xl:pt-24 pb-6 px-6 xl:px-12 select-none bg-[#060112]">
+        <div className="sticky top-0 w-full h-[100dvh] overflow-hidden flex flex-col justify-between pt-16 xl:pt-20 pb-6 px-6 xl:px-12 select-none bg-[#060112]">
           {/* Ambient Cosmic Lighting */}
           <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
             <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[600px] h-[600px] bg-violet-600/10 rounded-full blur-[140px]" />
@@ -312,7 +312,7 @@ export default function HorizontalFeaturedWork() {
           </div>
 
           {/* Section Title */}
-          <div className="relative z-20 text-center select-none mb-4 xl:mb-6">
+          <div className="relative z-20 text-center select-none mb-10 xl:mb-14">
             <div className="w-full max-w-4xl mx-auto h-px bg-gradient-to-r from-transparent via-violet-500/35 to-transparent mb-3" />
             <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-white leading-tight font-heading">
               Welcome to my{' '}
@@ -355,7 +355,7 @@ export default function HorizontalFeaturedWork() {
           </div>
 
           {/* Horizontal Project Track */}
-          <div className="relative z-10 w-full flex-1 flex items-center my-auto overflow-visible">
+          <div className="relative z-10 w-full flex-1 flex items-center my-auto pt-4 overflow-visible">
             <motion.div
               ref={trackRef}
               style={{ x }}
